@@ -28,14 +28,14 @@ jobs:
       - uses: actions/checkout@v6
         if: steps.secrets.outputs.ok == 'true'
 
-      - name: Upload theme via FTPS
+      - name: Upload theme via FTP
         if: steps.secrets.outputs.ok == 'true'
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           port: 21
           local-dir: ./
           server-dir: ./
