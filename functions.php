@@ -1,0 +1,29 @@
+<?php
+/**
+ * Kevala Niru Child theme functions.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'KEVALA_NIRU_CHILD_VERSION', '1.0.0' );
+
+/**
+ * Load child styles after Hello Elementor's own styles.
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	$deps = array_values( array_filter(
+		array( 'hello-elementor', 'hello-elementor-theme-style', 'hello-elementor-header-footer' ),
+		function ( $handle ) {
+			return wp_style_is( $handle, 'registered' ) || wp_style_is( $handle, 'enqueued' );
+		}
+	) );
+
+	wp_enqueue_style(
+		'kevala-niru-child-style',
+		get_stylesheet_uri(),
+		$deps,
+		KEVALA_NIRU_CHILD_VERSION
+	);
+}, 20 );
