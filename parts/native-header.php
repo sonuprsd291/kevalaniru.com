@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'kn-native' ); ?>>
+<body <?php body_class( isset( $args['body_class'] ) ? $args['body_class'] : 'kn-native' ); ?>>
 <?php wp_body_open(); ?>
 <a class="kn-skip" href="#kn-main"><?php esc_html_e( 'Skip to content', 'kevala-niru-child' ); ?></a>
 <header class="kn-header">
@@ -46,4 +46,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 	</div>
 </header>
+<?php if ( ! isset( $args['main'] ) || $args['main'] ) : ?>
 <main id="kn-main" class="kn-main">
+<?php endif; ?>
