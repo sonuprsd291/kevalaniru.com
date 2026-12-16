@@ -53,10 +53,6 @@ while ( have_posts() ) :
 			} else {
 				printf( '<p>Email us at <a href="mailto:%1$s">%1$s</a>.</p>', antispambot( kn_site( 'email' ) ) ); // phpcs:ignore
 			}
-			$extra = trim( get_the_content() );
-			if ( $extra && false === strpos( $extra, 'elementor' ) ) {
-				echo '<div class="kn-content">' . apply_filters( 'the_content', $extra ) . '</div>'; // phpcs:ignore
-			}
 			?>
 		</div>
 	</section>
