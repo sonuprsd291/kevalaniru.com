@@ -9,7 +9,7 @@ on:
     paths: ['.github/export-request']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   export:
@@ -27,8 +27,8 @@ jobs:
         run: |
           npm i --no-save playwright@1 >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
           node .github/scripts/shots.js || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: page-export
-          path: out/
-          retention-days: 7
+      - name: Publish export to data branch
+        run: |
+          cd out && git init -q -b page-export-data && git add -A
+          git -c user.name=export-bot -c user.email=bot@users.noreply.github.com commit -qm "Page export $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" page-export-data:claude/page-export-data
