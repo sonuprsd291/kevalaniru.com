@@ -1,0 +1,55 @@
+name: WordPress plugin cleanup
+
+# Approved by the site owner on 2026-12-16: remove risky/unused plugins and
+# activate Wordfence. Runs only when .github/cleanup-request changes.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/cleanup-request']
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Remove plugins
+        env:
+          WP_URL: ${{ secrets.WP_URL || secrets.WP_SITE_URL || 'https://kevalaniru.com' }}
+          WP_USER: ${{ secrets.WP_USERNAME || secrets.WP_USER || secrets.WORDPRESS_USERNAME || secrets.WP_APP_USER }}
+          WP_PASS: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WORDPRESS_APP_PASSWORD || secrets.APP_PASSWORD || secrets.WP_PASSWORD }}
+        run: |
+          set -u
+          SITE="${WP_URL%/}"
+          B="$SITE/wp-json/wp/v2/plugins"
+          api() { curl -sS -m 60 -A "Mozilla/5.0 site-cleanup" -u "$WP_USER:$WP_PASS" "$@"; }
+          home() { curl -sS -m 30 -o /dev/null -w "%{http_code}" -A "Mozilla/5.0 site-check" "$SITE/"; }
+          echo "===== REPORT START ====="
+          echo "Homepage before: $(home)"
+          PLUGINS="
+          All-In-One-WP-Migration-With-Import-master/all-in-one-wp-migration-wi
+          wp-file-manager/file_folder_manager
+          duplicate-post/duplicate-post
+          advanced-coupons-for-woocommerce-free/advanced-coupons-for-woocommerce-free
+          woo-multi-currency/woo-multi-currency
+          wc-min-max-quantities/wc-min-max-quantities
+          woo-product-feed-pro/woocommerce-sea
+          shipway-shipment-tracking-and-notify/init
+          wp-mail-logging/wp-mail-logging
+          wp-mail-smtp-pro/wp_mail_smtp
+          "
+          for p in $PLUGINS; do
+            d=$(api -X POST "$B/$p" -d status=inactive | jq -r '.status // ("error: " + (.code // "?") + " " + (.message // ""))')
+            r=$(api -X DELETE "$B/$p" | jq -r 'if .deleted == true then "deleted" else ("error: " + (.code // "?") + " " + (.message // "")) end')
+            echo "- $p: deactivate=$d delete=$r"
+            h=$(home)
+            if [ "$h" != "200" ]; then echo "  homepage now $h"; fi
+          done
+          w=$(api -X POST "$B/wordfence/wordfence" -d status=active | jq -r '.status // ("error: " + (.code // "?") + " " + (.message // ""))')
+          echo "- wordfence: $w"
+          echo "Homepage after: $(home)"
+          echo "## Remaining plugins"
+          api "$B?per_page=100" | jq -r '.[] | "- \(.plugin) | v\(.version) | \(.status)"'
+          echo "===== REPORT END ====="
