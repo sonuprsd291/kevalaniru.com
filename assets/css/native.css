@@ -469,7 +469,8 @@
 .kn-chrome .kn-header, .kn-chrome .kn-footer { font-family: var(--kn-font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .kn-chrome .kn-header *, .kn-chrome .kn-footer * { box-sizing: border-box; }
 .kn-chrome .kn-header img, .kn-chrome .kn-footer img { max-width: 100%; height: auto; }
-.kn-chrome .kn-header { margin-bottom: 0; padding-bottom: 16px; }
+.kn-chrome main.site-main { padding-top: 110px; }
+.kn-chrome main.site-main:has(> .page-content > .elementor) { padding-top: 0; }
 .kn-footer .kn-footer__title { font-family: var(--kn-font); color: #fff; font-size: 18px; font-weight: 600; margin: 0 0 16px; }
 .kn-preview-pill { position: fixed; left: 16px; bottom: 16px; z-index: 999; margin: 0; padding: 8px 14px; border-radius: 30px; background: var(--kn-navy); color: #fff; font: 600 12px var(--kn-font); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
 .kn-preview-pill a { color: var(--kn-accent, #3bc2a0); }
