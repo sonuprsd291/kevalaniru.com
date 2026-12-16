@@ -48,17 +48,14 @@ jobs:
             ROOT=/public_html
           fi
           echo "Mirroring $ROOT"
-          lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "
-            set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30;
-            mirror --parallel=6 --no-perms
-              -X '*.jpg' -X '*.jpeg' -X '*.png' -X '*.gif' -X '*.webp' -X '*.avif'
-              -X '*.mp4' -X '*.webm' -X '*.mov' -X '*.mp3' -X '*.pdf'
-              -X '*.woff' -X '*.woff2' -X '*.ttf' -X '*.eot' -X '*.otf'
-              -X '*.zip' -X '*.gz' -X '*.tar' -X '*.wpress' -X '*.sql' -X '*.log' -X '*.map'
-              -X 'wp-content/cache/' -X 'wp-content/litespeed/' -X 'wp-content/ai1wm-backups/'
-              -X 'wp-content/updraft/' -X 'wp-content/upgrade/' -X '.git/'
-              '$ROOT' '$RUNNER_TEMP/site';
-            bye"
+          EXCLUDES=""
+          for x in '*.jpg' '*.jpeg' '*.png' '*.gif' '*.webp' '*.avif' '*.mp4' '*.webm' '*.mov' '*.mp3' '*.pdf' \
+                   '*.woff' '*.woff2' '*.ttf' '*.eot' '*.otf' '*.zip' '*.gz' '*.tar' '*.wpress' '*.sql' '*.log' '*.map' \
+                   'wp-content/cache/' 'wp-content/litespeed/' 'wp-content/ai1wm-backups/' 'wp-content/updraft/' \
+                   'wp-content/upgrade/' '.git/'; do
+            EXCLUDES="$EXCLUDES -X '$x'"
+          done
+          lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; mirror --parallel=6 --no-perms $EXCLUDES '$ROOT' '$RUNNER_TEMP/site'; bye"
           echo "Files downloaded: $(find "$RUNNER_TEMP/site" -type f | wc -l)"
 
       - name: Scan
