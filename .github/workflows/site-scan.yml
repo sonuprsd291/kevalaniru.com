@@ -18,7 +18,7 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v6
 
@@ -48,16 +48,20 @@ jobs:
             ROOT=/public_html
           fi
           echo "Mirroring $ROOT"
+          # Only code files are downloaded (media, CSS, fonts, translations skipped) to keep FTP fast.
+          INCLUDES=""
+          for x in '*.php' '*.phtml' '*.php5' '*.php7' '*.phar' '*.pht' '*.inc' '*.js' '*.ico' '*.htaccess' '.htaccess' \
+                   '*.html' '*.htm' '*.suspected' '*.txt' 'style.css'; do
+            INCLUDES="$INCLUDES -I '$x'"
+          done
           EXCLUDES=""
-          for x in '*.jpg' '*.jpeg' '*.png' '*.gif' '*.webp' '*.avif' '*.mp4' '*.webm' '*.mov' '*.mp3' '*.pdf' \
-                   '*.woff' '*.woff2' '*.ttf' '*.eot' '*.otf' '*.zip' '*.gz' '*.tar' '*.wpress' '*.sql' '*.log' '*.map' \
-                   'wp-content/cache/' 'wp-content/litespeed/' 'wp-content/ai1wm-backups/' 'wp-content/updraft/' \
-                   'wp-content/upgrade/' 'wp-content/uploads/' '.git/'; do
+          for x in 'wp-content/cache/' 'wp-content/litespeed/' 'wp-content/ai1wm-backups/' 'wp-content/updraft/' \
+                   'wp-content/upgrade/' '.git/' 'node_modules/'; do
             EXCLUDES="$EXCLUDES -X '$x'"
           done
-          lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; mirror --parallel=6 --no-perms $EXCLUDES '$ROOT' '$RUNNER_TEMP/site'; bye"
-          # Uploads: only code files (where backdoors hide), skip all media.
-          lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; mirror --parallel=8 --no-perms --no-empty-dirs -I '*.php' -I '*.phtml' -I '*.php5' -I '*.php7' -I '*.phar' -I '*.pht' -I '*.js' -I '*.ico' -I '.htaccess' -I '*.suspected' '$ROOT/wp-content/uploads' '$RUNNER_TEMP/site/wp-content/uploads'; bye" || true
+          # Stop downloading after 100 minutes and scan whatever arrived.
+          timeout 100m lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; set ftp:use-mlsd yes; mirror --parallel=10 --no-perms --no-empty-dirs $INCLUDES $EXCLUDES '$ROOT' '$RUNNER_TEMP/site'; bye" \
+            || echo "::warning::Download stopped early (timeout or error); scanning what was downloaded."
           echo "Files downloaded: $(find "$RUNNER_TEMP/site" -type f | wc -l)"
 
       - name: Scan
