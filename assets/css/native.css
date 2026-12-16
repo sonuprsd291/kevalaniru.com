@@ -74,6 +74,13 @@
 .kn-native .gform_wrapper .gform_button, .kn-native .gform_wrapper input[type=submit] { background: var(--kn-navy); color: #fff; border: 0; border-radius: 30px; padding: 12px 28px; font: 600 14px var(--kn-font); cursor: pointer; }
 .kn-native .gform_wrapper .gform_button:hover { background: #13306a; }
 
+/* DBS Easy Forms inside native pages */
+.kn-native .dbsef { --dbsef-accent: var(--kn-navy); --dbsef-radius: 20px; --dbsef-border: #6b7280; --dbsef-text: var(--kn-ink); font-family: var(--kn-font); }
+.kn-native .dbsef-label { font-size: 14px; color: var(--kn-ink); }
+.kn-native .dbsef textarea { border-radius: 15px !important; min-height: 160px; }
+.kn-native .dbsef .dbsef-primary, .kn-native .dbsef button[type=submit] { background: var(--kn-navy); border-color: var(--kn-navy); color: #fff; border-radius: 30px; font: 600 14px var(--kn-font); padding: 0 28px; }
+.kn-native .dbsef .dbsef-submit { margin-left: 0; }
+
 /* Editor content */
 .kn-content > * + * { margin-top: 1em; }
 .kn-content a { color: #2563eb; }

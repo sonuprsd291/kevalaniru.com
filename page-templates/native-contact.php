@@ -48,11 +48,7 @@ while ( have_posts() ) :
 		<div class="kn-contact__form">
 			<h2 class="kn-contact__heading">Enquire Form</h2>
 			<?php
-			if ( function_exists( 'gravity_form' ) ) {
-				gravity_form( kn_site( 'contact_form' ), false, false, false, null, true );
-			} else {
-				printf( '<p>Email us at <a href="mailto:%1$s">%1$s</a>.</p>', antispambot( kn_site( 'email' ) ) ); // phpcs:ignore
-			}
+			echo kn_contact_form(); // phpcs:ignore WordPress.Security.EscapeOutput -- form plugin markup.
 			?>
 		</div>
 	</section>

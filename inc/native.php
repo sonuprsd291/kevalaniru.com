@@ -199,3 +199,50 @@ add_action( 'wp_head', function () {
 		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 	}
 }, 1 );
+
+/**
+ * The contact form markup. Uses DBS Easy Forms when the plugin is active
+ * (form ID from KN_CONTACT_FORM_ID, else the newest published form whose
+ * title contains "contact", else the newest form), and falls back to
+ * Gravity Forms, then to an email link.
+ */
+function kn_contact_form() {
+	if ( shortcode_exists( 'dbs_form' ) ) {
+		$id = defined( 'KN_CONTACT_FORM_ID' ) ? (int) KN_CONTACT_FORM_ID : 0;
+		if ( ! $id ) {
+			$forms = get_posts( array( 'post_type' => 'dbsef_form', 'post_status' => 'publish', 'numberposts' => 20, 'orderby' => 'date', 'order' => 'DESC', 'fields' => 'ids' ) );
+			foreach ( $forms as $fid ) {
+				if ( false !== stripos( get_the_title( $fid ), 'contact' ) ) {
+					$id = $fid;
+					break;
+				}
+			}
+			if ( ! $id && $forms ) {
+				$id = $forms[0];
+			}
+		}
+		if ( $id ) {
+			return do_shortcode( '[dbs_form id="' . $id . '"]' );
+		}
+	}
+	if ( function_exists( 'gravity_form' ) ) {
+		return gravity_form( kn_site( 'contact_form' ), false, false, false, null, true, 0, false );
+	}
+	return sprintf( '<p>Email us at <a href="mailto:%1$s">%1$s</a>.</p>', antispambot( kn_site( 'email' ) ) );
+}
+
+/**
+ * One-time activation of DBS Easy Forms after it is uploaded by
+ * deploy-plugins.yml. Tries once; after that, manage it in Plugins.
+ */
+add_action( 'init', function () {
+	$plugin = 'dbs-easy-forms/dbs-easy-forms.php';
+	if ( get_option( 'kn_dbsef_auto_activated' ) || ! file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+		return;
+	}
+	update_option( 'kn_dbsef_auto_activated', time(), false );
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	if ( ! is_plugin_active( $plugin ) ) {
+		activate_plugin( $plugin );
+	}
+}, 1 );
