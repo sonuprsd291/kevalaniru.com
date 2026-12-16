@@ -33,3 +33,38 @@
 		}
 	}
 } )();
+
+// Count-up numbers in stats sections.
+( function () {
+	var nums = document.querySelectorAll( '.kn-count[data-to]' );
+	if ( ! nums.length || ! ( 'IntersectionObserver' in window ) ) {
+		return;
+	}
+	var reduce = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var io = new IntersectionObserver( function ( entries ) {
+		entries.forEach( function ( e ) {
+			if ( ! e.isIntersecting ) {
+				return;
+			}
+			io.unobserve( e.target );
+			var el = e.target, raw = el.getAttribute( 'data-to' ), to = parseFloat( raw ), dec = ( raw.split( '.' )[1] || '' ).length;
+			if ( isNaN( to ) || reduce ) {
+				return;
+			}
+			var start = null, dur = 1400;
+			function step( t ) {
+				if ( ! start ) {
+					start = t;
+				}
+				var p = Math.min( 1, ( t - start ) / dur ), v = to * ( 1 - Math.pow( 1 - p, 3 ) );
+				el.textContent = v.toFixed( dec );
+				if ( p < 1 ) {
+					requestAnimationFrame( step );
+				}
+			}
+			el.textContent = ( 0 ).toFixed( dec );
+			requestAnimationFrame( step );
+		} );
+	}, { threshold: .4 } );
+	nums.forEach( function ( n ) { io.observe( n ); } );
+} )();

@@ -177,9 +177,11 @@ function kn_preview_template() {
 	if ( empty( $_GET['kn-native'] ) || ! is_page() ) { // phpcs:ignore WordPress.Security.NonceVerification
 		return '';
 	}
-	$map = array( 'contact-us' => 'page-templates/native-contact.php' );
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
-	return isset( $map[ $slug ] ) ? $map[ $slug ] : '';
+	if ( 'contact-us' === $slug ) {
+		return 'page-templates/native-contact.php';
+	}
+	return kn_page_sections( $slug ) ? 'page-templates/native-sections.php' : '';
 }
 
 add_filter( 'template_include', function ( $template ) {
