@@ -39,6 +39,9 @@ function kn_site( $key ) {
  * Whether the current request renders a native template.
  */
 function kn_is_native() {
+	if ( kn_preview_template() ) {
+		return true;
+	}
 	if ( ! is_singular() ) {
 		return false;
 	}
@@ -165,3 +168,34 @@ function kn_footer_links( $location, $fallback ) {
 	}
 	echo '</ul>';
 }
+
+/**
+ * Test preview: /contact-us/?kn-native=1 renders the native Contact template
+ * without changing the page itself. Not indexed.
+ */
+function kn_preview_template() {
+	if ( empty( $_GET['kn-native'] ) || ! is_page() ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return '';
+	}
+	$map = array( 'contact-us' => 'page-templates/native-contact.php' );
+	$slug = get_post_field( 'post_name', get_queried_object_id() );
+	return isset( $map[ $slug ] ) ? $map[ $slug ] : '';
+}
+
+add_filter( 'template_include', function ( $template ) {
+	$preview = kn_preview_template();
+	if ( $preview ) {
+		$file = locate_template( $preview );
+		if ( $file ) {
+			// Elementor/Elementor Pro filter template_include too; run last.
+			return $file;
+		}
+	}
+	return $template;
+}, PHP_INT_MAX );
+
+add_action( 'wp_head', function () {
+	if ( kn_preview_template() ) {
+		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+	}
+}, 1 );
