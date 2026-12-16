@@ -122,7 +122,7 @@ function kn_render_section( $s, $index ) {
 			$body .= kn_buttons( $s );
 			$body .= kn_socials( isset( $s['socials'] ) ? $s['socials'] : array() );
 			$flip  = ! empty( $s['image_left'] ) ? ' kn-split--flip' : '';
-			printf( '<section %s><div class="kn-wrap kn-split%s"><div class="kn-split__body">%s</div>%s</div></section>', kn_section_attrs( $s, 'kn-' . $type ), $flip, $body, $media ? '<div class="kn-split__media">' . $media . '</div>' : '' ); // phpcs:ignore
+			printf( '<section %s><div class="kn-wrap kn-split%s"><div class="kn-split__body">%s</div>%s</div></section>', kn_section_attrs( $s, 'kn-sec-' . $type ), $flip, $body, $media ? '<div class="kn-split__media">' . $media . '</div>' : '' ); // phpcs:ignore
 			break;
 
 		case 'stats':
