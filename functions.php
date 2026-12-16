@@ -7,7 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KEVALA_NIRU_CHILD_VERSION', '1.0.0' );
+define( 'KEVALA_NIRU_CHILD_VERSION', '1.1.0' );
+
+require_once __DIR__ . '/inc/security.php';
 
 /**
  * Load child styles after Hello Elementor's own styles.
