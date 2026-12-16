@@ -32,8 +32,14 @@ jobs:
           echo "===== REPORT START ====="
           echo "## Me"
           get "/wp/v2/users/me?context=edit" | jq -r '"\(.username) roles=\(.roles|join(",")) // \(.code // "")"' || true
-          echo "## Users"
-          get "/wp/v2/users?context=edit&per_page=100" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) <\(.email)> roles=\(.roles|join(",")) registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
+          echo "## User count"
+          curl -sS -m 30 -o /dev/null -D - -A "Mozilla/5.0 site-audit" -u "$WP_USER:$WP_PASS" "$B/wp/v2/users?context=edit&per_page=1" | grep -i '^x-wp-total' || true
+          for role in administrator editor shop_manager author contributor; do
+            echo "## Users with role: $role"
+            get "/wp/v2/users?context=edit&per_page=100&roles=$role" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) <\(.email)> registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
+          done
+          echo "## Newest 20 users"
+          get "/wp/v2/users?context=edit&per_page=20&orderby=registered_date&order=desc" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) roles=\(.roles|join(",")) registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
           echo "## Plugins"
           get "/wp/v2/plugins?per_page=100" | jq -r 'if type=="array" then .[] | "- \(.plugin) | \(.name) | v\(.version) | \(.status) | by \(.author|gsub("<[^>]*>";""))" else "error: \(.code) \(.message)" end'
           echo "## Themes"
