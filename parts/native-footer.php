@@ -6,7 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<?php if ( ! isset( $args['main'] ) || $args['main'] ) : ?>
 </main>
+<?php endif; ?>
 <footer class="kn-footer">
 	<div class="kn-wrap kn-footer__grid">
 		<div class="kn-footer__about">
@@ -52,6 +54,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="kn-footer__pak"><a href="https://gabletoppak.com/" rel="noopener">Packaging powered by Gabletop Pak</a></p>
 	</div>
 </footer>
+<?php if ( kn_chrome_preview() ) : ?>
+<p class="kn-preview-pill">Preview: new header &amp; footer · <a href="<?php echo esc_url( add_query_arg( 'kn-native', '0' ) ); ?>">Exit preview</a></p>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

@@ -58,7 +58,7 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( ! kn_is_native() ) {
+	if ( ! kn_is_native() && ! kn_chrome() ) {
 		return;
 	}
 	$dir = get_stylesheet_directory();
@@ -174,7 +174,7 @@ function kn_footer_links( $location, $fallback ) {
  * without changing the page itself. Not indexed.
  */
 function kn_preview_template() {
-	if ( empty( $_GET['kn-native'] ) || ! is_page() ) { // phpcs:ignore WordPress.Security.NonceVerification
+	if ( ! kn_chrome_preview() || ! is_page() ) {
 		return '';
 	}
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
@@ -197,7 +197,7 @@ add_filter( 'template_include', function ( $template ) {
 }, PHP_INT_MAX );
 
 add_action( 'wp_head', function () {
-	if ( kn_preview_template() ) {
+	if ( kn_chrome_preview() ) {
 		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 	}
 }, 1 );
@@ -293,3 +293,55 @@ add_action( 'init', function () {
 	);
 	DBSEF_Forms::save( 0, 'Contact', $design );
 }, 20 );
+
+/**
+ * Site-wide native header and footer ("chrome").
+ *
+ * Preview: any URL with ?kn-native=1 sets a session cookie so the whole site
+ * shows the native header/footer (and native page designs where they exist)
+ * while browsing; ?kn-native=0 ends the preview. Going live later means
+ * setting the option kn_native_chrome to 1.
+ */
+function kn_chrome_preview() {
+	static $on = null;
+	if ( null === $on ) {
+		// phpcs:disable WordPress.Security.NonceVerification
+		if ( isset( $_GET['kn-native'] ) ) {
+			$on = '1' === (string) $_GET['kn-native'];
+		} else {
+			$on = isset( $_COOKIE['kn_native'] ) && '1' === $_COOKIE['kn_native'];
+		}
+		// phpcs:enable
+	}
+	return $on;
+}
+
+function kn_chrome() {
+	return kn_chrome_preview() || (bool) get_option( 'kn_native_chrome' );
+}
+
+add_action( 'init', function () {
+	if ( ! isset( $_GET['kn-native'] ) || headers_sent() ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	$on = kn_chrome_preview();
+	setcookie( 'kn_native', $on ? '1' : '', $on ? 0 : time() - 3600, COOKIEPATH ? COOKIEPATH : '/', COOKIE_DOMAIN, is_ssl(), true );
+} );
+
+// Previews must never be cached or served to other visitors.
+add_filter( 'litespeed_vary_cookies', function ( $cookies ) {
+	$cookies[] = 'kn_native';
+	return $cookies;
+} );
+
+add_action( 'template_redirect', function () {
+	if ( kn_chrome_preview() ) {
+		nocache_headers();
+		do_action( 'litespeed_control_set_nocache', 'kevala native preview' );
+	}
+	if ( kn_chrome() ) {
+		// Elementor Pro's theme builder hooks these to print its own header/footer.
+		remove_all_actions( 'get_header' );
+		remove_all_actions( 'get_footer' );
+	}
+}, 1 );
