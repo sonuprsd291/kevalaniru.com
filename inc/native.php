@@ -246,3 +246,48 @@ add_action( 'init', function () {
 		activate_plugin( $plugin );
 	}
 }, 1 );
+
+/**
+ * One-time: create the "Contact" form in DBS Easy Forms, mirroring the
+ * enquiry form on the live Contact page. Entries are saved in WordPress and
+ * emailed to the sales address; CRM sending starts once a CRM key is added.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'kn_dbsef_contact_seeded' ) || ! class_exists( 'DBSEF_Forms' ) || ! post_type_exists( 'dbsef_form' ) ) {
+		return;
+	}
+	update_option( 'kn_dbsef_contact_seeded', time(), false );
+	foreach ( get_posts( array( 'post_type' => 'dbsef_form', 'post_status' => 'any', 'numberposts' => 50, 'fields' => 'ids' ) ) as $fid ) {
+		if ( false !== stripos( get_the_title( $fid ), 'contact' ) ) {
+			return; // A contact form already exists.
+		}
+	}
+	$design = array(
+		'v'        => 1,
+		'fields'   => array(
+			array( 'id' => 'first', 'type' => 'text', 'label' => 'First name', 'required' => true, 'crm' => 'first_name', 'width' => 'half' ),
+			array( 'id' => 'last', 'type' => 'text', 'label' => 'Last name', 'crm' => 'last_name', 'width' => 'half' ),
+			array( 'id' => 'phone', 'type' => 'phone', 'label' => 'Phone', 'required' => true, 'crm' => 'phone', 'width' => 'half', 'country' => '91' ),
+			array( 'id' => 'email', 'type' => 'email', 'label' => 'Email', 'required' => true, 'crm' => 'email', 'width' => 'half' ),
+			array(
+				'id'      => 'enquiry',
+				'type'    => 'select',
+				'label'   => 'Type of enquiry',
+				'crm'     => '',
+				'options' => array( 'Order / product', 'Bulk or corporate supply', 'Distributorship', 'Custom branded water', 'Other' ),
+			),
+			array( 'id' => 'message', 'type' => 'textarea', 'label' => 'Message', 'required' => true, 'crm' => 'message' ),
+		),
+		'settings' => array(
+			'submitText'     => 'Submit',
+			'successMessage' => 'Thank you! Our team will get back to you shortly.',
+			'style'          => 'modern',
+			'accent'         => '#0a1b3a',
+			'notify'         => array( 'enabled' => true, 'to' => kn_site( 'email' ), 'subject' => 'New website enquiry' ),
+			'crm'            => array( 'enabled' => true, 'formName' => 'Kevala Niru website – Contact' ),
+			'spam'           => array( 'honeypot' => true, 'minSeconds' => 3, 'captcha' => 'none' ),
+			'saveEntries'    => true,
+		),
+	);
+	DBSEF_Forms::save( 0, 'Contact', $design );
+}, 20 );
