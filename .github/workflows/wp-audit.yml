@@ -1,0 +1,43 @@
+name: WordPress admin audit (read-only)
+
+# Lists users, plugins and themes through the WordPress REST API using an
+# application password. Read-only: it only sends GET requests.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/audit-request']
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Audit
+        env:
+          WP_URL: ${{ secrets.WP_URL || secrets.WP_SITE_URL || 'https://kevalaniru.com' }}
+          WP_USER: ${{ secrets.WP_USERNAME || secrets.WP_USER || secrets.WORDPRESS_USERNAME || secrets.WP_APP_USER }}
+          WP_PASS: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APPLICATION_PASSWORD || secrets.WORDPRESS_APP_PASSWORD || secrets.APP_PASSWORD || secrets.WP_PASSWORD }}
+        run: |
+          set -u
+          if [ -z "$WP_USER" ] || [ -z "$WP_PASS" ]; then
+            echo "::error::WordPress username or application password secret not found."
+            exit 1
+          fi
+          B="${WP_URL%/}/wp-json"
+          get() { curl -sS -m 30 -A "Mozilla/5.0 site-audit" -u "$WP_USER:$WP_PASS" "$B$1"; }
+          echo "===== REPORT START ====="
+          echo "## Me"
+          get "/wp/v2/users/me?context=edit" | jq -r '"\(.username) roles=\(.roles|join(",")) // \(.code // "")"' || true
+          echo "## Users"
+          get "/wp/v2/users?context=edit&per_page=100" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) <\(.email)> roles=\(.roles|join(",")) registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
+          echo "## Plugins"
+          get "/wp/v2/plugins?per_page=100" | jq -r 'if type=="array" then .[] | "- \(.plugin) | \(.name) | v\(.version) | \(.status) | by \(.author|gsub("<[^>]*>";""))" else "error: \(.code) \(.message)" end'
+          echo "## Themes"
+          get "/wp/v2/themes?per_page=100" | jq -r 'if type=="array" then .[] | "- \(.stylesheet) | \(.name.raw // .name) | v\(.version) | \(.status)" else "error: \(.code) \(.message)" end'
+          echo "## Site"
+          get "/" | jq -r '"name=\(.name) url=\(.url)"' || true
+          echo "===== REPORT END ====="
