@@ -1,2 +1,2 @@
 instagram-feed
-function (decrypt|encrypt|get_all_sources|get_sources)|sbi_sources|refresh_access_token|class SB_Instagram_Data_Encryption|me/media|/media\?fields
+^namespace|base_url = |graph\.(instagram|facebook)\.com|account_type|connect_type|\$media_fields = 
