@@ -319,7 +319,10 @@ body.kn-native .kn-cart-sec button[name="update_cart"]:disabled { background: #e
 
 /* ---------- My account ---------- */
 .kn-woo-page--account .woocommerce { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
-.kn-woo-page--account .woocommerce > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
+.kn-woo-page--account .woocommerce > * { grid-column: 1 / -1; }
+.kn-woo-page--account .woocommerce > .woocommerce-MyAccount-navigation { grid-column: 1; }
+.kn-woo-page--account .woocommerce > .woocommerce-MyAccount-content { grid-column: 2; }
+.kn-woo-page--account .woocommerce > :empty:not(.woocommerce-MyAccount-navigation):not(.woocommerce-MyAccount-content) { display: none; }
 .kn-woo-page--account .woocommerce::before, .kn-woo-page--account .woocommerce::after, .kn-cart-sec .woocommerce::before, .kn-cart-sec .woocommerce::after { display: none; }
 .kn-woo-page--account .woocommerce-MyAccount-navigation, .kn-woo-page--account .woocommerce-MyAccount-content { float: none; width: auto; }
 .kn-woo-page--account .woocommerce-MyAccount-navigation ul { list-style: none; margin: 0; padding: 10px; background: #fff; border: 1px solid #dbe4f0; border-radius: 20px; }
@@ -341,6 +344,7 @@ body.kn-native .kn-woo-page .woocommerce-button, body.kn-native .kn-woo-page but
 
 @media (max-width: 900px) {
 	.kn-woo-page--account .woocommerce, .kn-woo-page--account #customer_login { grid-template-columns: 1fr; }
+	.kn-woo-page--account .woocommerce > .woocommerce-MyAccount-navigation, .kn-woo-page--account .woocommerce > .woocommerce-MyAccount-content { grid-column: 1; }
 	.kn-woo-page .wc-block-checkout__sidebar { position: static; }
 }
 @media (max-width: 768px) {
