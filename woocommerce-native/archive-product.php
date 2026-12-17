@@ -1,7 +1,7 @@
 <?php
 /**
- * Native shop and product category pages: title banner plus the same product
- * cards as the native Products page.
+ * Native shop and product category pages (redesigned): compact banner with
+ * breadcrumb and count, then product cards with prices and sizes.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -9,31 +9,41 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_template_part( 'parts/native-header' );
 
-$kn_desc = is_product_taxonomy() ? term_description() : '';
-kn_render_section(
-	array(
-		'type'  => 'page_hero',
-		'title' => esc_html( woocommerce_page_title( false ) ),
-		'text'  => $kn_desc ? wp_strip_all_tags( $kn_desc ) : '',
-	),
-	0
-);
+global $wp_query;
+$kn_desc  = is_product_taxonomy() ? wp_strip_all_tags( term_description() ) : '';
+$kn_total = (int) $wp_query->found_posts;
 ?>
-<section class="kn-products-sec kn-archive">
+<section class="kn-cat-hero" style="--kn-texture:url('<?php echo esc_url( home_url( kn_site( 'hero_texture' ) ) ); ?>')">
+	<div class="kn-wrap">
+		<?php kn_breadcrumb( true ); ?>
+		<h1 class="kn-cat-hero__title"><?php echo esc_html( woocommerce_page_title( false ) ); ?></h1>
+		<p class="kn-cat-hero__text">
+			<?php
+			echo esc_html( $kn_desc ? $kn_desc : __( 'Premium packaged drinking water in eco-friendly GableTop Pak cartons.', 'kevala-niru-child' ) );
+			?>
+		</p>
+		<p class="kn-cat-hero__count">
+			<?php
+			/* translators: %d: number of products */
+			echo esc_html( sprintf( _n( '%d product', '%d products', $kn_total, 'kevala-niru-child' ), $kn_total ) );
+			?>
+		</p>
+	</div>
+</section>
+
+<section class="kn-archive">
 	<div class="kn-wrap">
 		<?php woocommerce_output_all_notices(); ?>
-		<?php if ( woocommerce_product_loop() ) : ?>
-			<?php if ( (int) $GLOBALS['wp_query']->found_posts > 8 ) : ?>
+		<?php if ( have_posts() ) : ?>
+			<?php if ( $kn_total > 8 ) : ?>
 				<div class="kn-archive__bar"><?php woocommerce_result_count(); ?><?php woocommerce_catalog_ordering(); ?></div>
 			<?php endif; ?>
-			<div class="kn-products">
+			<div class="kn-grid">
 				<?php
-				woocommerce_product_loop_start();
 				while ( have_posts() ) {
 					the_post();
-					wc_get_template_part( 'content', 'product' );
+					echo kn_product_card( wc_get_product( get_the_ID() ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 				}
-				woocommerce_product_loop_end();
 				?>
 			</div>
 			<?php woocommerce_pagination(); ?>

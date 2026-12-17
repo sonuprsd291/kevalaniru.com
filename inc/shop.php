@@ -126,7 +126,7 @@ function kn_sale_badge( $product ) {
 		return '';
 	}
 	return sprintf(
-		'<span class="kn-badge" data-default="%1$d" data-map="%2$s"><span class="kn-badge__num">%1$d</span>%% OFF</span>',
+		'<span class="kn-badge" data-default="%1$d" data-map="%2$s">Save <span class="kn-badge__num">%1$d</span>%%</span>',
 		$first,
 		esc_attr( wp_json_encode( $map ) )
 	);
@@ -142,3 +142,113 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_enqueue_script( 'kn-shop', get_stylesheet_directory_uri() . '/assets/js/shop.js', array( 'jquery' ), filemtime( $dir . '/assets/js/shop.js' ), true );
 	}
 }, 40 );
+
+/** Missing rupee sign (the currency switcher leaves the symbol empty). */
+add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
+	if ( '' === trim( (string) $symbol ) && 'INR' === $currency && kn_shop_native() ) {
+		return '₹';
+	}
+	return $symbol;
+}, 999, 2 );
+
+/** Price: "From ₹840" for variable products, sale price with the old one struck. */
+function kn_price_html( $product ) {
+	if ( $product->is_type( 'variable' ) ) {
+		$min = (float) $product->get_variation_price( 'min', true );
+		$max = (float) $product->get_variation_price( 'max', true );
+		if ( ! $min && ! $max ) {
+			return '';
+		}
+		$reg  = (float) $product->get_variation_regular_price( 'min', true );
+		$from = $min !== $max ? '<span class="kn-from">' . esc_html__( 'From', 'kevala-niru-child' ) . '</span> ' : '';
+		$old  = $reg > $min ? ' <del>' . wc_price( $reg ) . '</del>' : '';
+		return '<span class="price">' . $from . '<ins>' . wc_price( $min ) . '</ins>' . $old . '</span>';
+	}
+	return '<span class="price">' . $product->get_price_html() . '</span>';
+}
+
+/** Values of a product attribute (e.g. sizes) as text. */
+function kn_attr_values( $product, $names ) {
+	foreach ( $product->get_attributes() as $attr ) {
+		$label = wc_attribute_label( $attr->get_name() );
+		if ( in_array( strtolower( $label ), $names, true ) ) {
+			return $attr->is_taxonomy() ? wc_get_product_terms( $product->get_id(), $attr->get_name(), array( 'fields' => 'names' ) ) : $attr->get_options();
+		}
+	}
+	return array();
+}
+
+/** Product card used on category pages and "More from our brands". */
+function kn_product_card( $product ) {
+	if ( ! $product ) {
+		return '';
+	}
+	$url    = get_permalink( $product->get_id() );
+	$sizes  = kn_attr_values( $product, array( 'size', 'sizes' ) );
+	$badge  = '';
+	if ( $product->is_on_sale() ) {
+		$max = 0;
+		$ids = $product->is_type( 'variable' ) ? $product->get_visible_children() : array( $product->get_id() );
+		foreach ( $ids as $id ) {
+			$v = wc_get_product( $id );
+			if ( $v && (float) $v->get_regular_price() > 0 ) {
+				$max = max( $max, (int) round( ( $v->get_regular_price() - $v->get_price() ) / $v->get_regular_price() * 100 ) );
+			}
+		}
+		$badge = $max ? '<span class="kn-pcard__badge">' . esc_html( sprintf( __( 'Save up to %d%%', 'kevala-niru-child' ), $max ) ) . '</span>' : '';
+	}
+	$label = $product->is_type( 'variable' ) ? __( 'Choose options', 'kevala-niru-child' ) : $product->add_to_cart_text();
+	return sprintf(
+		'<article class="kn-pcard">
+			<a class="kn-pcard__media" href="%1$s">%2$s%3$s</a>
+			<div class="kn-pcard__body">
+				<h3 class="kn-pcard__title"><a href="%1$s">%4$s</a></h3>
+				%5$s
+				<div class="kn-pcard__price">%6$s</div>
+				<a class="kn-pcard__btn" href="%1$s">%7$s</a>
+			</div>
+		</article>',
+		esc_url( $url ),
+		$badge,
+		$product->get_image( 'woocommerce_thumbnail', array( 'class' => 'kn-pcard__img', 'loading' => 'lazy' ) ),
+		esc_html( $product->get_name() ),
+		$sizes ? '<p class="kn-pcard__sizes">' . esc_html( implode( ' · ', $sizes ) ) . '</p>' : '',
+		kn_price_html( $product ),
+		esc_html( $label )
+	);
+}
+
+/** Breadcrumb: Home / Shop / Category / Product. */
+function kn_breadcrumb( $light = false ) {
+	woocommerce_breadcrumb( array(
+		'delimiter'   => '<span class="kn-crumbs__sep" aria-hidden="true">/</span>',
+		'wrap_before' => '<nav class="kn-crumbs' . ( $light ? ' kn-crumbs--light' : '' ) . '" aria-label="' . esc_attr__( 'Breadcrumb', 'kevala-niru-child' ) . '">',
+		'wrap_after'  => '</nav>',
+		'home'        => __( 'Home', 'kevala-niru-child' ),
+	) );
+}
+
+/** Uncategorized is the only category, so link the breadcrumb to the Products page instead. */
+add_filter( 'woocommerce_get_breadcrumb', function ( $crumbs ) {
+	if ( ! kn_shop_template() ) {
+		return $crumbs;
+	}
+	$out = array();
+	foreach ( $crumbs as $c ) {
+		if ( isset( $c[0] ) && 'Uncategorized' === wp_strip_all_tags( $c[0] ) && is_product() ) {
+			$out[] = array( __( 'Shop', 'kevala-niru-child' ), home_url( '/products/' ) );
+			continue;
+		}
+		$out[] = $c;
+	}
+	return $out;
+} );
+
+function kn_shop_icon( $name ) {
+	$icons = array(
+		'leaf'  => '<path d="M5 19c8 0 14-6 14-14-8 0-14 4-14 12v2z"/><path d="M5 19c3-4 6-7 10-10"/>',
+		'lock'  => '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+		'phone' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+	);
+	return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $icons[ $name ] ?? '' ) . '</svg>';
+}
