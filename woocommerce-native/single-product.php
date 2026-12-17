@@ -41,10 +41,10 @@ while ( have_posts() ) :
 						<p class="kn-pdp__unit" hidden></p>
 						<p class="kn-pdp__tax"><?php esc_html_e( 'Inclusive of all taxes', 'kevala-niru-child' ); ?></p>
 					</div>
-					<?php $kn_excerpt = kn_clean_excerpt( $product->get_short_description() ); ?>
+					<?php $kn_excerpt = kn_clean_excerpt( apply_filters( 'woocommerce_short_description', $product->get_short_description() ) ); ?>
 					<?php if ( $kn_excerpt ) : ?>
 						<div class="kn-pdp__excerpt woocommerce-product-details__short-description">
-							<?php echo apply_filters( 'woocommerce_short_description', $kn_excerpt ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+							<?php echo $kn_excerpt; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						</div>
 					<?php endif; ?>
 					<div class="kn-pdp__cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
