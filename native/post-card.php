@@ -7,15 +7,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <article <?php post_class( 'kn-post' ); ?>>
-	<a class="kn-post__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-		<?php
-		if ( has_post_thumbnail() ) {
-			the_post_thumbnail( 'medium_large', array( 'class' => 'kn-post__img', 'loading' => 'lazy' ) );
-		} else {
-			echo '<span class="kn-post__img kn-post__img--blank"></span>';
-		}
-		?>
-	</a>
+	<?php if ( has_post_thumbnail() ) : ?>
+		<a class="kn-post__media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+			<?php the_post_thumbnail( 'medium_large', array( 'class' => 'kn-post__img', 'loading' => 'lazy' ) ); ?>
+		</a>
+	<?php endif; ?>
 	<div class="kn-post__body">
 		<p class="kn-post__meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></p>
 		<h2 class="kn-post__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
