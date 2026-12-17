@@ -473,7 +473,7 @@
 .kn-chrome main.site-main,
 .kn-chrome.page-template-elementor_header_footer [data-elementor-type="wp-page"] { padding-top: var(--kn-clear); }
 @media (max-width: 1024px) { .kn-chrome { --kn-clear: 150px; } }
-@media (max-width: 760px) { .kn-chrome { --kn-clear: 175px; } }
+@media (max-width: 760px) { .kn-chrome { --kn-clear: 130px; } }
 .kn-footer .kn-footer__title { font-family: var(--kn-font); color: #fff; font-size: 18px; font-weight: 600; margin: 0 0 16px; }
 .kn-preview-pill { position: fixed; left: 16px; bottom: 16px; z-index: 999; margin: 0; padding: 8px 14px; border-radius: 30px; background: var(--kn-navy); color: #fff; font: 600 12px var(--kn-font); box-shadow: 0 6px 24px rgba(0, 0, 0, .25); }
 .kn-preview-pill a { color: var(--kn-accent, #3bc2a0); }
@@ -524,4 +524,19 @@
 	.kn-menu .kn-mega { min-width: 0; translate: none; padding: 8px 0 8px 12px; }
 	.kn-mega__grid { gap: 8px; }
 	.kn-mega__img img { width: 90px; height: 90px; }
+}
+
+/* Mobile: the old site's compact header (three logos) and phone hero */
+.kn-brands__mobile { display: none; }
+@media (max-width: 760px) {
+	.kn-brands { display: flex; gap: 18px; }
+	.kn-brands__logo { display: none; }
+	.kn-brands__mobile { display: block; height: 26px; width: auto; max-width: 72px; object-fit: contain; }
+	.kn-header { margin-bottom: -90px; }
+	.kn-header__bar { min-height: 78px; }
+	.kh-hero { min-height: 100svh; align-items: flex-end; padding: 120px 0 64px; background-image: url(/wp-content/uploads/2026/07/magnific_replace-the-sunscreen-tub_xgFrxSTjfW.webp); background-position: -25px -347px; }
+	.kn-native .kh-hero__title { font-size: 26px; }
+	.kh-hero__checks { border-top: 1px solid #333; margin-top: 28px; padding-top: 18px; }
+	.kh-hero__checks li { padding: 2px 0; font-weight: 500; color: #000; }
+	.kh-hero__checks svg { color: var(--kn-navy); }
 }

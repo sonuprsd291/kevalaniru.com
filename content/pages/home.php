@@ -16,8 +16,8 @@ ob_start();
 			<p class="kh-hero__text">Three Gable Top Carton brands. One plant-based bottle line. Every pack traced back to a real, verified tree — not a claim, a location.</p>
 			<div class="kn-actions"><a class="kn-btn kh-btn--pale" href="<?php echo $u( '/products/' ); ?>">Shop the Collection</a></div>
 			<ul class="kn-checks kh-hero__checks">
-				<li><?php echo $check; ?><span>GeoTagged &amp; satellite-verified</span></li>
-				<li><?php echo $check; ?><span>QR certificate on every pack</span></li>
+				<li><svg viewBox="0 0 384 512" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0s192 86 192 192c0 77.4-27 99-172.3 309.7a24 24 0 0 1-39.4 0zM192 272a80 80 0 1 0 0-160 80 80 0 0 0 0 160z"/></svg><span>GeoTagged &amp; satellite-verified</span></li>
+				<li><svg viewBox="0 0 448 512" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M0 224h192V32H0v192zM64 96h64v64H64V96zm192-64v192h192V32H256zm128 128h-64V96h64v64zM0 480h192V288H0v192zm64-128h64v64H64v-64zm352-64h32v128h-96v-32h-32v96h-64V288h96v32h64v-32zm0 160h32v32h-32v-32zm-64 0h32v32h-32v-32z"/></svg><span>QR certificate on every pack</span></li>
 			</ul>
 		</div>
 	</div>
