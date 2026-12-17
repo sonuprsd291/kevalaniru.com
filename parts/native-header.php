@@ -21,6 +21,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php foreach ( kn_site( 'brand_logos' ) as $i => $logo ) : ?>
 				<img class="kn-brands__logo kn-brands__logo--<?php echo (int) $i; ?>" src="<?php echo esc_url( home_url( $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="40" loading="eager">
 			<?php endforeach; ?>
+			<?php foreach ( array( array( 'Kevala-niru-02-e1733213766626.png', 'Kevala Niru' ), array( 'Alkind-Logo-02-e1733213839252.png', 'AlKind WTR' ), array( 'BOXED-AQUA-Logo-02-e1733213784802.png', 'Boxed Aqua' ) ) as $logo ) : ?>
+				<img class="kn-brands__mobile" src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/11/' . $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="26" loading="eager">
+			<?php endforeach; ?>
 		</a>
 
 		<nav class="kn-nav" id="kn-nav" aria-label="<?php esc_attr_e( 'Main', 'kevala-niru-child' ); ?>">

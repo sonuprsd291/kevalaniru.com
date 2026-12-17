@@ -127,11 +127,7 @@ function kn_fallback_primary_menu() {
 			array( 'Not A Pet Bottle', '/not-a-pet-bottle/' ),
 			array( 'AlKind WTR', '/alkind-wtr/' ),
 		) ),
-		array( 'Shop', '/products/', array(
-			array( 'All products', '/products/' ),
-			array( 'Kevala Niru – Packaged Drinking Water', '/product/kevala-niru-packaged-drinking-water/' ),
-			array( 'Alkind WTR – Naturally Alkaline Water', '/product/alkind-wtr/' ),
-		) ),
+		array( 'Shop', '/products/', 'kn_shop_mega' ),
 		array( 'Sustainability', '/sustainability/', array(
 			array( 'Sustainability', '/sustainability/' ),
 			array( 'Impact', '/impact/' ),
@@ -141,8 +137,10 @@ function kn_fallback_primary_menu() {
 	echo '<ul class="kn-menu">';
 	foreach ( $items as $item ) {
 		$has = ! empty( $item[2] );
-		printf( '<li class="menu-item%s"><a href="%s">%s</a>', $has ? ' menu-item-has-children' : '', esc_url( '#' === $item[1] ? '#' : home_url( $item[1] ) ), esc_html( $item[0] ) );
-		if ( $has ) {
+		printf( '<li class="menu-item%s%s"><a href="%s">%s</a>', $has ? ' menu-item-has-children' : '', is_string( $item[2] ) ? ' kn-has-mega' : '', esc_url( '#' === $item[1] ? '#' : home_url( $item[1] ) ), esc_html( $item[0] ) );
+		if ( is_string( $item[2] ) ) {
+			call_user_func( $item[2] );
+		} elseif ( $has ) {
 			echo '<ul class="sub-menu">';
 			foreach ( $item[2] as $sub ) {
 				printf( '<li class="menu-item"><a href="%s">%s</a></li>', esc_url( home_url( $sub[1] ) ), esc_html( $sub[0] ) );
@@ -152,6 +150,31 @@ function kn_fallback_primary_menu() {
 		echo '</li>';
 	}
 	echo '</ul>';
+}
+
+/**
+ * Shop dropdown: product cards, like the old mega menu.
+ */
+function kn_shop_mega() {
+	$ids = apply_filters( 'kn_shop_mega_products', array( 12, 22 ) );
+	echo '<div class="sub-menu kn-mega"><div class="kn-mega__grid">';
+	foreach ( $ids as $id ) {
+		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
+		if ( ! $product || ! $product->is_visible() ) {
+			continue;
+		}
+		$url = get_permalink( $id );
+		printf(
+			'<div class="kn-mega__item"><a class="kn-mega__img" href="%1$s">%2$s%3$s</a><a class="kn-mega__title" href="%1$s">%4$s</a><span class="kn-mega__price">%5$s</span><a class="kn-mega__btn" href="%1$s">%6$s</a></div>',
+			esc_url( $url ),
+			$product->is_on_sale() ? '<span class="kn-mega__sale">Sale!</span>' : '',
+			$product->get_image( 'woocommerce_thumbnail' ),
+			esc_html( $product->get_name() ),
+			wp_kses_post( $product->get_price_html() ),
+			esc_html( $product->is_type( 'variable' ) ? __( 'Select options', 'woocommerce' ) : __( 'Add to cart', 'woocommerce' ) )
+		);
+	}
+	printf( '</div><a class="kn-mega__all" href="%s">View all products →</a></div>', esc_url( home_url( '/products/' ) ) );
 }
 
 /**
