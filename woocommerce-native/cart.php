@@ -1,18 +1,26 @@
 <?php
 /**
- * Native cart page: WooCommerce's cart in the same bordered panels as the
- * Elementor cart widget it replaces.
+ * Native cart page: brand band with checkout steps, cart table and totals.
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 get_template_part( 'parts/native-header' );
-kn_render_section( array( 'type' => 'page_hero', 'title' => esc_html( get_the_title() ) ), 0 );
 ?>
-<section class="kn-cart-sec">
+<section class="kn-woo-page kn-woo-page--cart">
 	<div class="kn-wrap">
-		<?php echo do_shortcode( '[woocommerce_cart]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<header class="kn-woo-page__head">
+			<h1 class="kn-woo-page__title"><?php esc_html_e( 'Your cart', 'kevala-niru-child' ); ?></h1>
+			<ol class="kn-steps" aria-label="<?php esc_attr_e( 'Checkout progress', 'kevala-niru-child' ); ?>">
+				<li class="is-current"><?php esc_html_e( 'Cart', 'kevala-niru-child' ); ?></li>
+				<li><?php esc_html_e( 'Details & payment', 'kevala-niru-child' ); ?></li>
+				<li><?php esc_html_e( 'Confirmation', 'kevala-niru-child' ); ?></li>
+			</ol>
+		</header>
+		<div class="kn-cart-sec">
+			<?php echo do_shortcode( '[woocommerce_cart]' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		</div>
 	</div>
 </section>
 <?php
