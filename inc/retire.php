@@ -134,3 +134,13 @@ add_action( 'wp_loaded', function () {
 	}
 	file_put_contents( WP_CONTENT_DIR . '/uploads/kn-private/retire-report.json', wp_json_encode( $report, JSON_PRETTY_PRINT ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 }, 100 );
+
+// Diagnostics (no secrets): GTM4WP settings the theme copied, for checking the container switch.
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_gtm_diag' ) || ! is_dir( WP_CONTENT_DIR . '/uploads/kn-private' ) ) {
+		return;
+	}
+	update_option( 'kn_gtm_diag', time(), false );
+	$s = (array) ( kn_handover( 'gtm' )['settings'] ?? array() );
+	file_put_contents( WP_CONTENT_DIR . '/uploads/kn-private/gtm-settings.json', wp_json_encode( array_intersect_key( $s, array_flip( array( 'gtm-code', 'container-on', 'gtm-code-placement', 'gtm-datalayer-variable-name', 'gtm-env-gtm-auth', 'integrate-woocommerce-track-enhanced-ecomm' ) ) ), JSON_PRETTY_PRINT ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+} );
