@@ -222,6 +222,14 @@ body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height:
 	.kn-trust { grid-template-columns: 1fr; }
 	.kn-trust li { flex-direction: row; align-items: center; }
 	.kn-pdp-hero { padding: 120px 0 48px; }
+	/* Phones: brand, title and price first, then the gallery, then options. */
+	.kn-pdp { display: flex; flex-direction: column; gap: 0; }
+	.kn-pdp .kn-pdp__summary { display: contents; }
+	.kn-pdp__brand, .kn-pdp__title, .kn-pdp__pricebox { order: -1; }
+	.kn-pdp__media { margin: 0 0 24px; }
+	.kn-native .kn-pdp__title { font-size: 26px; margin-bottom: 12px; }
+	.kn-pdp__media .woocommerce-product-gallery__image img { max-height: 340px; object-fit: contain; }
+	.kn-crumbs > *:nth-last-child(-n+2) { display: none; }
 	.kn-cat-hero { padding: 120px 0 40px; }
 	.kn-pdp__media { padding: 16px; border-radius: 18px; }
 	.kn-pdp-card { padding: 22px 20px; }
