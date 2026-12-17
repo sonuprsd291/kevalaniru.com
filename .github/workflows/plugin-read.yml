@@ -28,14 +28,12 @@ jobs:
           mkdir -p dl
           while read -r d; do
             [ -z "$d" ] && continue
-            lftp -u "$U,$P" -e "set ftp:ssl-allow no; set net:max-retries 3; mirror --parallel=4 -I '*.php' -I '*.txt' -I '*.js' $ROOT/wp-content/plugins/$d dl/$d; bye" "$FTP_SERVER" >/dev/null 2>&1 || echo "failed $d"
+            lftp -u "$U,$P" -e "set ftp:ssl-allow no; set net:max-retries 3; mirror --parallel=4 $ROOT/wp-content/plugins/$d dl/$d; bye" "$FTP_SERVER" >/dev/null 2>&1 || echo "failed $d"
           done < .github/plugin-read-request
           find dl -type f | sort | head -80
-          echo "== listing"; lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -l --sort=date $ROOT/wp-content/plugins/woo-razorpay/; cls -l --sort=date $ROOT/wp-content/plugins/ | head -80; bye" "$FTP_SERVER" || true
+          echo "== listing"; lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -la $ROOT/wp-content/plugins/site-tools-82a0bf62f9a5b8ea/; bye" "$FTP_SERVER" || true
           for f in $(find dl -name '*.php' | sort); do
             n=$(wc -l < "$f")
             echo "===== $f ($n lines)"
-            if [ "$(basename $f)" = "woo-razorpay.php" ]; then head -60 "$f"; continue; fi
-            continue
-            if [ "$n" -lt 700 ]; then cat "$f"; else grep -n "function \|is_available\|supports\|enabled\|currency\|Blocks\|unset(" "$f" | head -200; fi
+            if [ "$n" -lt 700 ]; then head -c 6000 "$f"; echo; else grep -n "function \|is_available\|supports\|enabled\|currency\|Blocks\|unset(" "$f" | head -200; fi
           done
