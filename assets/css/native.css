@@ -496,3 +496,32 @@
 .kn-chrome [data-elementor-type] > .e-con.e-parent:first-child,
 .kn-chrome [data-elementor-type] > .elementor-section-wrap > .e-con.e-parent:first-child,
 .kn-chrome [data-elementor-type] > .elementor-section-wrap > .elementor-section:first-child { margin-top: 0 !important; }
+
+/* Mobile header: keep the four logos and the icons inside the bar */
+@media (max-width: 760px) {
+	.kn-header { padding: 10px 10px 0; }
+	.kn-header__bar { padding: 10px 12px; min-height: 0; }
+	.kn-brands { flex: 1 1 auto; min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 14px; align-items: center; }
+	.kn-brands__logo, .kn-brands__logo--3 { max-width: 100%; max-height: 26px; width: auto; }
+	.kn-header__actions { flex: none; gap: 4px; }
+}
+
+/* Shop mega dropdown (products) */
+.kn-menu .kn-mega { min-width: 520px; left: 50%; translate: -50% 0; padding: 18px; }
+.kn-mega__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.kn-mega__item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.kn-menu .kn-mega a { padding: 0; white-space: normal; justify-content: center; }
+.kn-menu .kn-mega a:hover { background: none; }
+.kn-mega__img img { width: 140px; height: 140px; object-fit: contain; display: block; }
+.kn-mega__sale { position: absolute; top: 8px; right: 8px; background: #a3a01a; color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
+.kn-menu .kn-mega__title { font-size: 13px; font-weight: 600; color: var(--kn-ink); }
+.kn-mega__price { font-size: 13px; color: var(--kn-navy); }
+.kn-mega__price del { opacity: .55; margin-right: 4px; }
+.kn-mega__price ins { text-decoration: none; font-weight: 700; }
+.kn-menu .kn-mega__btn { margin-top: 4px; padding: 6px 16px !important; border-radius: 30px; background: var(--kn-navy); color: #fff !important; font-size: 12px; font-weight: 600; }
+.kn-menu .kn-mega__all { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--kn-accent-dark, #1c8c74) !important; }
+@media (max-width: 1100px) {
+	.kn-menu .kn-mega { min-width: 0; translate: none; padding: 8px 0 8px 12px; }
+	.kn-mega__grid { gap: 8px; }
+	.kn-mega__img img { width: 90px; height: 90px; }
+}
