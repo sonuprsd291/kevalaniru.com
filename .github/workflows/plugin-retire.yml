@@ -29,9 +29,10 @@ jobs:
           if ftp "cls -1 /public_html >/dev/null" 2>/dev/null; then ROOT=/public_html; fi
           PL=$ROOT/wp-content/plugins
           ftp "get $ROOT/wp-content/uploads/kn-private/retire-report.json -o report.json"
-          echo "== report"; cat report.json
+          echo "== report"; cat report.json; ftp "get $ROOT/wp-content/uploads/kn-private/gtm-settings.json -o gtm.json" 2>/dev/null && { echo "== gtm"; cat gtm.json; } || true
           mkdir -p backup
-          for f in $(jq -r '.deactivated[]' report.json); do
+          # Batch 1 leftovers (switched off on 17 Dec; the first run was stopped part-way).
+          for f in maintenance/maintenance.php template-kit-import/template-kit-import.php $(jq -r '.deactivated[]' report.json); do
             d=${f%%/*}
             [ -n "$d" ] && [ "$d" != "$f" ] || continue
             echo "== $d"
