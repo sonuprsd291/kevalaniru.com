@@ -31,18 +31,27 @@ while ( have_posts() ) :
 					<?php woocommerce_show_product_images(); ?>
 				</div>
 				<div class="kn-pdp__summary summary entry-summary">
+					<?php $kn_brand = kn_product_brand( $product ); ?>
+					<?php if ( $kn_brand ) : ?>
+						<p class="kn-pdp__brand"><?php echo esc_html( $kn_brand ); ?></p>
+					<?php endif; ?>
 					<h1 class="kn-pdp__title product_title"><?php the_title(); ?></h1>
-					<div class="kn-pdp__price" data-default="<?php echo esc_attr( kn_price_html( $product ) ); ?>"><?php echo kn_price_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-					<?php if ( $product->get_short_description() ) : ?>
+					<div class="kn-pdp__pricebox">
+						<div class="kn-pdp__price" data-default="<?php echo esc_attr( kn_price_html( $product ) ); ?>"><?php echo kn_price_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+						<p class="kn-pdp__unit" hidden></p>
+						<p class="kn-pdp__tax"><?php esc_html_e( 'Inclusive of all taxes', 'kevala-niru-child' ); ?></p>
+					</div>
+					<?php $kn_excerpt = kn_clean_excerpt( $product->get_short_description() ); ?>
+					<?php if ( $kn_excerpt ) : ?>
 						<div class="kn-pdp__excerpt woocommerce-product-details__short-description">
-							<?php echo apply_filters( 'woocommerce_short_description', $product->get_short_description() ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+							<?php echo apply_filters( 'woocommerce_short_description', $kn_excerpt ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						</div>
 					<?php endif; ?>
 					<div class="kn-pdp__cart"><?php woocommerce_template_single_add_to_cart(); ?></div>
 					<ul class="kn-trust">
-						<li><?php echo kn_shop_icon( 'leaf' ); // phpcs:ignore ?><span><?php esc_html_e( 'Eco-friendly carton packaging', 'kevala-niru-child' ); ?></span></li>
-						<li><?php echo kn_shop_icon( 'lock' ); // phpcs:ignore ?><span><?php esc_html_e( 'Secure checkout', 'kevala-niru-child' ); ?></span></li>
-						<li><?php echo kn_shop_icon( 'phone' ); // phpcs:ignore ?><span><?php esc_html_e( 'Bulk orders:', 'kevala-niru-child' ); ?> <a href="<?php echo esc_attr( kn_site( 'phone_href' ) ); ?>"><?php echo esc_html( kn_site( 'phone' ) ); ?></a></span></li>
+						<li><?php echo kn_shop_icon( 'leaf' ); // phpcs:ignore ?><span><?php esc_html_e( 'Sustainable GableTop Pak carton', 'kevala-niru-child' ); ?></span></li>
+						<li><?php echo kn_shop_icon( 'lock' ); // phpcs:ignore ?><span><?php esc_html_e( 'Secure payment', 'kevala-niru-child' ); ?></span></li>
+						<li><?php echo kn_shop_icon( 'phone' ); // phpcs:ignore ?><span><?php esc_html_e( 'Bulk & corporate orders', 'kevala-niru-child' ); ?> <a href="<?php echo esc_attr( kn_site( 'phone_href' ) ); ?>"><?php echo esc_html( kn_site( 'phone' ) ); ?></a></span></li>
 					</ul>
 				</div>
 			</div>
@@ -70,6 +79,25 @@ while ( have_posts() ) :
 			</div>
 		</section>
 	<?php endif; ?>
+
+	<section class="kn-why">
+		<div class="kn-wrap kn-why__inner">
+			<div>
+				<p class="kn-pdp__brand"><?php esc_html_e( 'Why cartons', 'kevala-niru-child' ); ?></p>
+				<h2 class="kn-why__title"><?php esc_html_e( 'Pure water. Packed responsibly.', 'kevala-niru-child' ); ?></h2>
+				<p class="kn-why__text"><?php echo esc_html( kn_site( 'about' ) ); ?></p>
+			</div>
+			<a class="kn-why__link" href="<?php echo esc_url( home_url( '/sustainability/' ) ); ?>"><?php esc_html_e( 'Our sustainability promise', 'kevala-niru-child' ); ?> &rarr;</a>
+		</div>
+	</section>
+
+	<div class="kn-sticky" hidden>
+		<div class="kn-sticky__info">
+			<span class="kn-sticky__name"><?php the_title(); ?></span>
+			<span class="kn-sticky__price"><?php echo kn_price_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+		</div>
+		<button type="button" class="kn-sticky__btn"><?php esc_html_e( 'Add to cart', 'kevala-niru-child' ); ?></button>
+	</div>
 
 	<?php
 	$kn_more = wc_get_products( array( 'status' => 'publish', 'limit' => 4, 'exclude' => array( $product->get_id() ), 'orderby' => 'menu_order', 'order' => 'ASC', 'visibility' => 'catalog' ) );

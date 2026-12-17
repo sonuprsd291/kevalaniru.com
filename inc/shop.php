@@ -252,3 +252,39 @@ function kn_shop_icon( $name ) {
 	);
 	return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ( $icons[ $name ] ?? '' ) . '</svg>';
 }
+
+/** Brand shown above the product title: the part of the name before the dash. */
+function kn_product_brand( $product ) {
+	$parts = preg_split( '/\s+[–—-]\s+/u', $product->get_name(), 2 );
+	return count( $parts ) > 1 ? trim( $parts[0] ) : '';
+}
+
+/**
+ * Short description without the hand-typed "Price of 330 ml: ₹35/pak" lines
+ * (the page now shows the live per-pack price) and empty paragraphs.
+ */
+function kn_clean_excerpt( $html ) {
+	$html = preg_replace( '#<p>\s*(<strong>)?\s*Price of[^<]*(</strong>)?\s*</p>#iu', '', (string) $html );
+	$html = preg_replace( '#<p>(\s|&nbsp;|\x{00a0})*</p>#u', '', $html );
+	return trim( $html );
+}
+
+/** Pre-select the first in-stock option so the price shows and Add to cart works straight away. */
+add_filter( 'woocommerce_product_get_default_attributes', function ( $defaults, $product ) {
+	if ( $defaults || ! kn_shop_template() || ! is_product() || ! $product->is_type( 'variable' ) || get_queried_object_id() !== $product->get_id() ) {
+		return $defaults;
+	}
+	foreach ( $product->get_available_variations( 'objects' ) as $v ) {
+		if ( $v->is_in_stock() && $v->is_purchasable() ) {
+			$out = array();
+			foreach ( $v->get_variation_attributes( false ) as $name => $value ) {
+				if ( '' === $value ) {
+					return $defaults;
+				}
+				$out[ $name ] = $value;
+			}
+			return $out;
+		}
+	}
+	return $defaults;
+}, 10, 2 );
