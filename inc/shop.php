@@ -225,6 +225,8 @@ function kn_breadcrumb( $light = false ) {
 		'wrap_before' => '<nav class="kn-crumbs' . ( $light ? ' kn-crumbs--light' : '' ) . '" aria-label="' . esc_attr__( 'Breadcrumb', 'kevala-niru-child' ) . '">',
 		'wrap_after'  => '</nav>',
 		'home'        => __( 'Home', 'kevala-niru-child' ),
+		'before'      => '<span class="kn-crumbs__item">',
+		'after'       => '</span>',
 	) );
 }
 
