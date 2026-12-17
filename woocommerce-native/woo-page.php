@@ -21,7 +21,7 @@ $kn_title       = $kn_received ? __( 'Thank you for your order', 'kevala-niru-ch
 			<?php if ( $kn_is_checkout ) : ?>
 				<ol class="kn-steps" aria-label="<?php esc_attr_e( 'Checkout progress', 'kevala-niru-child' ); ?>">
 					<li class="is-done"><a href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Cart', 'kevala-niru-child' ); ?></a></li>
-					<li class="<?php echo $kn_received ? 'is-done' : 'is-current'; ?>"><?php esc_html_e( 'Details & payment', 'kevala-niru-child' ); ?></li>
+					<li class="<?php echo $kn_received ? 'is-done' : 'is-current'; ?>"><?php esc_html_e( 'Payment', 'kevala-niru-child' ); ?></li>
 					<li class="<?php echo $kn_received ? 'is-current' : ''; ?>"><?php esc_html_e( 'Confirmation', 'kevala-niru-child' ); ?></li>
 				</ol>
 				<?php if ( ! $kn_received ) : ?>
