@@ -39,7 +39,7 @@ function kn_site( $key ) {
  * Whether the current request renders a native template.
  */
 function kn_is_native() {
-	if ( kn_preview_template() ) {
+	if ( kn_preview_template() || ( function_exists( 'kn_shop_template' ) && kn_shop_template() ) ) {
 		return true;
 	}
 	if ( ! is_singular() ) {
