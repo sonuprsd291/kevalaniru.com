@@ -99,6 +99,13 @@ function kn_handover_capture( $force = false ) {
 				'code'        => $p->post_content,
 			);
 		}
+		// WPCode's own global Header & Footer boxes.
+		foreach ( array( 'header' => 'site_wide_header', 'body' => 'site_wide_body', 'footer' => 'site_wide_footer' ) as $box => $loc ) {
+			$code = (string) get_option( 'ihaf_insert_' . $box, '' );
+			if ( '' !== trim( $code ) ) {
+				$snips[] = array( 'id' => 'ihaf_' . $box, 'title' => 'Global ' . $box, 'type' => 'html', 'location' => $loc, 'priority' => 10, 'conditional' => false, 'code' => $code );
+			}
+		}
 		$set( 'snippets', $snips );
 	}
 

@@ -1,0 +1,77 @@
+<?php
+/**
+ * One-time plugin retirement, batch 1 (owner asked 2026-12-17).
+ *
+ * Captures each plugin's settings into kn_handover first, then deactivates
+ * only the plugins whose job the theme now does (inc/replacements.php) and
+ * whose settings were captured, plus three unused plugins. Writes a report
+ * (no secrets) to wp-content/uploads/kn-private/retire-report.json that the
+ * plugin-retire workflow reads over FTP before deleting the folders.
+ *
+ * @package Kevala_Niru_Child
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_retire_batch1' ) || wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	update_option( 'kn_retire_batch1', time(), false );
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+	kn_handover_capture( true );
+	$mods   = kn_modules();
+	$report = array( 'time' => gmdate( 'c' ), 'deactivated' => array(), 'kept' => array(), 'not_active' => array() );
+
+	$snips    = (array) ( kn_handover( 'snippets' )['settings'] ?? array() );
+	$portable = true;
+	foreach ( $snips as $s ) {
+		if ( ! in_array( $s['location'], array( 'site_wide_header', 'site_wide_body', 'site_wide_footer' ), true ) || ! in_array( $s['type'], array( 'html', 'js', 'css', 'text' ), true ) || ! empty( $s['conditional'] ) ) {
+			$portable = false;
+		}
+	}
+	$report['snippets'] = array_map( function ( $s ) {
+		return array( 'title' => $s['title'], 'type' => $s['type'], 'location' => $s['location'], 'conditional' => (bool) $s['conditional'] );
+	}, $snips );
+	$report['gtm_id']        = kn_gtm_id();
+	$wa                      = (array) ( kn_handover( 'whatsapp' )['settings'] ?? array() );
+	$report['whatsapp_set']  = ! empty( $wa['telephone'] );
+
+	// Plugin => reason it is safe to switch off (false = keep it this time).
+	$plan = array(
+		$mods['whatsapp'][0]        => kn_handover( 'whatsapp' ) ? true : 'settings not captured',
+		$mods['gtm'][0]             => $report['gtm_id'] ? true : 'no GTM id captured',
+		$mods['snippets'][0]        => kn_handover( 'snippets' ) ? ( $portable ? true : 'has PHP or conditional snippets' ) : 'snippets not captured',
+		$mods['external_links'][0]  => true,
+		$mods['no_comments'][0]     => true,
+		$mods['direct_checkout'][0] => kn_handover( 'direct_checkout' ) ? true : 'settings not captured',
+		$mods['variation_price'][0] => true,
+		$mods['pdf'][0]             => true,
+		$mods['classic_editor'][0]  => true,
+		'duplicate-menu/duplicate-menu.php'            => true,
+		'maintenance/maintenance.php'                  => true,
+		'template-kit-import/template-kit-import.php'  => true,
+	);
+
+	$off = array();
+	foreach ( $plan as $file => $ok ) {
+		if ( ! is_plugin_active( $file ) ) {
+			$report['not_active'][] = $file;
+		} elseif ( true === $ok ) {
+			$off[] = $file;
+		} else {
+			$report['kept'][ $file ] = $ok;
+		}
+	}
+	if ( $off ) {
+		deactivate_plugins( $off );
+		$report['deactivated'] = $off;
+	}
+
+	$dir = WP_CONTENT_DIR . '/uploads/kn-private';
+	wp_mkdir_p( $dir );
+	file_put_contents( $dir . '/.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	file_put_contents( $dir . '/index.php', "<?php // Silence.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	file_put_contents( $dir . '/retire-report.json', wp_json_encode( $report, JSON_PRETTY_PRINT ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+}, 99 );
