@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'KN_NATIVE_SHOP' ) ) {
-	define( 'KN_NATIVE_SHOP', false );
+	define( 'KN_NATIVE_SHOP', true );
 }
 
 function kn_shop_preview() {

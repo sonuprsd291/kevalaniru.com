@@ -446,3 +446,5 @@ body.kn-native .kn-woo-page .woocommerce-button, body.kn-native .kn-woo-page but
 	.kn-prose { font-size: 16px; }
 	.kn-native .kn-prose h2 { font-size: 23px; }
 }
+.kn-post:not(:has(.kn-post__media)) { border-top: 4px solid var(--kn-accent, #3bc2a0); }
+.kn-post:not(:has(.kn-post__media)) .kn-post__body { padding-top: 26px; }
