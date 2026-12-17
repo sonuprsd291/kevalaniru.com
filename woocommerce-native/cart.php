@@ -14,7 +14,7 @@ get_template_part( 'parts/native-header' );
 			<h1 class="kn-woo-page__title"><?php esc_html_e( 'Your cart', 'kevala-niru-child' ); ?></h1>
 			<ol class="kn-steps" aria-label="<?php esc_attr_e( 'Checkout progress', 'kevala-niru-child' ); ?>">
 				<li class="is-current"><?php esc_html_e( 'Cart', 'kevala-niru-child' ); ?></li>
-				<li><?php esc_html_e( 'Details & payment', 'kevala-niru-child' ); ?></li>
+				<li><?php esc_html_e( 'Payment', 'kevala-niru-child' ); ?></li>
 				<li><?php esc_html_e( 'Confirmation', 'kevala-niru-child' ); ?></li>
 			</ol>
 		</header>

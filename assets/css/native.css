@@ -552,3 +552,8 @@
 	.kn-native .ki-note__title { font-size: 37px; }
 	.kn-native .kn-page--boxed-aqua-kids .kn-display, .kn-native .kn-page--boxed-aqua-kids h1 { font-size: 26px; }
 }
+
+/* Phones: move the FOX currency tabs from beside the page title down to the lower right, smaller. */
+@media (max-width: 768px) {
+	.woocs_auto_switcher.right { top: auto !important; bottom: 20px !important; transform: scale(.8); transform-origin: right bottom; }
+}
