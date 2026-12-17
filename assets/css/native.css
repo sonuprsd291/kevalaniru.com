@@ -534,9 +534,21 @@
 	.kn-header .kn-brands__mobile { display: block; height: 26px; width: auto; max-width: 72px; object-fit: contain; }
 	.kn-header { margin-bottom: -90px; }
 	.kn-header__bar { min-height: 78px; }
-	.kh-hero { min-height: 100svh; align-items: flex-end; padding: 120px 0 64px; background: var(--kn-pale) url(/wp-content/uploads/2026/07/magnific_replace-the-sunscreen-tub_xgFrxSTjfW.webp) -25px -347px / cover no-repeat; }
+	.kn-sec.kh-hero { min-height: 100svh; align-items: flex-end; padding: 120px 0 64px; background-image: url(/wp-content/uploads/2026/07/magnific_replace-the-sunscreen-tub_xgFrxSTjfW.webp); background-position: -25px -347px; background-size: cover; }
 	.kn-native .kh-hero__title { font-size: 26px; }
 	.kh-hero__checks { border-top: 1px solid #333; margin-top: 28px; padding-top: 18px; }
 	.kh-hero__checks li { padding: 2px 0; font-weight: 500; color: #000; }
 	.kh-hero__checks svg { color: var(--kn-navy); }
+}
+
+/* Mobile type sizes matched to the old site */
+@media (max-width: 760px) {
+	.kn-native .kn-display { font-size: 37px; }
+	.kn-native .kn-hero__title { font-size: 32px; }
+	.kn-native .npb-mega { font-size: 81px; }
+	.kn-native .npb-big { font-size: 58px; }
+	.kn-native .ki-mega { font-size: 51px; }
+	.kn-native .ki-h2 { font-size: 40px; }
+	.kn-native .ki-note__title { font-size: 37px; }
+	.kn-native .kn-page--boxed-aqua-kids .kn-display, .kn-native .kn-page--boxed-aqua-kids h1 { font-size: 26px; }
 }
