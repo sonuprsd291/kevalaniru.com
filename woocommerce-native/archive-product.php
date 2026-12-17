@@ -16,7 +16,7 @@ $kn_total = (int) $wp_query->found_posts;
 <section class="kn-cat-hero" style="--kn-texture:url('<?php echo esc_url( home_url( kn_site( 'hero_texture' ) ) ); ?>')">
 	<div class="kn-wrap">
 		<?php kn_breadcrumb( true ); ?>
-		<h1 class="kn-cat-hero__title"><?php echo esc_html( woocommerce_page_title( false ) ); ?></h1>
+		<h1 class="kn-cat-hero__title"><?php echo esc_html( is_product_category( 'uncategorized' ) ? __( 'Shop all water', 'kevala-niru-child' ) : woocommerce_page_title( false ) ); ?></h1>
 		<p class="kn-cat-hero__text">
 			<?php
 			echo esc_html( $kn_desc ? $kn_desc : __( 'Premium packaged drinking water in eco-friendly GableTop Pak cartons.', 'kevala-niru-child' ) );

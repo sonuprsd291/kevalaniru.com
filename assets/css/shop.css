@@ -30,6 +30,9 @@ body.kn-native button.button:disabled, body.kn-native button.button.disabled, .k
 /* ---------- Single product ---------- */
 .kn-pdp-hero { background: linear-gradient(180deg, #e2ebf5 0%, #f4f7fb 100%); border-radius: 0 0 30px 30px; padding: 150px 0 72px; }
 .kn-pdp { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.kn-pdp .kn-pdp__summary, .kn-pdp .kn-pdp__media .images { float: none !important; width: auto !important; margin: 0 !important; }
+.kn-pdp__price .price, .kn-pdp__price .price ins, .kn-pdp__price .price .amount, .kn-pcard__price .price ins, .kn-pcard__price .price .amount, .kn-sticky__price .amount { color: var(--kn-ink); }
+.kn-pdp__price .price del .amount, .kn-pcard__price .price del .amount { color: #9ca3af; }
 .kn-pdp__media { position: relative; background: #fff; border-radius: 24px; box-shadow: 0 20px 60px rgba(10, 27, 58, .08); padding: 28px; }
 .kn-pdp__media .woocommerce-product-gallery { width: 100% !important; float: none !important; margin: 0 !important; position: relative; }
 .kn-pdp__media .woocommerce-product-gallery__wrapper { margin: 0; }
@@ -72,8 +75,9 @@ body.kn-native button.button:disabled, body.kn-native button.button.disabled, .k
 	font: 600 14px var(--kn-font); color: var(--kn-ink); background: #fff; box-shadow: 0 0 0 1.5px #cfd8e6 !important; transition: box-shadow .15s, background .15s;
 }
 .kn-pdp .variable-items-wrapper .variable-item:not(.radio-variable-item):hover { box-shadow: 0 0 0 1.5px var(--kn-navy) !important; }
-.kn-pdp .variable-items-wrapper .variable-item.selected:not(.radio-variable-item) { background: var(--kn-navy); color: #fff; box-shadow: 0 0 0 1.5px var(--kn-navy) !important; }
-.kn-pdp .variable-items-wrapper .variable-item.selected .variable-item-span { color: #fff; }
+.kn-pdp .variable-items-wrapper .variable-item.selected:not(.radio-variable-item), .kn-pdp .variable-items-wrapper .variable-item.selected:not(.radio-variable-item):hover { background: var(--kn-navy) !important; color: #fff !important; box-shadow: 0 0 0 1.5px var(--kn-navy) !important; }
+.kn-pdp .variable-items-wrapper .variable-item.selected .variable-item-span { color: #fff !important; }
+.kn-pdp .variable-items-wrapper .variable-item .variable-item-contents { background: transparent !important; }
 .kn-pdp .variable-items-wrapper .variable-item.disabled { opacity: .35; }
 .kn-pdp .reset_variations { display: inline-block; font-size: 13px; color: var(--kn-muted); margin-top: 4px; }
 .kn-pdp .single_variation_wrap .woocommerce-variation-price { display: none; }
@@ -84,6 +88,7 @@ body.kn-native button.button:disabled, body.kn-native button.button.disabled, .k
 .kn-pdp .quantity input.qty::-webkit-inner-spin-button, .kn-pdp .quantity input.qty::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .kn-qty-btn { width: 42px; height: 50px; border: 0; background: none; font: 500 20px var(--kn-font); color: var(--kn-navy); cursor: pointer; }
 .kn-qty-btn:hover { background: #f1f5f9; }
+body.kn-native .kn-pdp .single_add_to_cart_button, body.kn-native .kn-pdp .single_add_to_cart_button.alt, body.kn-native .kn-pdp .single_add_to_cart_button.alt.disabled { background: var(--kn-navy) !important; color: #fff !important; }
 body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height: 52px; border-radius: 30px; font-size: 16px; text-transform: none; float: none !important; }
 .kn-trust { list-style: none; margin: 0; padding: 18px 20px; display: grid; gap: 12px; background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(10, 27, 58, .06); }
 .kn-trust li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: #374151; }
@@ -115,7 +120,7 @@ body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height:
 .kn-more-btn { border: 0; background: none; padding: 0; font: 600 14px var(--kn-font); color: var(--kn-navy); text-decoration: underline; cursor: pointer; }
 .kn-pdp__excerpt li::before { background-color: var(--kn-accent-dark, #1c8c74); }
 .kn-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; background: none; box-shadow: none; }
-.kn-trust li { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; font-size: 13px; line-height: 1.4; }
+.kn-trust li { min-width: 0; overflow-wrap: anywhere; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; background: #fff; border: 1px solid #dbe4f0; border-radius: 14px; font-size: 13px; line-height: 1.4; }
 .kn-trust svg { color: var(--kn-accent-dark, #1c8c74); }
 .kn-trust a { display: block; margin-top: 2px; }
 
@@ -217,6 +222,14 @@ body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height:
 	.kn-trust { grid-template-columns: 1fr; }
 	.kn-trust li { flex-direction: row; align-items: center; }
 	.kn-pdp-hero { padding: 120px 0 48px; }
+	/* Phones: brand, title and price first, then the gallery, then options. */
+	.kn-pdp { display: flex; flex-direction: column; gap: 0; }
+	.kn-pdp .kn-pdp__summary { display: contents; }
+	.kn-pdp__brand, .kn-pdp__title, .kn-pdp__pricebox { order: -1; }
+	.kn-pdp__media { margin: 0 0 24px; }
+	.kn-native .kn-pdp__title { font-size: 26px; margin-bottom: 12px; }
+	.kn-pdp__media .woocommerce-product-gallery__image img { max-height: 340px; object-fit: contain; }
+	.kn-crumbs > *:nth-last-child(-n+2) { display: none; }
 	.kn-cat-hero { padding: 120px 0 40px; }
 	.kn-pdp__media { padding: 16px; border-radius: 18px; }
 	.kn-pdp-card { padding: 22px 20px; }
@@ -230,3 +243,9 @@ body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height:
 	.kn-cart-sec table.shop_table td.product-thumbnail::before { display: none; }
 	.kn-cart-sec td.actions > button[name="update_cart"] { float: none; width: 100%; }
 }
+
+/* WooCommerce "alt" buttons default to purple: keep them navy. */
+body.kn-native .button.alt, body.kn-native .checkout-button, body.kn-native .wc-proceed-to-checkout a.checkout-button { background: var(--kn-navy) !important; color: #fff !important; }
+body.kn-native .kn-cart-sec button[name="update_cart"]:disabled { background: #e5e7eb !important; color: #6b7280 !important; opacity: 1; }
+.kn-cart-sec table.shop_table td.product-name dl.variation dt { margin-right: 4px; }
+.kn-cart-sec .woocommerce-shipping-calculator .shipping-calculator-button { color: var(--kn-navy); }

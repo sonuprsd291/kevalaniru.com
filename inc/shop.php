@@ -149,7 +149,7 @@ add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
 		return '₹';
 	}
 	return $symbol;
-}, 999, 2 );
+}, PHP_INT_MAX, 2 );
 
 /** Price: "From ₹840" for variable products, sale price with the old one struck. */
 function kn_price_html( $product ) {
@@ -225,6 +225,8 @@ function kn_breadcrumb( $light = false ) {
 		'wrap_before' => '<nav class="kn-crumbs' . ( $light ? ' kn-crumbs--light' : '' ) . '" aria-label="' . esc_attr__( 'Breadcrumb', 'kevala-niru-child' ) . '">',
 		'wrap_after'  => '</nav>',
 		'home'        => __( 'Home', 'kevala-niru-child' ),
+		'before'      => '<span class="kn-crumbs__item">',
+		'after'       => '</span>',
 	) );
 }
 
@@ -235,8 +237,8 @@ add_filter( 'woocommerce_get_breadcrumb', function ( $crumbs ) {
 	}
 	$out = array();
 	foreach ( $crumbs as $c ) {
-		if ( isset( $c[0] ) && 'Uncategorized' === wp_strip_all_tags( $c[0] ) && is_product() ) {
-			$out[] = array( __( 'Shop', 'kevala-niru-child' ), home_url( '/products/' ) );
+		if ( isset( $c[0] ) && 'Uncategorized' === wp_strip_all_tags( $c[0] ) ) {
+			$out[] = array( __( 'Shop', 'kevala-niru-child' ), is_product() ? home_url( '/products/' ) : '' );
 			continue;
 		}
 		$out[] = $c;
@@ -271,20 +273,31 @@ function kn_clean_excerpt( $html ) {
 
 /** Pre-select the first in-stock option so the price shows and Add to cart works straight away. */
 add_filter( 'woocommerce_product_get_default_attributes', function ( $defaults, $product ) {
-	if ( $defaults || ! kn_shop_template() || ! is_product() || ! $product->is_type( 'variable' ) || get_queried_object_id() !== $product->get_id() ) {
+	if ( ! kn_shop_template() || ! is_product() || ! $product->is_type( 'variable' ) || get_queried_object_id() !== $product->get_id() ) {
 		return $defaults;
 	}
+	$defaults = (array) $defaults;
 	foreach ( $product->get_available_variations( 'objects' ) as $v ) {
-		if ( $v->is_in_stock() && $v->is_purchasable() ) {
-			$out = array();
-			foreach ( $v->get_variation_attributes( false ) as $name => $value ) {
-				if ( '' === $value ) {
-					return $defaults;
-				}
-				$out[ $name ] = $value;
-			}
-			return $out;
+		if ( ! $v->is_in_stock() || ! $v->is_purchasable() ) {
+			continue;
 		}
+		$attrs = $v->get_variation_attributes( false );
+		$fits  = true;
+		foreach ( $defaults as $name => $value ) {
+			if ( isset( $attrs[ $name ] ) && '' !== $attrs[ $name ] && $attrs[ $name ] !== $value ) {
+				$fits = false;
+				break;
+			}
+		}
+		if ( ! $fits ) {
+			continue;
+		}
+		foreach ( $attrs as $name => $value ) {
+			if ( '' !== $value && empty( $defaults[ $name ] ) ) {
+				$defaults[ $name ] = $value;
+			}
+		}
+		return $defaults;
 	}
 	return $defaults;
 }, 10, 2 );
