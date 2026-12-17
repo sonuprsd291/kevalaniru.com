@@ -493,4 +493,6 @@
 /* Elementor-built shop templates (single product, cart): the banner used a
    negative margin to slide under the old header; the new header overlays it. */
 .kn-chrome .shopengine-product-page .elementor > .e-con.e-parent:first-child,
-.kn-chrome [data-elementor-type] > .e-con.e-parent:first-child { margin-top: 0 !important; }
+.kn-chrome [data-elementor-type] > .e-con.e-parent:first-child,
+.kn-chrome [data-elementor-type] > .elementor-section-wrap > .e-con.e-parent:first-child,
+.kn-chrome [data-elementor-type] > .elementor-section-wrap > .elementor-section:first-child { margin-top: 0 !important; }
