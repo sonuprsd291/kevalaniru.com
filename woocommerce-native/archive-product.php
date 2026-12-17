@@ -23,7 +23,7 @@ kn_render_section(
 	<div class="kn-wrap">
 		<?php woocommerce_output_all_notices(); ?>
 		<?php if ( woocommerce_product_loop() ) : ?>
-			<?php if ( wc_get_loop_prop( 'total' ) > 8 ) : ?>
+			<?php if ( (int) $GLOBALS['wp_query']->found_posts > 8 ) : ?>
 				<div class="kn-archive__bar"><?php woocommerce_result_count(); ?><?php woocommerce_catalog_ordering(); ?></div>
 			<?php endif; ?>
 			<div class="kn-products">
