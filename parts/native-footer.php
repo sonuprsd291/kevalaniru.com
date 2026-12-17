@@ -54,7 +54,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<p class="kn-footer__pak"><a href="https://gabletoppak.com/" rel="noopener">Packaging powered by Gabletop Pak</a></p>
 	</div>
 </footer>
-<?php if ( kn_chrome_preview() ) : ?>
+<?php if ( kn_chrome_preview() && ! KN_NATIVE_LIVE ) : ?>
 <p class="kn-preview-pill">Preview: new header &amp; footer · <a href="<?php echo esc_url( add_query_arg( 'kn-native', '0' ) ); ?>">Exit preview</a></p>
 <?php endif; ?>
 <?php wp_footer(); ?>

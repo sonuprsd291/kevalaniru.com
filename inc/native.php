@@ -174,7 +174,7 @@ function kn_footer_links( $location, $fallback ) {
  * without changing the page itself. Not indexed.
  */
 function kn_preview_template() {
-	if ( ! kn_chrome_preview() || ! is_page() ) {
+	if ( ! kn_chrome() || ! is_page() ) {
 		return '';
 	}
 	$slug = get_post_field( 'post_name', get_queried_object_id() );
@@ -196,8 +196,13 @@ add_filter( 'template_include', function ( $template ) {
 	return $template;
 }, PHP_INT_MAX );
 
+function kn_is_comparison_view() {
+	// Preview before launch, or the old-site comparison view (?kn-native=0).
+	return ( kn_chrome_preview() && ! KN_NATIVE_LIVE ) || ( KN_NATIVE_LIVE && ! kn_live() );
+}
+
 add_action( 'wp_head', function () {
-	if ( kn_chrome_preview() ) {
+	if ( kn_is_comparison_view() ) {
 		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
 	}
 }, 1 );
@@ -316,8 +321,24 @@ function kn_chrome_preview() {
 	return $on;
 }
 
+/**
+ * Live switch: the native header, footer and page designs are the live site.
+ * ?kn-native=0 shows the old Elementor version for that one request
+ * (for comparison); set KN_NATIVE_LIVE to false to roll back.
+ */
+if ( ! defined( 'KN_NATIVE_LIVE' ) ) {
+	define( 'KN_NATIVE_LIVE', true );
+}
+
+function kn_live() {
+	if ( isset( $_GET['kn-native'] ) && '0' === (string) $_GET['kn-native'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return false;
+	}
+	return KN_NATIVE_LIVE || (bool) get_option( 'kn_native_chrome' );
+}
+
 function kn_chrome() {
-	return kn_chrome_preview() || (bool) get_option( 'kn_native_chrome' );
+	return kn_chrome_preview() || kn_live();
 }
 
 add_action( 'init', function () {
@@ -335,7 +356,7 @@ add_filter( 'litespeed_vary_cookies', function ( $cookies ) {
 } );
 
 add_action( 'template_redirect', function () {
-	if ( kn_chrome_preview() ) {
+	if ( kn_is_comparison_view() ) {
 		nocache_headers();
 		do_action( 'litespeed_control_set_nocache', 'kevala native preview' );
 	}
