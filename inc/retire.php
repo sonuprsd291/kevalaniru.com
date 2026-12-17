@@ -75,3 +75,62 @@ add_action( 'wp_loaded', function () {
 	file_put_contents( $dir . '/index.php', "<?php // Silence.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	file_put_contents( $dir . '/retire-report.json', wp_json_encode( $report, JSON_PRETTY_PRINT ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 }, 99 );
+
+/**
+ * One-time batch 2 (owner asked 2026-12-17: make the shop live and remove
+ * ShopEngine, Elementor and the unused social feed plugins; replace the
+ * Instagram feed with a theme grid). Instagram Feed is switched off only if
+ * the theme grid has posts to show.
+ */
+add_action( 'wp_loaded', function () {
+	// Runs only once the shop pages are live (KN_NATIVE_SHOP).
+	if ( ! kn_shop_live() || get_option( 'kn_retire_batch2' ) || wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+		return;
+	}
+	update_option( 'kn_retire_batch2', time(), false );
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+
+	$report = array( 'time' => gmdate( 'c' ), 'batch' => 2, 'deactivated' => array(), 'kept' => array(), 'not_active' => array() );
+
+	kn_ig_capture();
+	delete_transient( 'kn_ig_posts' );
+	$ig    = (array) get_option( 'kn_instagram', array() );
+	$posts = kn_ig_posts( 20 );
+	$report['instagram'] = array(
+		'accounts' => count( (array) ( $ig['accounts'] ?? array() ) ),
+		'snapshot' => count( (array) ( $ig['snapshot'] ?? array() ) ),
+		'from_api' => (bool) get_option( 'kn_ig_last' ),
+		'posts'    => count( $posts ),
+	);
+
+	$plan = array(
+		'elementor/elementor.php'                                    => true,
+		'elementor-pro/elementor-pro.php'                            => true,
+		'elementskit-lite/elementskit-lite.php'                      => true,
+		'premium-addons-for-elementor/premium-addons-for-elementor.php' => true,
+		'unlimited-elements-for-elementor-premium/unlimited-elements-pro.php' => true,
+		'skyboot-custom-icons-for-elementor/skyboot-custom-icons-for-elementor.php' => true,
+		'shopengine/shopengine.php'                                  => true,
+		'custom-facebook-feed/custom-facebook-feed.php'              => true,
+		'custom-twitter-feeds/custom-twitter-feed.php'               => true,
+		'feeds-for-tiktok/feeds-for-tiktok.php'                      => true,
+		'feeds-for-youtube/youtube-feed.php'                         => true,
+		'reviews-feed/sb-reviews.php'                                => true,
+		'instagram-feed/instagram-feed.php'                          => $posts ? true : 'theme grid has no posts yet',
+	);
+	$off = array();
+	foreach ( $plan as $file => $ok ) {
+		if ( ! is_plugin_active( $file ) ) {
+			$report['not_active'][] = $file;
+		} elseif ( true === $ok ) {
+			$off[] = $file;
+		} else {
+			$report['kept'][ $file ] = $ok;
+		}
+	}
+	if ( $off ) {
+		deactivate_plugins( $off );
+		$report['deactivated'] = $off;
+	}
+	file_put_contents( WP_CONTENT_DIR . '/uploads/kn-private/retire-report.json', wp_json_encode( $report, JSON_PRETTY_PRINT ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+}, 100 );

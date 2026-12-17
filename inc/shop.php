@@ -60,6 +60,16 @@ function kn_shop_template() {
 	if ( is_checkout() || is_account_page() ) {
 		return 'woocommerce-native/woo-page.php';
 	}
+	// Blog and other views Elementor Pro's theme builder used to draw.
+	if ( is_singular( 'post' ) ) {
+		return 'native/single-post.php';
+	}
+	if ( is_home() || is_search() || ( is_archive() && ! is_post_type_archive( 'product' ) ) ) {
+		return 'native/blog.php';
+	}
+	if ( is_404() ) {
+		return 'native/404.php';
+	}
 	return '';
 }
 
@@ -235,7 +245,7 @@ function kn_breadcrumb( $light = false ) {
 
 /** Uncategorized is the only category, so link the breadcrumb to the Products page instead. */
 add_filter( 'woocommerce_get_breadcrumb', function ( $crumbs ) {
-	if ( ! kn_shop_template() ) {
+	if ( ! kn_shop_template() || ! is_woocommerce() ) {
 		return $crumbs;
 	}
 	$out = array();

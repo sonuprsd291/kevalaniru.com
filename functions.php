@@ -32,3 +32,4 @@ require_once __DIR__ . '/inc/native.php';
 require_once __DIR__ . '/inc/shop.php';
 require_once __DIR__ . '/inc/replacements.php';
 require_once __DIR__ . '/inc/retire.php';
+require_once __DIR__ . '/inc/instagram.php';
