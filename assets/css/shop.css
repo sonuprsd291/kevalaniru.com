@@ -320,6 +320,7 @@ body.kn-native .kn-cart-sec button[name="update_cart"]:disabled { background: #e
 /* ---------- My account ---------- */
 .kn-woo-page--account .woocommerce { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
 .kn-woo-page--account .woocommerce > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
+.kn-woo-page--account .woocommerce::before, .kn-woo-page--account .woocommerce::after, .kn-cart-sec .woocommerce::before, .kn-cart-sec .woocommerce::after { display: none; }
 .kn-woo-page--account .woocommerce-MyAccount-navigation, .kn-woo-page--account .woocommerce-MyAccount-content { float: none; width: auto; }
 .kn-woo-page--account .woocommerce-MyAccount-navigation ul { list-style: none; margin: 0; padding: 10px; background: #fff; border: 1px solid #dbe4f0; border-radius: 20px; }
 .kn-woo-page--account .woocommerce-MyAccount-navigation a { display: block; padding: 11px 14px; border-radius: 12px; color: var(--kn-ink); font-weight: 600; font-size: 14px; text-decoration: none; }
