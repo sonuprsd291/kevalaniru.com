@@ -263,7 +263,7 @@ body.kn-native .kn-cart-sec button[name="update_cart"]:disabled { background: #e
 .kn-steps li.is-done::before { content: "✓"; background: var(--kn-accent-dark, #1c8c74); color: #fff; }
 .kn-steps a { color: inherit; text-decoration: none; }
 .kn-secure { flex-basis: 100%; display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--kn-accent-dark, #1c8c74); font-weight: 600; }
-.kn-secure svg { width: 16px; height: 16px; }
+.kn-secure svg { width: 16px; height: 16px; flex: none; }
 
 /* ---------- Checkout block ---------- */
 .kn-woo-page .wc-block-checkout, .kn-woo-page .wc-block-checkout * { font-family: var(--kn-font); }
@@ -373,4 +373,16 @@ body.kn-native .kn-woo-page .woocommerce-button, body.kn-native .kn-woo-page but
 	.kn-cart-sec td.actions .coupon { flex-wrap: nowrap; }
 	.kn-cart-sec td.actions .coupon input.input-text { flex: 1 1 auto; min-width: 0; width: auto !important; }
 	.kn-cart-sec td.actions .coupon .button { flex: 0 0 auto; width: auto !important; padding: 10px 18px; }
+}
+
+/* Checkout on phones: padded summary toggle, plain summary inside the form, full-width Place order. */
+.kn-woo-page .wc-block-checkout.is-mobile .wc-block-components-checkout-order-summary__title { padding: 18px 20px; margin: 0; }
+.kn-woo-page .wc-block-checkout.is-mobile .wc-block-components-checkout-order-summary__content { padding: 0 20px; }
+.kn-woo-page .wc-block-checkout__main .wp-block-woocommerce-checkout-order-summary-block { border: 0 !important; box-shadow: none; border-radius: 0; overflow: visible; }
+.kn-woo-page .wc-block-checkout__main .wc-block-components-checkout-order-summary__title { padding: 0 0 12px; }
+.kn-woo-page .wc-block-checkout__main .checkout-order-summary-block-fill { border-radius: 14px; }
+@media (max-width: 768px) {
+	.kn-woo-page .wc-block-checkout__main { overflow: hidden; }
+	.kn-woo-page .wc-block-checkout__actions_row { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
+	.kn-woo-page .wc-block-checkout__actions_row .wc-block-components-checkout-place-order-button { width: 100% !important; }
 }
