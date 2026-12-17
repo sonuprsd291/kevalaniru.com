@@ -57,6 +57,9 @@ function kn_shop_template() {
 	if ( is_cart() ) {
 		return 'woocommerce-native/cart.php';
 	}
+	if ( is_checkout() || is_account_page() ) {
+		return 'woocommerce-native/woo-page.php';
+	}
 	return '';
 }
 
