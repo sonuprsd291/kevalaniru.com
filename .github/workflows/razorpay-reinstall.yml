@@ -1,0 +1,42 @@
+name: Reinstall Razorpay for WooCommerce
+
+# Uploads a clean copy of Razorpay for WooCommerce from wordpress.org over the
+# damaged wp-content/plugins/woo-razorpay folder (its main file was removed in
+# the 8 Dec malware cleanup). Settings live in the database and are kept.
+# Also lists the suspicious site-tools-* plugin folder (read-only).
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/razorpay-request']
+
+permissions:
+  contents: read
+
+jobs:
+  reinstall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp unzip
+      - name: Download clean copy
+        run: |
+          curl -fsSL -o rzp.zip https://downloads.wordpress.org/plugin/woo-razorpay.latest-stable.zip
+          unzip -q rzp.zip -d clean
+          test -f clean/woo-razorpay/woo-razorpay.php
+          grep -m1 "Version" clean/woo-razorpay/woo-razorpay.php
+          find clean/woo-razorpay -type f | wc -l
+      - name: Upload over the damaged folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.SITE_FTP_USERNAME || secrets.FTP_USERNAME }}
+          P: ${{ secrets.SITE_FTP_USERNAME && secrets.SITE_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: |
+          ROOT=/
+          if lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -1 /public_html >/dev/null; bye" "$FTP_SERVER" 2>/dev/null; then ROOT=/public_html; fi
+          lftp -u "$U,$P" -e "set ftp:ssl-allow no; set net:max-retries 3; mirror -R --parallel=4 clean/woo-razorpay $ROOT/wp-content/plugins/woo-razorpay; bye" "$FTP_SERVER"
+          echo "== check"; lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -l $ROOT/wp-content/plugins/woo-razorpay/woo-razorpay.php; bye" "$FTP_SERVER"
+          echo "== site-tools folder (read-only)"
+          lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -lR $ROOT/wp-content/plugins/site-tools-82a0bf62f9a5b8ea; bye" "$FTP_SERVER" || true
+          mkdir -p st; lftp -u "$U,$P" -e "set ftp:ssl-allow no; mirror $ROOT/wp-content/plugins/site-tools-82a0bf62f9a5b8ea st; bye" "$FTP_SERVER" >/dev/null 2>&1 || true
+          for f in $(find st -type f -name '*.php' | head -5); do echo "===== $f"; head -c 3000 "$f"; echo; done

@@ -574,3 +574,20 @@ add_action( 'init', function () {
 	add_filter( 'use_block_editor_for_post', '__return_false', 100 );
 	add_filter( 'use_widgets_block_editor', '__return_false' );
 } );
+
+/**
+ * One-time: switch Razorpay for WooCommerce back on after its clean copy is
+ * uploaded by razorpay-reinstall.yml (its main file was removed in the
+ * 8 Dec malware cleanup, which silently deactivated it).
+ */
+add_action( 'init', function () {
+	$plugin = 'woo-razorpay/woo-razorpay.php';
+	if ( get_option( 'kn_razorpay_reactivated' ) || ! file_exists( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+		return;
+	}
+	update_option( 'kn_razorpay_reactivated', time(), false );
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	if ( ! is_plugin_active( $plugin ) ) {
+		activate_plugin( $plugin );
+	}
+}, 1 );
