@@ -249,3 +249,4 @@ body.kn-native .button.alt, body.kn-native .checkout-button, body.kn-native .wc-
 body.kn-native .kn-cart-sec button[name="update_cart"]:disabled { background: #e5e7eb !important; color: #6b7280 !important; opacity: 1; }
 .kn-cart-sec table.shop_table td.product-name dl.variation dt { margin-right: 4px; }
 .kn-cart-sec .woocommerce-shipping-calculator .shipping-calculator-button { color: var(--kn-navy); }
+.kn-pdp__price .woocs_price_code, .kn-sticky__price .woocs_price_code, .kn-pcard__price .woocs_price_code { display: contents; }

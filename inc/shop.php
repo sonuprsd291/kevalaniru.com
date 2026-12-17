@@ -266,7 +266,7 @@ function kn_product_brand( $product ) {
  * (the page now shows the live per-pack price) and empty paragraphs.
  */
 function kn_clean_excerpt( $html ) {
-	$html = preg_replace( '#<p>\s*(<strong>)?\s*Price of[^<]*(</strong>)?\s*</p>#iu', '', (string) $html );
+	$html = preg_replace( '#<p[^>]*>(?:(?!</p>).)*?Price of(?:(?!</p>).)*</p>#isu', '', (string) $html );
 	$html = preg_replace( '#<p>(\s|&nbsp;|\x{00a0})*</p>#u', '', $html );
 	return trim( $html );
 }

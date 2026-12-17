@@ -88,6 +88,23 @@
 		list.after( more );
 	}
 
+	// Pick the first available value for any option left empty, so the price shows straight away.
+	$( function () {
+		var form = $( 'form.variations_form' );
+		setTimeout( function () {
+			form.find( 'table.variations select' ).each( function () {
+				if ( ! this.value ) {
+					var opt = $( this ).find( 'option' ).filter( function () {
+						return this.value && ! this.disabled;
+					} ).first();
+					if ( opt.length ) {
+						$( this ).val( opt.val() ).trigger( 'change' );
+					}
+				}
+			} );
+		}, 300 );
+	} );
+
 	$( 'form.variations_form' )
 		.on( 'found_variation', function ( e, v ) {
 			showBadge( map[ v.variation_id ] );
