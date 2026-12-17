@@ -29,3 +29,4 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 20 );
 require_once __DIR__ . '/inc/sections.php';
 require_once __DIR__ . '/inc/native.php';
+require_once __DIR__ . '/inc/shop.php';
