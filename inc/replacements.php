@@ -211,8 +211,8 @@ function kn_gtm_id() {
 		return KN_GTM_ID;
 	}
 	$s = (array) ( kn_handover( 'gtm' )['settings'] ?? array() );
-	// GTM4WP could keep the container switched off (only the dataLayer was printed); keep it that way.
-	if ( ( array_key_exists( 'container-on', $s ) && empty( $s['container-on'] ) ) || ( isset( $s['gtm-code-placement'] ) && 1 === (int) $s['gtm-code-placement'] ) ) {
+	// GTM4WP placement 3 = "Off" (it printed only the dataLayer, no container); keep it that way.
+	if ( ( array_key_exists( 'container-on', $s ) && empty( $s['container-on'] ) ) || ( isset( $s['gtm-code-placement'] ) && 3 === (int) $s['gtm-code-placement'] ) ) {
 		return '';
 	}
 	$id = isset( $s['gtm-code'] ) ? trim( explode( ',', $s['gtm-code'] )[0] ) : '';
