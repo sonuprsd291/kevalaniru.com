@@ -332,6 +332,23 @@ add_action( 'woocommerce_add_to_cart', function ( $key, $product_id, $qty, $vari
 }, 10, 4 );
 
 /* ---------- Header/footer snippets (WPCode Lite) ---------- */
+/**
+ * Code of one snippet, ready to print. WPCode stored its global header, body
+ * and footer boxes with escaped quotes and unescaped them on output; without
+ * that, the GA4 tag and the structured data in them are broken.
+ */
+function kn_snippet_code( $snip ) {
+	$code = (string) $snip['code'];
+	if ( 0 === strpos( (string) $snip['id'], 'ihaf_' ) ) {
+		$code = wp_unslash( $code );
+	}
+	// The header box also claims a 4.9 rating from 9,074 reviews on every page.
+	// No reviews on the site back it, so it is dropped, not repaired.
+	return preg_replace_callback( '#<script[^>]*application/ld\+json[^>]*>.*?</script>\s*#is', function ( $m ) {
+		return false !== stripos( $m[0], 'aggregateRating' ) ? '' : $m[0];
+	}, $code );
+}
+
 function kn_snippets_for( $locations ) {
 	$snips = (array) ( kn_handover( 'snippets' )['settings'] ?? array() );
 	$snips = array_filter( $snips, function ( $s ) use ( $locations ) {
@@ -341,6 +358,7 @@ function kn_snippets_for( $locations ) {
 		return $a['priority'] <=> $b['priority'];
 	} );
 	foreach ( $snips as $s ) {
+		$s['code'] = kn_snippet_code( $s );
 		if ( 'js' === $s['type'] ) {
 			echo "<script>\n" . $s['code'] . "\n</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-authored snippet.
 		} elseif ( 'css' === $s['type'] ) {
