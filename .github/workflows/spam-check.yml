@@ -1,0 +1,64 @@
+name: Public spam check (read-only)
+
+# Looks for injected spam (casino, betting, pharma, adult) in the public sitemap
+# and REST API, and checks for spam redirects. Sends only anonymous GET requests.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/spam-check-request']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check
+        env:
+          SITE: https://kevalaniru.com
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+          SPAM='casino|slot|gambl|betting|\bbet\b|poker|roulette|jackpot|baccarat|togel|judi|gacor|viagra|cialis|pharma|porn|xxx|escort|loan|crypto|bitcoin|forex|essay'
+          echo "===== REPORT START ====="
+          echo "## Sitemaps"
+          curl -sS -m 30 -A "$UA" "$SITE/sitemap_index.xml" -o idx.xml -w "sitemap_index.xml %{http_code}\n"
+          grep -oE '<loc>[^<]+</loc>' idx.xml | sed 's/<[^>]*>//g' | tee maps.txt
+          : > urls.txt
+          while read -r m; do curl -sS -m 30 -A "$UA" "$m" | grep -oE '<loc>[^<]+</loc>' | sed 's/<[^>]*>//g' >> urls.txt; done < maps.txt
+          echo "Total URLs in sitemaps: $(wc -l < urls.txt)"
+          echo "## Sitemap URLs matching spam words"
+          grep -iE "$SPAM" urls.txt || echo "none"
+          echo "## Sitemap URLs not on kevalaniru.com"
+          grep -v '^https://kevalaniru.com' urls.txt || echo "none"
+          echo "## Posts (all public, newest first)"
+          for t in posts pages; do
+            for pg in 1 2 3 4 5; do
+              curl -sS -m 30 -A "$UA" "$SITE/wp-json/wp/v2/$t?per_page=100&page=$pg&_fields=id,date,modified,status,slug,link,author,title" -o p.json || break
+              jq -e 'type=="array" and length>0' p.json >/dev/null 2>&1 || break
+              jq -r --arg t "$t" '.[] | "\($t) id=\(.id) date=\(.date) author=\(.author) \(.link) | \(.title.rendered)"' p.json >> items.txt
+            done
+          done
+          echo "Total public posts+pages: $(wc -l < items.txt 2>/dev/null || echo 0)"
+          echo "## Posts/pages matching spam words"
+          grep -iE "$SPAM" items.txt || echo "none"
+          echo "## Newest 15 posts"
+          grep '^posts' items.txt | sort -t= -k3 -r | head -15
+          echo "## REST search: casino"
+          for t in posts pages; do curl -sS -m 30 -A "$UA" "$SITE/wp-json/wp/v2/$t?search=casino&_fields=id,date,link,author,status,title" | jq -r 'if type=="array" then .[] | "\(.id) \(.date) author=\(.author) \(.link) | \(.title.rendered)" else . end'; done
+          echo "## Spam-word URLs: content and authors"
+          grep -iE "$SPAM" urls.txt | head -10 | while read -r u; do
+            code=$(curl -sS -m 30 -A "$UA" -o page.html -w "%{http_code} -> %{redirect_url}" "$u")
+            echo "- $u : HTTP $code"
+            grep -oE '<link rel="shortlink" href="[^"]+"' page.html | head -1
+            grep -oiE '<meta name="author" content="[^"]+"|"author":\{"@type":"Person","name":"[^"]+"' page.html | head -1
+          done
+          echo "## Redirect check (homepage as Google visitor / bot)"
+          curl -sS -m 30 -o /dev/null -A "$UA" -e "https://www.google.com/" -w "visitor-from-google: %{http_code} %{redirect_url}\n" "$SITE/"
+          curl -sS -m 30 -o /dev/null -A "Googlebot/2.1 (+http://www.google.com/bot.html)" -w "googlebot: %{http_code} %{redirect_url}\n" "$SITE/"
+          curl -sS -m 30 -A "Googlebot/2.1 (+http://www.google.com/bot.html)" "$SITE/" | grep -ioE "$SPAM" | sort | uniq -c | head || true
+          echo "## External script hosts on homepage"
+          curl -sS -m 30 -A "$UA" "$SITE/" | grep -oE '<script[^>]+src="https?://[^"/]+' | sed 's/.*src="//' | sort | uniq -c
+          echo "===== REPORT END ====="
