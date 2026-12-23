@@ -161,7 +161,7 @@ function kn_distributor_area( $d ) {
 			),
 			array(
 				'type'  => 'facts',
-				'title' => 'What you need to start',
+				'title' => $d['start'],
 				'rows'  => array(
 					'Minimum investment' => '₹5–7 lakh',
 					'First order'        => '9 tonnes, about 690 cases of 500 ml',
@@ -174,13 +174,13 @@ function kn_distributor_area( $d ) {
 			array(
 				'type'  => 'faq',
 				'tone'  => 'cream',
-				'title' => 'Questions from ' . $d['name'],
+				'title' => 'Questions about distributing in ' . $d['name'],
 				'items' => $d['faqs'],
 			),
 			array(
 				'type'  => 'enquiry',
 				'title' => 'Apply for ' . $d['name'],
-				'text'  => $d['apply'],
+				'text'  => $d['apply'] . "\n\nAfter you send the form, our team speaks with you about your area and buyers, then shares the price list and terms.",
 			),
 			array(
 				'type'  => 'link_list',
@@ -267,6 +267,16 @@ function kn_render_distributor_section( $s ) {
  */
 add_action( 'wp_loaded', function () {
 	if ( get_option( 'kn_distributor_pages_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	// Wait until every content file has been uploaded.
+	$dir = get_stylesheet_directory() . '/content/pages/';
+	foreach ( array_keys( kn_distributor_areas() ) as $area ) {
+		if ( ! is_readable( $dir . trim( kn_distributor_url( $area ), '/' ) . '.php' ) ) {
+			return;
+		}
+	}
+	if ( ! is_readable( $dir . 'master-distributor-page.php' ) ) {
 		return;
 	}
 	$log = array( 'time' => gmdate( 'c' ) );

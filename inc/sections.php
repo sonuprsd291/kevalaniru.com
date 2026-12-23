@@ -252,7 +252,9 @@ function kn_render_section( $s, $index ) {
 
 		default:
 			// facts, faq, link_list, enquiry.
-			kn_render_distributor_section( $s );
+			if ( function_exists( 'kn_render_distributor_section' ) ) {
+				kn_render_distributor_section( $s );
+			}
 			break;
 	}
 }

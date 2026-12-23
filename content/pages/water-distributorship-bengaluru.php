@@ -4,7 +4,8 @@ return kn_distributor_area( array(
 	'name'            => 'Bengaluru',
 	'seo_title'       => 'Packaged Drinking Water Distributor in Bangalore',
 	'seo_description' => 'Become a packaged drinking water distributor in Bangalore. Kevala Niru cartons are filled in the city, for offices, cafés and hotels. ₹5–7 lakh.',
-	'h1'              => 'Packaged drinking water distributorship in Bangalore',
+	'h1'              => 'Become a packaged drinking water distributor in Bangalore',
+	'start'           => 'Packaged drinking water distributorship in Bengaluru: what you need to start',
 	'intro'           => 'Kevala Niru packaged drinking water is filled in Bangalore and sold in gable-top cartons. For a distributor that means a short trip from plant to store, and a pack that stands apart in a city full of offices, cafés and breweries.',
 	'local'           => array(
 		'title' => 'Karnataka’s rule for government offices',
@@ -39,9 +40,12 @@ The order does not cover private offices, hotels or shops, and it does not name 
 	'delivery'        => 'Your own delivery, planned by corridor',
 	'faqs'            => array(
 		array( 'Is Kevala Niru mineral water?', 'No. Kevala Niru is packaged drinking water: purified in several stages, with added minerals. Call it that when you sell it.' ),
-		array( 'Can I apply for a drinking water dealership in Bangalore if I already sell 20-litre cans?', 'Yes, and it helps. Your office customers already trust your delivery, and cartons serve their meeting rooms, not the dispenser.' ),
+		array( 'Can I apply for a drinking water dealership in Bengaluru if I already sell 20-litre cans?', 'Yes, and it helps. Your office customers already trust your delivery, and cartons serve their meeting rooms, not the dispenser.' ),
 		array( 'Can I collect stock from the Bangalore plant?', 'We’ll go through dispatch and collection when we speak.' ),
 		array( 'What does a packaged drinking water distributorship in Bangalore need?', 'A minimum investment of ₹5–7 lakh, a 9-tonne first order, dry storage and experience of selling water.' ),
+		array( 'How is it different from the water cans offices already buy?', 'Cans fill the dispenser for staff. Cartons go where guests sit: meeting rooms, receptions and events. Most offices will need both, so you are not asking anyone to cancel a supplier.' ),
+		array( 'What if a tech company moves to remote work?', 'Office orders can drop quickly. Keep cafés, gyms and hotels on your list so one change doesn’t empty your round. Stock keeps for 9 months.' ),
+		array( 'Can I try Kevala Niru before I apply?', 'Yes. Buy a pack from <a href="/products/">our online shop</a> and leave it in one client’s meeting room. A packaged drinking water distributor in Bangalore learns a lot from what is left at the end of the day.' ),
 	),
 	'apply'           => 'Tell us which side of the city you serve and how many offices or cafés you supply.',
 	'near'            => array( 'chennai', 'hyderabad', 'kochi' ),

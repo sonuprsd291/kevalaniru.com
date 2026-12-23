@@ -4,7 +4,8 @@ return kn_distributor_area( array(
 	'name'            => 'Delhi',
 	'seo_title'       => 'Alkaline Water Distributor in Delhi | Kevala Niru',
 	'seo_description' => 'Apply for an alkaline water distributorship in Delhi. Supply AlKind Wtr and Boxed Aqua cartons to hotels, restaurants and offices. Investment ₹5–7 lakh.',
-	'h1'              => 'Alkaline water distributorship in Delhi',
+	'h1'              => 'Become an alkaline water distributor in Delhi',
+	'start'           => 'Alkaline water distributorship in Delhi: what you need to start',
 	'intro'           => 'Delhi’s hotels, restaurants and offices are offered new water brands all the time, nearly all of them in plastic bottles. AlKind Wtr alkaline water comes in a carton. It gives you something to put on the desk before you mention price.',
 	'local'           => array(
 		'title' => 'Compete on something other than price',
@@ -40,9 +41,12 @@ Restaurants that spend on interiors, embassies and event companies that host gue
 	'delivery'        => 'Your own delivery, planned around no-entry hours',
 	'faqs'            => array(
 		array( 'Can I supply Delhi government offices?', 'Not with a ban-led pitch. A <a href="https://pwddelhi.gov.in/writeread/Circular/Cir_202407311439038052.pdf" target="_blank" rel="noopener">public works circular</a> advises government offices to use reusable bottles and dispensers. A carton is used once, so aim at private buyers.' ),
-		array( 'Is a mineral water distributorship in Delhi available too?', 'Yes, for Boxed Aqua natural mineral water. You can take it with AlKind Wtr or apply for one of them.' ),
+		array( 'Can I be a mineral water distributor in Delhi too?', 'Yes. We offer a natural mineral water distributorship in Delhi for Boxed Aqua. You can take it with AlKind Wtr or apply for one of them.' ),
 		array( 'Can I also deliver to Noida and Gurugram?', 'Tell us in your enquiry. Gurugram falls under our Haryana area and Noida under Uttar Pradesh, so we agree the boundary first.' ),
 		array( 'What do I need to start?', 'A record of selling water, dry covered storage, a delivery vehicle and ₹5–7 lakh. The first order is 9 tonnes.' ),
+		array( 'Why would a restaurant choose alkaline water over mineral water?', 'Some diners ask for it, and it gives the menu a second option. Natural mineral water is still the safer first listing. An alkaline water distributor in Delhi who also carries Boxed Aqua can answer both requests.' ),
+		array( 'What if buyers say it costs more than a PET bottle?', 'Some will. Leave those accounts and look for places where the pack is seen by guests. Taste matters too, so take packs from <a href="/products/">our online shop</a> to the first meeting.' ),
+		array( 'Is there a mineral water dealership in Delhi for a single market or colony?', 'Tell us the area you serve and the buyers you have. A 9-tonne first order is about 690 cases of 500 ml, so make sure the area can use that much.' ),
 	),
 	'apply'           => 'Tell us which parts of Delhi you serve and the kind of buyers you have.',
 	'near'            => array( 'haryana', 'uttar-pradesh', 'rajasthan', 'chandigarh' ),
