@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DBS Site Shield
  * Description:       Lightweight WordPress security without a big security plugin: login limit, email login code for admins, admin-account guard and alerts, no PHP in uploads, XML-RPC off, hidden usernames and security headers. Each part can be switched on or off under Settings > Site Shield.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Marketing With DBS
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DBS_SHIELD_VERSION', '1.0.0' );
+define( 'DBS_SHIELD_VERSION', '1.0.1' );
 
 /**
  * Features, their labels and help text. All are on by default.
@@ -140,7 +140,7 @@ if ( dbs_shield_on( 'headers' ) ) {
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'X-Frame-Options: SAMEORIGIN' );
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
-		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)' );
+		header( 'Permissions-Policy: camera=(), microphone=(), geolocation=()' );
 		if ( is_ssl() ) {
 			header( 'Strict-Transport-Security: max-age=31536000' );
 		}
