@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DBS Site Shield
  * Description:       Lightweight WordPress security without a big security plugin: login limit, email login code for admins, admin-account guard and alerts, no PHP in uploads, XML-RPC off, hidden usernames and security headers. Each part can be switched on or off under Settings > Site Shield.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Marketing With DBS
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DBS_SHIELD_VERSION', '1.0.1' );
+define( 'DBS_SHIELD_VERSION', '1.1.0' );
 
 /**
  * Features, their labels and help text. All are on by default.
@@ -32,7 +32,7 @@ function dbs_shield_features() {
 		'login_errors'  => array( 'Same error for every failed login', 'Attackers cannot tell whether a username exists.' ),
 		'headers'       => array( 'Browser security headers', 'nosniff, SAMEORIGIN framing, referrer policy, permissions policy and HSTS on HTTPS.' ),
 		'login_limit'   => array( 'Limit failed logins', '5 wrong passwords for one username from one address lock that pair for 15 minutes; 20 failures from one address in an hour lock the address for an hour.' ),
-		'login_code'    => array( 'Email login code for administrators', 'After the right password, administrators get a 6-digit code by email and enter it on wp-login.php. Make sure site email works before turning this on.' ),
+		'login_code'    => array( 'Email login code for administrators', 'After the right password, administrators get a 6-digit code by email and enter it on a second screen. Make sure site email works before turning this on.' ),
 		'admin_guard'   => array( 'Admin guard and alerts', 'Anyone made an administrator without a logged-in admin doing it is turned back into a subscriber. New admins, and any change to the admin list found by an hourly check, are emailed to the site admin address.' ),
 		'app_passwords' => array( 'Application passwords only for administrators', 'Customers and other roles cannot create API passwords.' ),
 		'uploads_php'   => array( 'Block PHP in the uploads folder', 'Adds a rule to wp-content/uploads/.htaccess so PHP files there cannot run. Backdoors are usually hidden in uploads.' ),
@@ -122,7 +122,7 @@ if ( dbs_shield_on( 'hide_users' ) ) {
 if ( dbs_shield_on( 'login_errors' ) ) {
 	add_filter( 'login_errors', function ( $error ) {
 		// Keep this plugin's own messages (lockout, email code) visible.
-		foreach ( array( 'Too many failed logins', 'email code', '6-digit code', 'login code' ) as $ours ) {
+		foreach ( array( 'Too many failed logins', 'login code' ) as $ours ) {
 			if ( false !== stripos( wp_strip_all_tags( (string) $error ), $ours ) ) {
 				return $error;
 			}
@@ -180,43 +180,146 @@ if ( dbs_shield_on( 'login_limit' ) && ! dbs_shield_login_off() ) {
 	} );
 }
 
-/* 8. Email login code for administrators. Application passwords are checked separately by WordPress and are not affected. */
+/*
+ * 8. Email login code for administrators (two-step login).
+ *    Step 1: username and password as usual. Step 2: a separate screen asks
+ *    only for the 6-digit code that was emailed. Works for wp-login.php and
+ *    the WooCommerce My Account login. Application passwords are checked
+ *    separately by WordPress and are not affected.
+ */
 if ( dbs_shield_on( 'login_code' ) && ! dbs_shield_login_off() ) {
-	add_action( 'login_form', function () {
-		echo '<p><label for="dbs_code">' . esc_html__( 'Email code (admins only)', 'dbs-site-shield' ) . '</label>';
-		echo '<input type="text" name="dbs_code" id="dbs_code" class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" value=""></p>';
-	} );
 
-	add_filter( 'authenticate', function ( $user ) {
-		if ( ! ( $user instanceof WP_User ) || ! user_can( $user, 'manage_options' ) ) {
-			return $user;
-		}
-		if ( ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
-			return $user;
-		}
-		$code   = isset( $_POST['dbs_code'] ) ? preg_replace( '/\D/', '', wp_unslash( $_POST['dbs_code'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$stored = get_user_meta( $user->ID, '_dbs_login_code', true );
+	// Remember the session token WordPress creates at login, so it can be cancelled until the code is entered.
+	add_action( 'set_logged_in_cookie', function ( $cookie, $expire, $expiration, $user_id, $scheme, $token ) {
+		$GLOBALS['dbs_shield_login_token'] = $token;
+	}, 10, 6 );
 
-		if ( $code && is_array( $stored ) && $stored['exp'] > time() && wp_check_password( $code, $stored['hash'] ) ) {
-			delete_user_meta( $user->ID, '_dbs_login_code' );
-			return $user;
+	function dbs_shield_send_code( $user ) {
+		$code = (string) wp_rand( 100000, 999999 );
+		$data = get_user_meta( $user->ID, '_dbs_2fa', true );
+		if ( ! is_array( $data ) ) {
+			return false;
 		}
-		if ( $code ) {
-			return new WP_Error( 'dbs_bad_code', __( 'That email code is wrong or has expired. Enter your password again to get a new code.', 'dbs-site-shield' ) );
-		}
-
-		$new = (string) wp_rand( 100000, 999999 );
-		update_user_meta( $user->ID, '_dbs_login_code', array( 'hash' => wp_hash_password( $new ), 'exp' => time() + 10 * MINUTE_IN_SECONDS ) );
-		$sent = wp_mail(
+		$data['code']  = wp_hash_password( $code );
+		$data['exp']   = time() + 10 * MINUTE_IN_SECONDS;
+		$data['tries'] = 0;
+		update_user_meta( $user->ID, '_dbs_2fa', $data );
+		return wp_mail(
 			$user->user_email,
 			sprintf( '[%s] Your login code', dbs_shield_site() ),
-			sprintf( "Your login code is: %s\n\nIt works for 10 minutes. Requested from IP %s.\nIf this wasn't you, change your password now.", $new, dbs_shield_ip() )
+			sprintf( "Your login code is: %s\n\nIt works for 10 minutes. Requested from IP %s.\nIf this wasn't you, change your password now.", $code, dbs_shield_ip() )
 		);
-		if ( ! $sent ) {
-			return new WP_Error( 'dbs_mail_failed', __( 'We could not email your login code. Fix the site email settings, or use the emergency switch in the plugin notes.', 'dbs-site-shield' ) );
+	}
+
+	function dbs_shield_code_url( $user_id, $token, $redirect_to ) {
+		return add_query_arg(
+			array(
+				'action'      => 'dbs_code',
+				'u'           => (int) $user_id,
+				't'           => rawurlencode( $token ),
+				'redirect_to' => rawurlencode( $redirect_to ),
+			),
+			wp_login_url()
+		);
+	}
+
+	// After the password is accepted: cancel the login, email a code, send the admin to the code screen.
+	add_action( 'wp_login', function ( $login, $user ) {
+		if ( ! empty( $GLOBALS['dbs_shield_code_ok'] ) || ! user_can( $user, 'manage_options' ) ) {
+			return;
 		}
-		return new WP_Error( 'dbs_code_sent', __( 'We emailed you a 6-digit code. Enter your password again together with the code in the "Email code" box. Administrators must log in at /wp-login.php.', 'dbs-site-shield' ) );
-	}, 99 );
+		if ( ( defined( 'XMLRPC_REQUEST' ) && XMLRPC_REQUEST ) || ( defined( 'WP_CLI' ) && WP_CLI ) || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+		if ( ! empty( $GLOBALS['dbs_shield_login_token'] ) ) {
+			WP_Session_Tokens::get_instance( $user->ID )->destroy( $GLOBALS['dbs_shield_login_token'] );
+		}
+		wp_clear_auth_cookie();
+
+		$token       = wp_generate_password( 32, false );
+		$redirect_to = isset( $_REQUEST['redirect_to'] ) ? wp_unslash( $_REQUEST['redirect_to'] ) : admin_url(); // phpcs:ignore WordPress.Security.NonceVerification
+		update_user_meta( $user->ID, '_dbs_2fa', array(
+			'token'    => wp_hash( $token ),
+			'remember' => ! empty( $_POST['rememberme'] ), // phpcs:ignore WordPress.Security.NonceVerification
+			'redirect' => wp_validate_redirect( $redirect_to, admin_url() ),
+			'start'    => time(),
+		) );
+		$sent = dbs_shield_send_code( $user );
+		$url  = dbs_shield_code_url( $user->ID, $token, $redirect_to );
+		if ( ! $sent ) {
+			$url = add_query_arg( 'dbs_mail', 'failed', $url );
+		}
+		wp_safe_redirect( $url );
+		exit;
+	}, 1, 2 );
+
+	// The code screen: wp-login.php?action=dbs_code
+	add_action( 'login_form_dbs_code', function () {
+		$user_id = isset( $_REQUEST['u'] ) ? absint( $_REQUEST['u'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
+		$token   = isset( $_REQUEST['t'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['t'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$user    = $user_id ? get_userdata( $user_id ) : false;
+		$data    = $user ? get_user_meta( $user_id, '_dbs_2fa', true ) : '';
+		$valid   = $user && is_array( $data ) && $token && hash_equals( (string) $data['token'], wp_hash( $token ) ) && time() - (int) $data['start'] < 30 * MINUTE_IN_SECONDS;
+
+		if ( ! $valid ) {
+			wp_safe_redirect( add_query_arg( 'dbs_expired', '1', wp_login_url() ) );
+			exit;
+		}
+
+		$error = '';
+		$note  = __( 'We emailed a 6-digit code to you. Enter it below to finish logging in.', 'dbs-site-shield' );
+		if ( isset( $_GET['dbs_mail'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$error = __( 'We could not email your code. Fix the site email settings, or use the emergency switch in the plugin notes.', 'dbs-site-shield' );
+		}
+
+		if ( isset( $_POST['dbs_resend'] ) && check_admin_referer( 'dbs_code_' . $user_id ) ) {
+			$note = dbs_shield_send_code( $user ) ? __( 'A new code is on its way.', 'dbs-site-shield' ) : __( 'We could not email a new code.', 'dbs-site-shield' );
+			$data = get_user_meta( $user_id, '_dbs_2fa', true );
+		} elseif ( isset( $_POST['dbs_code'] ) && check_admin_referer( 'dbs_code_' . $user_id ) ) {
+			$code = preg_replace( '/\D/', '', wp_unslash( $_POST['dbs_code'] ) );
+			if ( (int) $data['tries'] >= 5 || (int) $data['exp'] < time() ) {
+				$error = __( 'This code has expired or was entered wrong too many times. Click "Send a new code".', 'dbs-site-shield' );
+			} elseif ( $code && wp_check_password( $code, $data['code'] ) ) {
+				delete_user_meta( $user_id, '_dbs_2fa' );
+				$GLOBALS['dbs_shield_code_ok'] = true;
+				wp_set_auth_cookie( $user_id, (bool) $data['remember'], is_ssl() );
+				do_action( 'wp_login', $user->user_login, $user );
+				wp_safe_redirect( $data['redirect'] ? $data['redirect'] : admin_url() );
+				exit;
+			} else {
+				$data['tries'] = (int) $data['tries'] + 1;
+				update_user_meta( $user_id, '_dbs_2fa', $data );
+				$error = __( 'That code is not right. Please check the email and try again.', 'dbs-site-shield' );
+			}
+		}
+
+		login_header( __( 'Enter your login code', 'dbs-site-shield' ), '<p class="message">' . esc_html( $note ) . '</p>', $error ? new WP_Error( 'dbs_code', $error ) : null );
+		?>
+		<form name="dbs_code_form" id="loginform" action="<?php echo esc_url( dbs_shield_code_url( $user_id, $token, '' ) ); ?>" method="post">
+			<p>
+				<label for="dbs_code"><?php esc_html_e( 'Login code', 'dbs-site-shield' ); ?></label>
+				<input type="text" name="dbs_code" id="dbs_code" class="input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" autofocus>
+			</p>
+			<?php wp_nonce_field( 'dbs_code_' . $user_id ); ?>
+			<p class="submit">
+				<input type="submit" class="button button-primary button-large" value="<?php esc_attr_e( 'Log In', 'dbs-site-shield' ); ?>">
+			</p>
+		</form>
+		<form method="post" action="<?php echo esc_url( dbs_shield_code_url( $user_id, $token, '' ) ); ?>" style="margin-top:16px;text-align:center">
+			<?php wp_nonce_field( 'dbs_code_' . $user_id ); ?>
+			<button type="submit" name="dbs_resend" value="1" class="button-link"><?php esc_html_e( 'Send a new code', 'dbs-site-shield' ); ?></button>
+		</form>
+		<?php
+		login_footer( 'dbs_code' );
+		exit;
+	} );
+
+	add_filter( 'wp_login_errors', function ( $errors ) {
+		if ( isset( $_GET['dbs_expired'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$errors->add( 'dbs_expired', __( 'Your login code screen expired. Please log in again.', 'dbs-site-shield' ), 'message' );
+		}
+		return $errors;
+	} );
 }
 
 /* 9. Admin guard and alerts. */

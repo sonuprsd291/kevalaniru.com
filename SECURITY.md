@@ -19,16 +19,16 @@ Everything below is in our own plugin, **DBS Site Shield** (`plugins/dbs-site-sh
 | 5 | Same error for every failed login | Attackers can't tell whether a username exists. |
 | 6 | Browser security headers | Stops the site being framed by other sites, and similar browser tricks. |
 | 7 | Login limit | 5 wrong passwords for a username from one address locks that pair for 15 minutes. 20 failures from one address in an hour locks it for an hour. |
-| 8 | Email login code for admins | After the right password, admins get a 6-digit code by email (valid 10 minutes) and enter it in the **Email code** box on `/wp-login.php`. A stolen password alone is no longer enough. |
+| 8 | Email login code for admins | After the right password, admins see a second screen and enter the 6-digit code that was emailed to them (valid 10 minutes). A stolen password alone is no longer enough. |
 | 9 | Admin guard and alerts | Anyone made an administrator without a logged-in admin doing it is turned back into a subscriber at once, and you get an email. Every new admin is emailed to the site admin address, and an hourly check emails you if the admin list changes (even if someone adds an admin straight into the database). |
 | 10 | App passwords only for admins | Customers can't create API passwords. |
 | 11 | No PHP in uploads | Adds a rule to `wp-content/uploads/.htaccess` so PHP files there can't run. Hackers usually hide backdoors in uploads. |
 
 ## How to log in as an admin from now on
 
-1. Go to `https://kevalaniru.com/wp-login.php`.
-2. Enter your username and password, leave **Email code** empty, and click **Log In**.
-3. The page says a code was emailed. Open your email, then enter your password again **and** the 6-digit code, and click **Log In**.
+1. Log in as usual with your username and password (at `/wp-login.php` or the shop's My Account page).
+2. A second screen asks for your **login code**. Open your email, type the 6-digit code and click **Log In**.
+3. If the email doesn't arrive, click **Send a new code**.
 
 Customers are not affected: they log in as before, with no code.
 
