@@ -38,7 +38,7 @@ while ( have_posts() ) :
 					<h1 class="kn-pdp__title product_title"><?php the_title(); ?></h1>
 					<div class="kn-pdp__pricebox">
 						<div class="kn-pdp__price" data-default="<?php echo esc_attr( kn_price_html( $product ) ); ?>"><?php echo kn_price_html( $product ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-						<p class="kn-pdp__unit" hidden></p>
+						<p class="kn-pdp__unit" data-symbol="<?php echo esc_attr( html_entity_decode( get_woocommerce_currency_symbol() ) ); ?>" hidden></p>
 						<p class="kn-pdp__tax"><?php esc_html_e( 'Inclusive of all taxes', 'kevala-niru-child' ); ?></p>
 					</div>
 					<?php $kn_excerpt = kn_clean_excerpt( apply_filters( 'woocommerce_short_description', $product->get_short_description() ) ); ?>
