@@ -167,6 +167,33 @@ add_filter( 'woocommerce_currency_symbol', function ( $symbol, $currency ) {
 	return $symbol;
 }, PHP_INT_MAX, 2 );
 
+/**
+ * Currency switch for the header and the phone menu. It replaces the tabs that
+ * the currency plugin (WOOCS) fixes to the edge of the screen; its own script
+ * handles clicks on .woocs_auto_switcher_link.
+ */
+function kn_currency_switch( $class = '' ) {
+	global $WOOCS;
+	$list = is_object( $WOOCS ) && method_exists( $WOOCS, 'get_currencies' ) ? (array) $WOOCS->get_currencies() : array();
+	if ( count( $list ) < 2 ) {
+		return '';
+	}
+	$html = '';
+	foreach ( $list as $code => $currency ) {
+		$symbol  = trim( (string) ( $currency['symbol'] ?? '' ) );
+		$symbol  = '' === $symbol && 'INR' === $code ? '₹' : $symbol;
+		$current = $code === $WOOCS->current_currency;
+		$html   .= sprintf(
+			'<button type="button" class="kn-currency__btn woocs_auto_switcher_link" data-currency="%1$s" aria-pressed="%2$s" aria-label="%3$s">%4$s</button>',
+			esc_attr( $code ),
+			$current ? 'true' : 'false',
+			esc_attr( sprintf( __( 'Show prices in %s', 'kevala-niru-child' ), ! empty( $currency['description'] ) ? $currency['description'] : $code ) ),
+			esc_html( trim( $symbol . ' ' . $code ) )
+		);
+	}
+	return '<div class="kn-currency ' . esc_attr( $class ) . '" role="group" aria-label="' . esc_attr__( 'Currency', 'kevala-niru-child' ) . '">' . $html . '</div>';
+}
+
 /** Price: "From ₹840" for variable products, sale price with the old one struck. */
 function kn_price_html( $product ) {
 	if ( $product->is_type( 'variable' ) ) {

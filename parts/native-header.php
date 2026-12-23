@@ -33,10 +33,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 			} else {
 				kn_fallback_primary_menu();
 			}
+			echo kn_currency_switch( 'kn-currency--menu' ); // phpcs:ignore WordPress.Security.EscapeOutput
 			?>
 		</nav>
 
 		<div class="kn-header__actions">
+			<?php echo kn_currency_switch( 'kn-currency--bar' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
 				<a class="kn-cart" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="<?php esc_attr_e( 'Cart', 'kevala-niru-child' ); ?>">
 					<?php echo kn_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
