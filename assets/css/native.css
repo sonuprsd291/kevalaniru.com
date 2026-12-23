@@ -576,3 +576,34 @@
 .kn-native .woocs_auto_switcher li a.woocs_curr_curr, .kn-native .woocs_auto_switcher li a:hover, .kn-native .woocs_auto_switcher li a span { background: var(--kn-navy); color: #fff; }
 .kn-native .woocs_auto_switcher.right li a span::after { border-left-color: var(--kn-navy); }
 .kn-native .woocs_auto_switcher.left li a span::after { border-right-color: var(--kn-navy); }
+
+/* Distributor pages */
+.kd-cards .kn-card, .kd-waters .kn-card { padding: 0; }
+.kd-cards .kn-card { box-shadow: none; }
+.kd-cards .kn-card__body { padding: 28px; }
+.kd-waters .kn-card__img { aspect-ratio: 16 / 10; }
+.kd-facts { width: 100%; border-collapse: collapse; font-size: 16px; }
+.kd-facts th, .kd-facts td { padding: 16px 0; border-bottom: 1px solid var(--kn-line); text-align: left; vertical-align: top; }
+.kd-facts th { width: 38%; padding-right: 20px; font-weight: 500; color: var(--kn-text); }
+.kd-facts td { font-weight: 700; color: var(--kn-navy); }
+.kd-after { margin-top: 24px; }
+.kn-page .kn-prose a:not(.kn-btn) { color: var(--kn-accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.kd-faq { border-bottom: 1px solid var(--kn-line); }
+.kd-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; }
+.kd-faq summary::-webkit-details-marker { display: none; }
+.kd-faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--kn-navy); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.kd-faq[open] summary::after { transform: rotate(-135deg); }
+.kn-native .kd-faq h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.kd-faq .kn-prose { padding: 0 40px 20px 0; }
+.kd-links { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 28px; padding: 0; }
+.kd-links a { display: block; padding: 10px 20px; border: 1px solid var(--kn-line); border-radius: 30px; background: #fff; color: var(--kn-navy); font-size: 14px; font-weight: 600; text-decoration: none; }
+.kd-links a:hover, .kd-links a:focus-visible { background: var(--kn-navy); color: #fff; }
+.kn-native .kd-links__label { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
+.kd-steps li { margin-bottom: 14px; }
+.kd-enquiry { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
+.kd-enquiry .kn-contact__list { margin-top: 28px; }
+.kd-enquiry-sec { scroll-margin-top: 0; }
+@media (max-width: 900px) {
+	.kd-enquiry { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+	.kd-facts th { width: 42%; }
+}
