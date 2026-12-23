@@ -303,7 +303,7 @@
 .kh-hero .kn-wrap { position: relative; }
 .kh-hero__body { max-width: 560px; }
 .kh-hero .kn-eyebrow { color: var(--kn-accent-dark); }
-.kn-native .kh-hero__title { font-size: clamp(36px, 4.2vw, 57px); font-weight: 700; line-height: 1.1; color: var(--kn-navy); margin-bottom: 20px; }
+.kn-native .kh-hero__title { font-size: clamp(34px, 3.6vw, 48px); font-weight: 700; line-height: 1.1; color: var(--kn-navy); margin-bottom: 20px; }
 .kh-hero__text { margin: 0; font-size: 15px; font-weight: 500; color: #000; }
 .kh-hero__checks li { border: 0; padding: 6px 0; color: var(--kn-navy); font-weight: 600; }
 .kh-btn--pale { background: var(--kn-pale); color: var(--kn-navy) !important; }
@@ -373,6 +373,7 @@
 .ks-intro .kn-title { font-size: 32px; }
 .ks-intro .kn-prose p { margin-bottom: 1.4em; }
 .ks-tree { padding-top: 0; }
+.ks-tree--after { padding-top: 96px; }
 .ks-tree__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
 .ks-tree__card { background: #186eff; color: #fff; border-radius: 10px; padding: 40px; }
 .kn-native .ks-tree__title { color: #fff; font-size: 28px; margin-bottom: 8px; }

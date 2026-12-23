@@ -20,7 +20,7 @@ function kn_site( $key ) {
 		'phone_href'    => 'tel:+919330893308',
 		'email'         => 'sales@kevalaniru.com',
 		'address'       => 'Unit No.-582, Vegas Mall, Sector -14, Dwarka, New Delhi-110074',
-		'about'         => 'Kevala Niru Water Packaging takes pride in being India’s first company, to introduce three high quality water brands packaged in environmentally friendly and sustainable GableTop Pak cartons.',
+		'about'         => 'Kevala Niru, Boxed Aqua and AlKind Wtr are three drinking waters packed in gable-top cartons made mainly from paperboard.',
 		'logo'          => '/wp-content/uploads/2024/11/Logo-Png-01-scaled-e1746127084846.webp',
 		'logo_white'    => '/wp-content/uploads/2024/11/Logo-Png-02-scaled-e1746127116656.webp',
 		'hero_texture'  => '/wp-content/uploads/2024/11/water-drops-sprays-splashes-stream-flow-abst-2023-11-27-05-15-15-utc-3.jpg',
