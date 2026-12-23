@@ -505,3 +505,18 @@ body.kn-native .kn-cart-sec td.actions button.button { min-height: 48px; padding
 	.kn-native .woocommerce-message .button, .kn-native .woocommerce-info .button { width: 100%; margin-left: -36px; flex: 0 0 calc(100% + 36px); }
 	.kn-native .woocommerce-message:has(> .button)::before, .kn-native .woocommerce-info:has(> .button)::before { top: 16px; transform: none; }
 }
+
+/* Price table on product pages */
+.kn-prices-sec { padding-block: 64px 40px; }
+.kn-pdp-facts { padding-block: 24px 72px; }
+.kn-prices { overflow-x: auto; }
+.kn-prices table { width: 100%; border-collapse: collapse; margin: 0; font-size: 16px; font-variant-numeric: tabular-nums; }
+.kn-prices th, .kn-prices td { padding: 14px 12px 14px 0; border: 0; border-bottom: 1px solid var(--kn-line); background: none; text-align: left; white-space: nowrap; }
+.kn-prices thead th { font-size: 14px; font-weight: 500; color: var(--kn-text); }
+.kn-prices tbody th, .kn-prices tbody td { font-weight: 700; color: var(--kn-navy); }
+.kn-prices__note { margin: 16px 0 0; font-size: 14px; }
+@media (max-width: 600px) {
+	.kn-prices table { font-size: 14px; }
+	.kn-prices thead th { font-size: 12px; }
+	.kn-prices th, .kn-prices td { padding-right: 8px; }
+}

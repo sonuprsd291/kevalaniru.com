@@ -59,8 +59,25 @@ while ( have_posts() ) :
 	</section>
 
 	<?php
-	$kn_desc = trim( get_the_content() );
-	if ( $product->has_attributes() || $kn_desc ) :
+	$kn_desc    = trim( get_the_content() );
+	$kn_content = function_exists( 'kn_product_content' ) ? kn_product_content( $product->get_slug() ) : array();
+	$kn_prices  = $kn_content ? kn_price_table( $product ) : '';
+	if ( $kn_content ) :
+		if ( $kn_prices ) :
+			?>
+			<section class="kn-sec kn-prices-sec">
+				<div class="kn-wrap kn-narrow">
+					<h2 class="kn-title"><?php echo esc_html( $kn_content['price_title'] ); ?></h2>
+					<?php echo $kn_prices; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				</div>
+			</section>
+			<?php
+		endif;
+		if ( ! empty( $kn_content['facts'] ) ) {
+			kn_render_section( array( 'type' => 'facts', 'title' => 'Product facts', 'rows' => $kn_content['facts'], 'class' => 'kn-pdp-facts' ), 1 );
+		}
+		kn_render_section( array( 'type' => 'faq', 'tone' => 'cream', 'title' => $kn_content['faq_title'], 'items' => $kn_content['faqs'] ), 2 );
+	elseif ( $product->has_attributes() || $kn_desc ) :
 		?>
 		<section class="kn-pdp-details">
 			<div class="kn-wrap kn-pdp-details__grid<?php echo $kn_desc && $product->has_attributes() ? '' : ' is-single'; ?>">

@@ -1,5 +1,5 @@
 <?php
-/** Home page: same layout and copy as the Elementor home page. */
+/** Home page. */
 $u = function ( $p ) {
 	return esc_url( home_url( $p ) );
 };
@@ -11,9 +11,9 @@ ob_start();
 <section class="kn-sec kh-hero" style="--kn-bg-img:url(<?php echo $u( $up . 'Banner-Design-2026.webp' ); ?>)">
 	<div class="kn-wrap">
 		<div class="kh-hero__body">
-			<p class="kn-eyebrow">- India's verified - sustainable water company</p>
-			<h1 class="kh-hero__title">Think outside the bottle.</h1>
-			<p class="kh-hero__text">Three Gable Top Carton brands. One plant-based bottle line. Every pack traced back to a real, verified tree — not a claim, a location.</p>
+			<p class="kn-eyebrow">- Think outside the bottle</p>
+			<h1 class="kh-hero__title">Kevala Niru: drinking water in cartons, not plastic bottles</h1>
+			<p class="kh-hero__text">Choose packaged drinking water, natural mineral water or alkaline water, each in a gable-top carton made mainly from paperboard. Order online across India, or stock it in your hotel, café, office or shop.</p>
 			<div class="kn-actions"><a class="kn-btn kh-btn--pale" href="<?php echo $u( '/products/' ); ?>">Shop the Collection</a></div>
 			<ul class="kn-checks kh-hero__checks">
 				<li><svg viewBox="0 0 384 512" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0s192 86 192 192c0 77.4-27 99-172.3 309.7a24 24 0 0 1-39.4 0zM192 272a80 80 0 1 0 0-160 80 80 0 0 0 0 160z"/></svg><span>GeoTagged &amp; satellite-verified</span></li>
@@ -43,7 +43,7 @@ ob_start();
 			<p class="kn-eyebrow">- The differentiator</p>
 			<h2 class="kn-title">If we can't show you the tree, we haven't planted one.</h2>
 			<div class="kn-prose"><p>Most water brands ask you to trust a sustainability claim printed on a label. We built a system so you don’t have to. Through our partnership with Grow Billion Trees, every purchase funds a real tree at a real, GPS-tagged location — tracked over time by satellite. Scan the code on your pack for the certificate, the coordinates, and the growth record.</p></div>
-			<div class="kn-actions"><a class="kn-btn kn-btn--ghost kh-btn--outline" href="<?php echo $u( '/sustainability/' ); ?>">How Verfication works</a></div>
+			<div class="kn-actions"><a class="kn-btn kn-btn--ghost kh-btn--outline" href="<?php echo $u( '/sustainability/' ); ?>">How verification works</a></div>
 		</div>
 		<div class="kh-diff__media">
 			<img class="kh-diff__img" src="<?php echo $u( '/wp-content/uploads/elementor/thumbs/01.1-rq8yh2atxonliwwc3xlvzhb1jbnern7ftmiid3sduw.webp' ); ?>" alt="Tree planted with a GeoTag" loading="lazy">
@@ -60,26 +60,26 @@ ob_start();
 	<div class="kn-wrap">
 		<div class="kn-sec__head kh-center">
 			<p class="kn-eyebrow">- Two formats, one goal</p>
-			<h2 class="kn-title">No more plastic bottles — in packaging built for the job.</h2>
+			<h2 class="kn-title">No more PET bottles, in packaging built for the job.</h2>
 		</div>
 		<div class="kh-formats__grid">
 			<article class="kh-format">
 				<div class="kh-format__body">
 					<h3>The Carton Collection</h3>
-					<p>Gable Top paper cartons — mostly plant-based, FSC+ certified, built to biodegrade the way a plastic bottle never will.</p>
+					<p>Water cartons made mainly from FSC-certified paperboard, with a spout that closes again.</p>
 				</div>
-				<img src="<?php echo $u( $up . 'New-Project-from-Photopea.webp' ); ?>" alt="Kevala Niru, Boxed Aqua and Alkind WTR cartons" loading="lazy">
+				<img src="<?php echo $u( $up . 'New-Project-from-Photopea.webp' ); ?>" alt="Kevala Niru, Boxed Aqua and AlKind Wtr cartons" loading="lazy">
 				<div class="kh-pills">
 					<a href="<?php echo $u( '/kevala-niru/' ); ?>">Kevala Niru</a>
 					<a href="<?php echo $u( '/boxed-aqua/' ); ?>">Boxed Aqua</a>
-					<a href="<?php echo $u( '/alkind-wtr/' ); ?>">Alkind WTR</a>
+					<a href="<?php echo $u( '/alkind-wtr/' ); ?>">AlKind Wtr</a>
 				</div>
 				<a class="kh-more" href="<?php echo $u( '/products/' ); ?>">View the collection →</a>
 			</article>
 			<article class="kh-format">
 				<div class="kh-format__body">
 					<h3>Not A Pet Bottle</h3>
-					<p>Our PLA bottle line — plant-based material instead of petroleum plastic, so the bottle doesn't outlive the water inside it.</p>
+					<p>Our PLA bottle line, made from a plant-based material in place of petroleum plastic.</p>
 				</div>
 				<img src="<?php echo $u( $up . 'New-Project-from-Photopea-2.webp' ); ?>" alt="Not a PET Bottle plant-based bottles" loading="lazy">
 				<div class="kh-pills">
@@ -101,9 +101,9 @@ ob_start();
 		<div class="kh-cartons__grid">
 			<?php
 			$cartons = array(
-				array( 'magnific_create-an-ultrarealistic-_gJjR3XjSXO.webp', 'New-Project-from-Photopea-4.webp', 'Kevala Niru', 'Multi-stage purified, mineral-enriched, everyday hydration in a fully sustainable carton.', '/kevala-niru/', 'Discover Kevala Niru' ),
-				array( 'magnific_create-a-premium-advertis_brQ97XZ5Y2.webp', 'New-Project-from-Photopea-5.webp', 'Boxed Aqua', 'Sourced from Himalayan mountain springs, naturally enriched with minerals — no additives.', '/boxed-aqua/', 'Discover Boxed Aqua' ),
-				array( 'magnific_replace-both-orange-juice_Uys2eVXwny.webp', 'New-Project-from-Photopea-3.webp', 'Alkind WTR', 'Naturally alkaline water with calcium, magnesium and potassium — for daily and active hydration.', '/alkind-wtr/', 'Discover Alkind Wtr' ),
+				array( 'magnific_create-an-ultrarealistic-_gJjR3XjSXO.webp', 'New-Project-from-Photopea-4.webp', 'Kevala Niru', 'Packaged drinking water, purified in several stages, with added minerals.', '/kevala-niru/', 'Discover Kevala Niru' ),
+				array( 'magnific_create-a-premium-advertis_brQ97XZ5Y2.webp', 'New-Project-from-Photopea-5.webp', 'Boxed Aqua', 'Natural mineral water, bottled at source, with naturally occurring calcium, magnesium and potassium.', '/boxed-aqua/', 'Discover Boxed Aqua' ),
+				array( 'magnific_replace-both-orange-juice_Uys2eVXwny.webp', 'New-Project-from-Photopea-3.webp', 'AlKind Wtr', 'Naturally alkaline water from the Himalayan foothills.', '/alkind-wtr/', 'Discover AlKind Wtr' ),
 			);
 			foreach ( $cartons as $c ) :
 				?>
@@ -126,7 +126,7 @@ ob_start();
 			<img class="kh-npb__logo" src="<?php echo $u( '/wp-content/uploads/2026/08/Not-Logo.png' ); ?>" alt="Not a PET Bottle" loading="lazy">
 			<h2 class="kn-title">Plant-based, from cap to base.</h2>
 			<h3 class="kh-npb__quote">"Because the earth matters more."</h3>
-			<div class="kn-prose"><p>Every minute, a million PET bottles are sold worldwide. Most outlive the people who drink from them. Not a PET Bottle replaces petroleum plastic with PLA — a plant-based material — so the bottle in your hand doesn’t outlive the water inside it.</p></div>
+			<div class="kn-prose"><p>Not a PET Bottle uses PLA, a plant-based material, in place of petroleum plastic.</p></div>
 			<div class="kn-actions"><a class="kn-btn kh-btn--pale" href="https://www.notapetbottle.com/material/" target="_blank" rel="noopener">Discover more</a></div>
 			<div class="kh-minis">
 				<?php
@@ -148,16 +148,17 @@ ob_start();
 			<table class="kh-table">
 				<tbody>
 					<tr><th scope="row">Paper Board</th><td>74%</td></tr>
+					<tr><th scope="row">Polyethylene layers</th><td>21%</td></tr>
 					<tr><th scope="row">Aluminium Barrier Layer</th><td>5%</td></tr>
-					<tr><th scope="row">Forest Sourcing</th><td>FSC+ Certified</td></tr>
+					<tr><th scope="row">Forest Sourcing</th><td>FSC-certified</td></tr>
 					<tr><th scope="row">Bisphenol-A</th><td>None (BPA Free)</td></tr>
 				</tbody>
 			</table>
 		</div>
 		<div class="kh-counters">
-			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="100">100</span><span>%</span></p><p class="kn-stat__label">Pure Elevation Sourcinga</p></div>
-			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="95">95</span><span>%</span></p><p class="kn-stat__label">lesser impact on global warming</p></div>
-			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="74">74</span><span>%</span></p><p class="kn-stat__label">74% renewable material</p></div>
+			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="3">3</span></p><p class="kn-stat__label">waters: packaged, natural mineral and alkaline</p></div>
+			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="24">24</span></p><p class="kn-stat__label">cartons in every case</p></div>
+			<div class="kn-stat"><p class="kn-stat__num"><span class="kn-count" data-to="9">9</span></p><p class="kn-stat__label">months shelf life</p></div>
 		</div>
 	</div>
 </section>
@@ -167,12 +168,16 @@ ob_start();
 		<div class="kn-split__body">
 			<p class="kn-eyebrow">- Manufacturing Plant</p>
 			<h2 class="kn-title">From Our Factory To Your Hand</h2>
-			<div class="kn-prose"><p>Most water brands ask you to trust a sustainability claim printed on a label. We built a system so you don’t have to.</p></div>
+			<div class="kn-prose"><p>Our water is filled and sealed in cartons in India, then sent out in cases of 24.</p></div>
 		</div>
 		<div class="kn-split__media"><div class="kh-vimeo"><iframe src="https://player.vimeo.com/video/1211989502?background=1&amp;muted=1&amp;loop=1&amp;autoplay=1&amp;dnt=1" title="Kevala Niru manufacturing plant" allow="autoplay; fullscreen; picture-in-picture" loading="lazy"></iframe></div></div>
 	</div>
 </section>
 
+<?php
+$before = ob_get_clean();
+ob_start();
+?>
 <section class="kn-sec kn-tone-dark kn-cta-sec">
 	<div class="kn-wrap kn-cta">
 		<div class="kn-cta__body">
@@ -185,5 +190,20 @@ ob_start();
 </section>
 <?php
 return array(
-	'sections' => array( array( 'type' => 'html', 'html' => ob_get_clean() ) ),
+	'sections' => array(
+		array( 'type' => 'html', 'html' => $before ),
+		array(
+			'type'  => 'faq',
+			'title' => 'Questions about Kevala Niru',
+			'items' => array(
+				array( 'Who makes water in paper cartons in India?', 'Kevala Niru does. We sell three waters in gable-top cartons: Kevala Niru, Boxed Aqua and AlKind Wtr.' ),
+				array( 'Which one should I buy?', '<a href="/product/kevala-niru-packaged-drinking-water/">Kevala Niru</a> for everyday drinking water at the lowest price, <a href="/product/boxed-aqua/">Boxed Aqua</a> for natural mineral water, and <a href="/product/alkind-wtr/">AlKind Wtr</a> for alkaline water.' ),
+				array( 'Do you supply hotels?', 'Yes. See <a href="/carton-water-for-events-and-hotels-sustainable-hydration-solution/">carton water for hotels and events</a>, or call us.' ),
+				array( 'Are the cartons plastic-free?', 'No. They are about 74% paperboard, with thin layers of polyethylene and aluminium.' ),
+				array( 'Do you sell empty cartons?', 'No. We sell filled water only.' ),
+				array( 'Where can I buy it?', 'In <a href="/products/">our online shop</a> and on Amazon.' ),
+			),
+		),
+		array( 'type' => 'html', 'html' => ob_get_clean() ),
+	),
 );
