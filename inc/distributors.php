@@ -1,8 +1,8 @@
 <?php
 /**
  * Distributor pages: the shared layout for the 19 area pages
- * (content/pages/water-distributorship-{area}.php), the section types they
- * use, and the one-time set-up of the WordPress pages.
+ * (content/pages/{water}-distributor-{place}.php), the section types they use,
+ * and the move from their first addresses.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -36,8 +36,24 @@ function kn_distributor_areas() {
 	);
 }
 
+/**
+ * An area page's address: its main keyword, e.g. /mineral-water-distributor-punjab/.
+ */
 function kn_distributor_url( $area ) {
-	return '/water-distributorship-' . $area . '/';
+	$waters = array( 'ba' => 'mineral', 'ak' => 'alkaline', 'kn' => 'packaged-drinking' );
+	$place  = 'bengaluru' === $area ? 'bangalore' : $area; // People search for "Bangalore".
+	return '/' . $waters[ kn_distributor_areas()[ $area ][1] ] . '-water-distributor-' . $place . '/';
+}
+
+/**
+ * First addresses of the distributor pages (December 2026) => current ones.
+ */
+function kn_distributor_moved() {
+	$moved = array( 'master-distributor-page' => 'water-distributorship' );
+	foreach ( array_keys( kn_distributor_areas() ) as $area ) {
+		$moved[ 'water-distributorship-' . $area ] = trim( kn_distributor_url( $area ), '/' );
+	}
+	return $moved;
 }
 
 /**
@@ -169,7 +185,7 @@ function kn_distributor_area( $d ) {
 					'Storage'            => 'Dry and covered',
 					'Delivery'           => $d['delivery'],
 				),
-				'after' => 'Read <a href="' . esc_url( home_url( '/master-distributor-page/' ) ) . '">how the distributorship works</a> for the five steps from enquiry to first order.',
+				'after' => 'Read <a href="' . esc_url( home_url( '/water-distributorship/' ) ) . '">how the distributorship works</a> for the five steps from enquiry to first order.',
 			),
 			array(
 				'type'  => 'faq',
@@ -260,62 +276,50 @@ function kn_render_distributor_section( $s ) {
 }
 
 /**
- * One-time: publish the area pages and set the Rank Math title and
- * description on them and on the main distributor page. Runs once. A page that
- * already exists is not changed, apart from empty SEO fields. After this,
- * titles and descriptions are edited in WordPress.
+ * One-time: move the pages to their keyword addresses. Runs once, and only when
+ * every content file has been uploaded. Page IDs, titles and SEO fields stay.
  */
 add_action( 'wp_loaded', function () {
-	if ( get_option( 'kn_distributor_pages_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) ) {
+	if ( get_option( 'kn_distributor_urls_2026_12' ) || wp_doing_ajax() ) {
 		return;
 	}
-	// Wait until every content file has been uploaded.
-	$dir = get_stylesheet_directory() . '/content/pages/';
-	foreach ( array_keys( kn_distributor_areas() ) as $area ) {
-		if ( ! is_readable( $dir . trim( kn_distributor_url( $area ), '/' ) . '.php' ) ) {
+	$moved = kn_distributor_moved();
+	foreach ( $moved as $new ) {
+		if ( ! is_readable( get_stylesheet_directory() . '/content/pages/' . $new . '.php' ) ) {
 			return;
 		}
 	}
-	if ( ! is_readable( $dir . 'master-distributor-page.php' ) ) {
-		return;
-	}
-	$log = array( 'time' => gmdate( 'c' ) );
 	// add_option() fails if another request got here first.
-	if ( ! add_option( 'kn_distributor_pages_2026_12', $log, '', false ) ) {
+	if ( ! add_option( 'kn_distributor_urls_2026_12', gmdate( 'c' ), '', false ) ) {
 		return;
 	}
+	kses_remove_filters(); // The visitor who triggers this must not have page text filtered.
+	foreach ( $moved as $old => $new ) {
+		$page = get_page_by_path( $old );
+		if ( $page && ! get_page_by_path( $new ) ) {
+			wp_update_post( array( 'ID' => $page->ID, 'post_name' => $new ) );
+		}
+	}
+	kses_init();
+	// Cached copies of the old addresses would hide the redirects.
+	do_action( 'litespeed_purge_all' );
+} );
 
-	$main = get_page_by_path( 'master-distributor-page' );
-	$todo = array( 'master-distributor-page' => 'Water distributorship' );
-	foreach ( kn_distributor_areas() as $area => $info ) {
-		$todo[ trim( kn_distributor_url( $area ), '/' ) ] = 'Water distributorship in ' . $info[0];
+/**
+ * Forward the first addresses to the current ones, keeping any query string.
+ * Runs before WordPress and Rank Math can guess another page or the home page.
+ */
+add_action( 'wp_loaded', function () {
+	if ( ! in_array( $_SERVER['REQUEST_METHOD'] ?? 'GET', array( 'GET', 'HEAD' ), true ) ) {
+		return;
 	}
-	foreach ( $todo as $slug => $title ) {
-		$content = kn_page_sections( $slug );
-		$page    = get_page_by_path( $slug );
-		if ( ! $content ) {
-			continue;
-		}
-		$is_main = 'master-distributor-page' === $slug;
-		$id      = $page ? $page->ID : 0;
-		if ( ! $id && ! $is_main ) {
-			$id = wp_insert_post( array(
-				'post_type'   => 'page',
-				'post_status' => 'publish',
-				'post_name'   => $slug,
-				'post_title'  => $title,
-				'post_author' => $main ? $main->post_author : 0,
-			) );
-			$log['created'][] = $id;
-		}
-		if ( ! $id || is_wp_error( $id ) ) {
-			continue;
-		}
-		foreach ( array( 'title', 'description' ) as $field ) {
-			if ( $is_main || '' === (string) get_post_meta( $id, 'rank_math_' . $field, true ) ) {
-				$log['seo'][ $id ] = array_merge( $log['seo'][ $id ] ?? array(), kn_seo_set( $id, $field, $content[ 'seo_' . $field ] ) );
-			}
-		}
+	$uri   = $_SERVER['REQUEST_URI'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$path  = trim( (string) wp_parse_url( $uri, PHP_URL_PATH ), '/' );
+	$moved = kn_distributor_moved();
+	if ( ! isset( $moved[ $path ] ) || ! get_page_by_path( $moved[ $path ] ) ) {
+		return;
 	}
-	update_option( 'kn_distributor_pages_2026_12', $log, false );
+	$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+	wp_safe_redirect( home_url( '/' . $moved[ $path ] . '/' ) . ( $query ? '?' . $query : '' ), 301, 'Kevala Niru' );
+	exit;
 }, 20 );

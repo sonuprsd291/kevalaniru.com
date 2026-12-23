@@ -54,7 +54,7 @@ return array(
 			'eyebrow' => 'Choose AlKind WTR',
 			'title'   => 'Himalayan purity meets sustainable living.',
 			'text'    => 'Naturally alkaline hydration, delivered without compromise — for your day, your training, and the planet.',
-			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/master-distributor-page/', 'style' => 'light' ),
+			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/water-distributorship/', 'style' => 'light' ),
 			'socials' => $socials,
 		),
 	),
