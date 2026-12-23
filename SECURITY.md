@@ -1,6 +1,12 @@
 # Security for kevalaniru.com
 
-Everything below is in the theme (`inc/security.php`), so it works with no security plugin. It switches on when this update is merged and deployed.
+Everything below is in our own plugin, **DBS Site Shield** (`plugins/dbs-site-shield/`). It replaces Wordfence's login protection and can be installed on any WordPress site. Each protection can be switched on or off under **Settings → Site Shield**.
+
+## Installing it
+
+- **kevalaniru.com:** merging this update uploads the plugin automatically. Then in wp-admin go to **Plugins**, find **DBS Site Shield** and click **Activate**.
+- **Any other site:** wp-admin → **Plugins → Add New → Upload Plugin**, choose `dbs-site-shield.zip`, click **Install Now**, then **Activate**.
+- After activating, open **Settings → Site Shield** to see what each protection does.
 
 ## What the theme does, and why
 
@@ -30,7 +36,7 @@ Customers are not affected: they log in as before, with no code.
 
 1. hPanel → **Files → File Manager** → `public_html/wp-config.php` → Edit.
 2. Above the line `/* That's all, stop editing! */`, add:
-   `define( 'KN_SECURITY_LOGIN_OFF', true );`
+   `define( 'DBS_SHIELD_LOGIN_OFF', true );`
 3. Save. The login limit and the email code are now off. Log in, fix the problem (usually email sending), then delete that line again.
 
 ## What stays outside the theme (no plugin needed)
@@ -45,3 +51,5 @@ Customers are not affected: they log in as before, with no code.
 2. In a private window, enter a wrong password 5 times and check you see the "Too many failed logins" message.
 3. Users → Add New → create a test admin, check you get the "New administrator added" email, then delete the test user.
 4. Only then: Plugins → Wordfence → Deactivate → Delete.
+
+If something on the site misbehaves, untick the matching protection under Settings → Site Shield, or deactivate the plugin: deactivating also removes its uploads rule.
