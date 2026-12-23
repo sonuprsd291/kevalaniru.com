@@ -52,14 +52,16 @@ function kn_price_table( $product ) {
 		return '';
 	}
 	$body = '';
+	// Whole rupees; pounds need the pence, or a carton shows as £0.
+	$format = array( 'decimals' => 'INR' === get_woocommerce_currency() ? 0 : 2 );
 	foreach ( $rows as $r ) {
 		$body .= sprintf(
 			'<tr><th scope="row">%d ml</th><td>%d cartons</td><td>%s</td><td>%s</td><td>%s</td></tr>',
 			$r['ml'],
 			$r['packs'],
-			wc_price( $r['price'], array( 'decimals' => 0 ) ),
-			wc_price( $r['price'] / $r['packs'], array( 'decimals' => 0 ) ),
-			wc_price( $r['litre'], array( 'decimals' => 0 ) )
+			wc_price( $r['price'], $format ),
+			wc_price( $r['price'] / $r['packs'], $format ),
+			wc_price( $r['litre'], $format )
 		);
 	}
 	$note   = 'Prices include all taxes.';
