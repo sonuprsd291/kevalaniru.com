@@ -1,0 +1,2808 @@
+[
+  {
+    "id": 780,
+    "title": {
+      "raw": "Our Brands",
+      "rendered": "Our Brands"
+    },
+    "status": "publish",
+    "url": "#",
+    "attr_title": "",
+    "description": "",
+    "type": "custom",
+    "type_label": "Custom Link",
+    "object": "custom",
+    "object_id": 780,
+    "parent": 0,
+    "menu_order": 1,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/780",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=780"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/780"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/780"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/780"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/780"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 537,
+    "title": {
+      "raw": "Shop",
+      "rendered": "Shop"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/products/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 189,
+    "parent": 0,
+    "menu_order": 1,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 22,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/537",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=537"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/189"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/537"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/537"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/537"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/537"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 364,
+    "title": {
+      "raw": "My account",
+      "rendered": "My account"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/my-account/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 9,
+    "parent": 0,
+    "menu_order": 1,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/364",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=364"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/9"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/364"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/364"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/364"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/364"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 248,
+    "title": {
+      "raw": "Our Brands",
+      "rendered": "Our Brands"
+    },
+    "status": "publish",
+    "url": "#",
+    "attr_title": "",
+    "description": "",
+    "type": "custom",
+    "type_label": "Custom Link",
+    "object": "custom",
+    "object_id": 248,
+    "parent": 0,
+    "menu_order": 1,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/248",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=248"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/248"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/248"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/248"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/248"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 781,
+    "title": {
+      "raw": "Boxed Aqua",
+      "rendered": "Boxed Aqua"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/boxed-aqua/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 168,
+    "parent": 780,
+    "menu_order": 2,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/781",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=781"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/168"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/781"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/781"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/781"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/781"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 358,
+    "title": {
+      "raw": "Boxed Aqua",
+      "rendered": "Boxed Aqua"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/boxed-aqua/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 168,
+    "parent": 0,
+    "menu_order": 2,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 22,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/358",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=358"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/168"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/358"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/358"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/358"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/358"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 363,
+    "title": {
+      "raw": "Contact Us",
+      "rendered": "Contact Us"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/contact-us/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 230,
+    "parent": 0,
+    "menu_order": 2,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/363",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=363"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/230"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/363"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/363"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/363"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/363"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 250,
+    "title": {
+      "raw": "Boxed Aqua",
+      "rendered": "Boxed Aqua"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/boxed-aqua/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 168,
+    "parent": 248,
+    "menu_order": 2,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/250",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=250"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/168"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/250"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/250"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/250"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/250"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 782,
+    "title": {
+      "raw": "Kevala Niru",
+      "rendered": "Kevala Niru"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/kevala-niru/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 117,
+    "parent": 780,
+    "menu_order": 3,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/782",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=782"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/117"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/782"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/782"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/782"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/782"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 359,
+    "title": {
+      "raw": "AlKind WTR",
+      "rendered": "AlKind WTR"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/alkind-wtr/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 143,
+    "parent": 0,
+    "menu_order": 3,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 22,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/359",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=359"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/143"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/359"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/359"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/359"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/359"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 361,
+    "title": {
+      "raw": "Refund and Return Policy",
+      "rendered": "Refund and Return Policy"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/refund-and-return-policy/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 295,
+    "parent": 0,
+    "menu_order": 3,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/361",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=361"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/295"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/361"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/361"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/361"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/361"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 251,
+    "title": {
+      "raw": "Kevala Niru",
+      "rendered": "Kevala Niru"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/kevala-niru/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 117,
+    "parent": 248,
+    "menu_order": 3,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/251",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=251"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/117"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/251"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/251"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/251"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/251"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 360,
+    "title": {
+      "raw": "Kevala Niru",
+      "rendered": "Kevala Niru"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/kevala-niru/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 117,
+    "parent": 0,
+    "menu_order": 4,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 22,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/360",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=360"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/117"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/360"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/360"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/360"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/360"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 362,
+    "title": {
+      "raw": "Terms and Condition",
+      "rendered": "Terms and Condition"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/terms-and-condition/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 290,
+    "parent": 0,
+    "menu_order": 4,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/362",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=362"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/290"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/362"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/362"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/362"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/362"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 2191,
+    "title": {
+      "raw": "Not a PET Bottle",
+      "rendered": "Not a PET Bottle"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/boxed-aqua-kids/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 1770,
+    "parent": 780,
+    "menu_order": 4,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/2191",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=2191"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/1770"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/2191"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/2191"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/2191"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/2191"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3569,
+    "title": {
+      "raw": "Not A Pet Bottle",
+      "rendered": "Not A Pet Bottle"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/not-a-pet-bottle/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 3543,
+    "parent": 248,
+    "menu_order": 4,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3569",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=3569"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/3543"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3569"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3569"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3569"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3569"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 783,
+    "title": {
+      "raw": "AlKind WTR",
+      "rendered": "AlKind WTR"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/alkind-wtr/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 143,
+    "parent": 780,
+    "menu_order": 5,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/783",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=783"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/143"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/783"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/783"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/783"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/783"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3900,
+    "title": {
+      "raw": "Not A Pet Bottle",
+      "rendered": "Not A Pet Bottle"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/not-a-pet-bottle/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 3543,
+    "parent": 0,
+    "menu_order": 5,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 22,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3900",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=3900"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/3543"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3900"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3900"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3900"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3900"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3542,
+    "title": {
+      "raw": "Gallery",
+      "rendered": "Gallery"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/gallery/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 2396,
+    "parent": 0,
+    "menu_order": 5,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3542",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=3542"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/2396"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3542"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3542"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3542"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3542"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 249,
+    "title": {
+      "raw": "AlKind WTR",
+      "rendered": "AlKind WTR"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/alkind-wtr/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 143,
+    "parent": 248,
+    "menu_order": 5,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/249",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=249"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/143"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/249"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/249"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/249"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/249"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 265,
+    "title": {
+      "raw": "Shop",
+      "rendered": "Shop"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/products/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 189,
+    "parent": 0,
+    "menu_order": 6,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/265",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=265"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/189"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/265"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/265"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/265"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/265"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 784,
+    "title": {
+      "raw": "Shop",
+      "rendered": "Shop"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/products/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 189,
+    "parent": 0,
+    "menu_order": 6,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/784",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=784"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/189"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/784"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/784"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/784"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/784"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 538,
+    "title": {
+      "raw": "Blogs",
+      "rendered": "Blogs"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/blogs/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Posts Page",
+    "object": "page",
+    "object_id": 232,
+    "parent": 0,
+    "menu_order": 6,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 23,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/538",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=538"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/232"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/538"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/538"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/538"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/538"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 785,
+    "title": {
+      "raw": "Sustainability",
+      "rendered": "Sustainability"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/sustainability/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 191,
+    "parent": 0,
+    "menu_order": 7,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/785",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=785"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/191"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/785"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/785"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/785"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/785"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 376,
+    "title": {
+      "raw": "Sustainability",
+      "rendered": "Sustainability"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/sustainability/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 191,
+    "parent": 0,
+    "menu_order": 7,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/376",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=376"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/191"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/376"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/376"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/376"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/376"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3781,
+    "title": {
+      "raw": "Impact",
+      "rendered": "Impact"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/impact/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 3617,
+    "parent": 785,
+    "menu_order": 8,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3781",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=3781"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/3617"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3781"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3781"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3781"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3781"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 3782,
+    "title": {
+      "raw": "Impact",
+      "rendered": "Impact"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/impact/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 3617,
+    "parent": 376,
+    "menu_order": 8,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3782",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=3782"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/3617"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3782"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3782"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3782"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/3782"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 787,
+    "title": {
+      "raw": "My account",
+      "rendered": "My account"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/my-account/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 9,
+    "parent": 0,
+    "menu_order": 9,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/787",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=787"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/9"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/787"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/787"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/787"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/787"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 307,
+    "title": {
+      "raw": "My account",
+      "rendered": "My account"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/my-account/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 9,
+    "parent": 0,
+    "menu_order": 9,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 20,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/307",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=307"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/9"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/307"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/307"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/307"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/307"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  },
+  {
+    "id": 788,
+    "title": {
+      "raw": "Cart",
+      "rendered": "Cart"
+    },
+    "status": "publish",
+    "url": "https://kevalaniru.com/cart/",
+    "attr_title": "",
+    "description": "",
+    "type": "post_type",
+    "type_label": "Page",
+    "object": "page",
+    "object_id": 7,
+    "parent": 0,
+    "menu_order": 10,
+    "target": "",
+    "classes": [
+      ""
+    ],
+    "xfn": [
+      ""
+    ],
+    "invalid": false,
+    "meta": [],
+    "menus": 25,
+    "_links": {
+      "self": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/788",
+          "targetHints": {
+            "allow": [
+              "GET",
+              "POST",
+              "PUT",
+              "PATCH",
+              "DELETE"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items"
+        }
+      ],
+      "about": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/types/nav_menu_item"
+        }
+      ],
+      "wp:term": [
+        {
+          "taxonomy": "nav_menu",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menus?post=788"
+        }
+      ],
+      "wp:menu-item-object": [
+        {
+          "post_type": "page",
+          "embeddable": true,
+          "href": "https://kevalaniru.com/wp-json/wp/v2/pages/7"
+        }
+      ],
+      "wp:action-publish": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/788"
+        }
+      ],
+      "wp:action-unfiltered-html": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/788"
+        }
+      ],
+      "wp:action-create-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/788"
+        }
+      ],
+      "wp:action-assign-menus": [
+        {
+          "href": "https://kevalaniru.com/wp-json/wp/v2/menu-items/788"
+        }
+      ],
+      "curies": [
+        {
+          "name": "wp",
+          "href": "https://api.w.org/{rel}",
+          "templated": true
+        }
+      ]
+    }
+  }
+]
