@@ -249,6 +249,13 @@ function kn_render_section( $s, $index ) {
 			// Bespoke markup for one-off layouts; trusted theme content.
 			echo $s['html']; // phpcs:ignore WordPress.Security.EscapeOutput
 			break;
+
+		default:
+			// facts, faq, link_list, enquiry.
+			if ( function_exists( 'kn_render_distributor_section' ) ) {
+				kn_render_distributor_section( $s );
+			}
+			break;
 	}
 }
 

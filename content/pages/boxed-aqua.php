@@ -58,7 +58,7 @@ return array(
 			'eyebrow' => 'Join Us in the Change',
 			'title'   => 'Stay hydrated. Stay sustainable.',
 			'text'    => 'Take a step toward a greener Earth by choosing Boxed Aqua.',
-			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/product/boxed-aqua/' ),
+			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/master-distributor-page/' ),
 			'socials' => $socials,
 		),
 	),

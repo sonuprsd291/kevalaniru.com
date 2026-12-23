@@ -55,7 +55,7 @@ return array(
 			'eyebrow' => 'Join the Movement',
 			'title'   => 'Responsible hydration, one sip at a time.',
 			'text'    => 'Make the switch to pure water in sustainable packaging — and help push the category toward less plastic, less glass, less waste.',
-			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/product/boxed-aqua/' ),
+			'button'  => array( 'label' => 'Apply For Dealership', 'url' => '/master-distributor-page/' ),
 			'socials' => $socials,
 		),
 	),

@@ -68,3 +68,16 @@
 	}, { threshold: .4 } );
 	nums.forEach( function ( n ) { io.observe( n ); } );
 } )();
+
+// Distributor pages: the enquiry form opens with its type already chosen.
+document.querySelectorAll( '[data-kn-enquiry]' ).forEach( function ( box ) {
+	var select = box.querySelector( 'select[name="enquiry"]' );
+	if ( ! select ) {
+		return;
+	}
+	var wanted = box.getAttribute( 'data-kn-enquiry' );
+	if ( Array.prototype.some.call( select.options, function ( o ) { return o.value === wanted; } ) ) {
+		select.value = wanted;
+		select.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+	}
+} );
