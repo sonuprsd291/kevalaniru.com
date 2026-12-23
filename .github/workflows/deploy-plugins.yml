@@ -1,0 +1,28 @@
+name: Deploy plugins
+
+# Uploads plugins/<name>/ to wp-content/plugins/<name>/ on push to main.
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Upload DBS Easy Forms via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./plugins/dbs-easy-forms/
+          server-dir: ${{ vars.FTP_PLUGINS_DIR || './wp-content/plugins/' }}dbs-easy-forms/

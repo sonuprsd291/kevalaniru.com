@@ -1,0 +1,2 @@
+instagram-feed
+^namespace|base_url = |graph\.(instagram|facebook)\.com|account_type|connect_type|\$media_fields = 

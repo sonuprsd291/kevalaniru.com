@@ -1,0 +1,38 @@
+name: Remove stray theme files from public_html root
+
+# Deletes ONLY the files the misdirected deploy of 2026-12-16 put in the
+# public_html root. Runs on push of .github/root-cleanup-request to a
+# claude/** branch, or manually.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/root-cleanup-request']
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Delete stray files
+        env:
+          H: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          ftp() { curl -sS --ftp-pasv -m 60 --user "$U:$P" "ftp://$H/" "$@"; }
+          echo "== root listing before"; ftp --list-only | sort
+          for f in functions.php style.css .ftp-deploy-sync-state.json \
+                   inc/native.php parts/native-header.php parts/native-footer.php \
+                   page-templates/native-contact.php page-templates/native-page.php \
+                   assets/css/native.css assets/js/native.js; do
+            ftp -Q "DELE $f" -o /dev/null 2>&1 && echo "deleted $f" || echo "skip $f"
+          done
+          for d in inc parts page-templates assets/css assets/js assets; do
+            ftp -Q "RMD $d" -o /dev/null 2>&1 && echo "removed dir $d (was empty)" || echo "kept dir $d (not empty or missing)"
+          done
+          echo "== root listing after"; ftp --list-only | sort

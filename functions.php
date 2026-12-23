@@ -29,3 +29,10 @@ add_action( 'wp_enqueue_scripts', function () {
 		KEVALA_NIRU_CHILD_VERSION
 	);
 }, 20 );
+require_once __DIR__ . '/inc/sections.php';
+require_once __DIR__ . '/inc/native.php';
+require_once __DIR__ . '/inc/shop.php';
+require_once __DIR__ . '/inc/replacements.php';
+require_once __DIR__ . '/inc/retire.php';
+require_once __DIR__ . '/inc/instagram.php';
+require_once __DIR__ . '/inc/seo.php';

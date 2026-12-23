@@ -1,0 +1,54 @@
+name: Delete retired plugins
+
+# Reads the theme's retire report over FTP and deletes only the plugin folders
+# the theme deactivated, plus leftover zips and an empty folder. Each paid folder is
+# downloaded first and kept as a workflow artifact (30 days) as a backup.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/plugin-retire-request']
+
+permissions:
+  contents: read
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp jq
+      - name: Back up and delete
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.SITE_FTP_USERNAME || secrets.FTP_USERNAME }}
+          P: ${{ secrets.SITE_FTP_USERNAME && secrets.SITE_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          ftp() { lftp -u "$U,$P" -e "set ftp:ssl-allow no; set net:max-retries 3; $1; bye" "$FTP_SERVER"; }
+          ROOT=/
+          if ftp "cls -1 /public_html >/dev/null" 2>/dev/null; then ROOT=/public_html; fi
+          PL=$ROOT/wp-content/plugins
+          ftp "get $ROOT/wp-content/uploads/kn-private/retire-report.json -o report.json"
+          echo "== report"; cat report.json; ftp "get $ROOT/wp-content/uploads/kn-private/gtm-settings.json -o gtm.json" 2>/dev/null && { echo "== gtm"; cat gtm.json; } || true
+          mkdir -p backup
+          # Batch 1 leftovers (switched off on 17 Dec; the first run was stopped part-way).
+          for f in maintenance/maintenance.php template-kit-import/template-kit-import.php $(jq -r '.deactivated[]' report.json); do
+            d=${f%%/*}
+            [ -n "$d" ] && [ "$d" != "$f" ] || continue
+            echo "== $d"
+            # Free plugins can be downloaded again from wordpress.org; back up only paid ones.
+            if curl -sfo /dev/null "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&slug=$d" && curl -s "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&slug=$d" | jq -e '.slug' >/dev/null 2>&1; then
+              echo "free on wordpress.org, no backup needed"
+            else
+              ftp "mirror --parallel=10 $PL/$d backup/$d" >/dev/null 2>&1 || { echo "backup failed, keeping $d"; continue; }
+            fi
+            ftp "set cmd:parallel 8; rm -r $PL/$d" && echo "deleted $d"
+          done
+          for z in wp-mail-smtp.zip wp-mail-smtp-pro.zip; do ftp "get $PL/$z -o backup/$z" >/dev/null 2>&1 && ftp "rm $PL/$z" && echo "deleted $z"; done
+          ftp "rmdir $PL/site-tools-82a0bf62f9a5b8ea" && echo "deleted empty site-tools folder" || true
+          echo "== plugins now"; ftp "cls -1 $PL/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retired-plugins-backup
+          path: backup
+          retention-days: 30

@@ -1,0 +1,39 @@
+name: Read plugin code (read-only)
+
+# Downloads named plugin folders over FTP and prints their code for review.
+# Read-only: never uploads, changes or deletes anything on the server.
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/plugin-read-request']
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Download and print
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.SITE_FTP_USERNAME || secrets.FTP_USERNAME }}
+          P: ${{ secrets.SITE_FTP_USERNAME && secrets.SITE_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: |
+          ROOT=/
+          if lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -1 /public_html >/dev/null; bye" "$FTP_SERVER" 2>/dev/null; then ROOT=/public_html; fi
+          mkdir -p dl
+          while read -r d; do
+            [ -z "$d" ] && continue
+            lftp -u "$U,$P" -e "set ftp:ssl-allow no; set net:max-retries 3; mirror --parallel=4 $ROOT/wp-content/plugins/$d dl/$d; bye" "$FTP_SERVER" >/dev/null 2>&1 || echo "failed $d"
+          done < .github/plugin-read-request
+          find dl -type f | sort | head -80
+          echo "== listing"; lftp -u "$U,$P" -e "set ftp:ssl-allow no; cls -la $ROOT/wp-content/plugins/site-tools-82a0bf62f9a5b8ea/; bye" "$FTP_SERVER" || true
+          for f in $(find dl -name '*.php' | sort); do
+            n=$(wc -l < "$f")
+            echo "===== $f ($n lines)"
+            if [ "$n" -lt 700 ]; then head -c 6000 "$f"; echo; else grep -n "function \|is_available\|supports\|enabled\|currency\|Blocks\|unset(" "$f" | head -200; fi
+          done

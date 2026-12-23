@@ -1,0 +1,73 @@
+/* DBS Easy Forms. "Modern" style: clean fields with soft corners; "Theme" style: the site's own inputs and buttons. */
+.dbsef { --dbsef-accent: #2563eb; --dbsef-radius: 12px; --dbsef-border: #d8dde6; --dbsef-text: inherit; --dbsef-muted: #6b7280; --dbsef-bad: #dc2626; --dbsef-ok: #16a34a; --dbsef-bg: #fff;
+  max-width: 100%; color: var(--dbsef-text); }
+.dbsef *, .dbsef *::before, .dbsef *::after { box-sizing: border-box; }
+.dbsef-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+.dbsef-field { flex: 1 1 100%; min-width: 0; }
+.dbsef-w-half { flex: 1 1 calc(50% - 8px); }
+.dbsef-w-third { flex: 1 1 calc(33.333% - 11px); }
+@media (max-width: 560px) { .dbsef-w-half, .dbsef-w-third { flex-basis: 100%; } }
+.dbsef-field[hidden] { display: none !important; }
+.dbsef-appear { animation: dbsef-in .25s ease-out; }
+.dbsef-label { display: block; font-weight: 600; font-size: .95em; margin: 0 0 6px; }
+.dbsef-req { color: var(--dbsef-bad); }
+.dbsef-help { margin: 6px 0 0; font-size: .85em; color: var(--dbsef-muted); }
+.dbsef-error { margin: 6px 0 0; font-size: .85em; color: var(--dbsef-bad); font-weight: 500; }
+.dbsef-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.dbsef-group legend { padding: 0; }
+.dbsef-options { display: grid; gap: 8px; }
+.dbsef-option { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; font-weight: 400; line-height: 1.4; }
+.dbsef-option input { margin-top: .2em; flex: none; width: 18px; height: 18px; accent-color: var(--dbsef-accent); }
+.dbsef-phone { display: flex; gap: 8px; }
+.dbsef-phone select { flex: 0 0 auto; width: auto; max-width: 42%; }
+.dbsef-phone input { flex: 1; min-width: 0; }
+.dbsef-rating { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
+.dbsef-rating input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dbsef-rating label { font-size: 30px; line-height: 1; color: #d1d5db; cursor: pointer; transition: color .15s, transform .15s; }
+.dbsef-rating label:hover, .dbsef-rating label:hover ~ label, .dbsef-rating input:checked ~ label { color: #f59e0b; }
+.dbsef-rating label:active { transform: scale(.9); }
+.dbsef-rating input:focus-visible + label { outline: 2px solid var(--dbsef-accent); outline-offset: 2px; border-radius: 4px; }
+.dbsef-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.dbsef-heading h3, .dbsef-step-title { margin: 0 0 4px; }
+.dbsef-step-title { margin-bottom: 14px; }
+.dbsef-step-in { animation: dbsef-in .3s cubic-bezier(.22,1,.36,1); }
+@keyframes dbsef-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.dbsef-progress { margin-bottom: 18px; }
+.dbsef-progress-bar { height: 6px; border-radius: 99px; background: #e5e7eb; overflow: hidden; }
+.dbsef-progress-bar span { display: block; height: 100%; background: var(--dbsef-accent); border-radius: inherit; transition: width .35s cubic-bezier(.22,1,.36,1); }
+.dbsef-progress-text { margin-top: 6px; font-size: .8em; color: var(--dbsef-muted); }
+.dbsef-captcha { margin-top: 16px; }
+.dbsef-message { margin-top: 14px; padding: 10px 14px; border-radius: 10px; font-size: .92em; }
+.dbsef-message.dbsef-bad { background: #fef2f2; color: #991b1b; }
+.dbsef-message.dbsef-ok { background: #f0fdf4; color: #166534; }
+.dbsef-nav { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.dbsef-nav [hidden] { display: none !important; }
+.dbsef-submit, .dbsef-next { margin-left: auto; }
+.dbsef-busy .dbsef-submit { opacity: .7; cursor: progress; }
+.dbsef-success { padding: 24px; border-radius: var(--dbsef-radius); background: #f0fdf4; color: #14532d; font-size: 1.05em; outline: none; }
+.dbsef-success p:last-child { margin-bottom: 0; }
+.dbsef-missing { padding: 12px; border: 1px dashed #d97706; color: #92400e; border-radius: 8px; }
+.screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Modern style */
+.dbsef-style-modern input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.dbsef-style-modern select, .dbsef-style-modern textarea {
+  width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; font-size: 16px; color: inherit;
+  background: var(--dbsef-bg); border: 1px solid var(--dbsef-border); border-radius: var(--dbsef-radius);
+  box-shadow: 0 1px 2px rgba(16,24,40,.04); transition: border-color .15s, box-shadow .15s; appearance: none; -webkit-appearance: none; margin: 0;
+}
+.dbsef-style-modern select { background-image: linear-gradient(45deg, transparent 50%, #6b7280 50%), linear-gradient(135deg, #6b7280 50%, transparent 50%);
+  background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.dbsef-style-modern textarea { min-height: 110px; resize: vertical; }
+.dbsef-style-modern input:focus, .dbsef-style-modern select:focus, .dbsef-style-modern textarea:focus {
+  outline: none; border-color: var(--dbsef-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dbsef-accent) 20%, transparent);
+}
+.dbsef-style-modern .dbsef-invalid input, .dbsef-style-modern .dbsef-invalid select, .dbsef-style-modern .dbsef-invalid textarea { border-color: var(--dbsef-bad); }
+.dbsef-style-modern input[type=file] { font: inherit; font-size: .95em; padding: 10px; border: 1px dashed var(--dbsef-border); border-radius: var(--dbsef-radius); width: 100%; background: var(--dbsef-bg); }
+.dbsef-style-modern .dbsef-btn { min-height: 48px; padding: 0 24px; border-radius: var(--dbsef-radius); border: 1px solid var(--dbsef-border); background: var(--dbsef-bg);
+  font: inherit; font-weight: 600; cursor: pointer; transition: transform .12s, box-shadow .2s, filter .15s; color: inherit; }
+.dbsef-style-modern .dbsef-primary { background: var(--dbsef-accent); border-color: var(--dbsef-accent); color: #fff; box-shadow: 0 6px 16px -8px var(--dbsef-accent); }
+.dbsef-style-modern .dbsef-primary:hover { filter: brightness(1.06); }
+.dbsef-style-modern .dbsef-btn:active { transform: scale(.98); }
+@media (max-width: 560px) { .dbsef-style-modern .dbsef-primary { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { .dbsef *, .dbsef *::before, .dbsef *::after { animation: none !important; transition: none !important; } }

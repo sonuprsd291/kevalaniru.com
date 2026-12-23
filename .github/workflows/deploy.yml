@@ -38,7 +38,10 @@ jobs:
           protocol: ftp
           port: 21
           local-dir: ./
-          server-dir: ./
+          # The FTP account's root is public_html, so target the theme folder.
+          # Override with repo variable FTP_SERVER_DIR if the account is ever
+          # restricted to the theme folder itself (then use ./).
+          server-dir: ${{ vars.FTP_SERVER_DIR || './wp-content/themes/kevala-niru-child-theme/' }}
           exclude: |
             **/.git*
             **/.git*/**
@@ -46,3 +49,4 @@ jobs:
             **/node_modules/**
             README.md
             SECURITY.md
+            plugins/**

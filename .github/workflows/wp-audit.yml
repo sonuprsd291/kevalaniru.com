@@ -38,6 +38,17 @@ jobs:
             echo "## Users with role: $role"
             get "/wp/v2/users?context=edit&per_page=100&roles=$role" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) <\(.email)> registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
           done
+          echo "## Application passwords on each admin"
+          for id in $(get "/wp/v2/users?context=edit&per_page=100&roles=administrator" | jq -r '.[]?.id'); do
+            echo "- admin $id:"
+            get "/wp/v2/users/$id/application-passwords" | jq -r 'if type=="array" then .[] | "    \(.name) created=\(.created) last_used=\(.last_used) last_ip=\(.last_ip)" else "    error: \(.code)" end'
+          done
+          echo "## User 10634"
+          get "/wp/v2/users/10634?context=edit" | jq -r '"- \(.id) \(.username) <\(.email)> roles=\(.roles|join(",")) registered=\(.registered_date) name=\(.name) // \(.code // "")"'
+          echo "## Posts by each admin (newest 5)"
+          for id in $(get "/wp/v2/users?context=edit&per_page=100&roles=administrator" | jq -r '.[]?.id'); do
+            get "/wp/v2/posts?author=$id&per_page=5&status=publish,draft,pending,private,future&_fields=id,date,status,link" | jq -r --arg id "$id" 'if type=="array" then .[] | "- author \($id): \(.id) \(.date) \(.status) \(.link)" else empty end'
+          done
           echo "## Newest 20 users"
           get "/wp/v2/users?context=edit&per_page=20&orderby=registered_date&order=desc" | jq -r 'if type=="array" then .[] | "- \(.id) \(.username) roles=\(.roles|join(",")) registered=\(.registered_date)" else "error: \(.code) \(.message)" end'
           echo "## Plugins"
