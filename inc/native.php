@@ -163,15 +163,16 @@ function kn_shop_mega() {
 		if ( ! $product || ! $product->is_visible() ) {
 			continue;
 		}
-		$url = get_permalink( $id );
+		$url    = get_permalink( $id );
+		$saving = $product->is_on_sale() ? kn_max_saving( $product ) : 0;
 		printf(
 			'<div class="kn-mega__item"><a class="kn-mega__img" href="%1$s">%2$s%3$s</a><a class="kn-mega__title" href="%1$s">%4$s</a><span class="kn-mega__price">%5$s</span><a class="kn-mega__btn" href="%1$s">%6$s</a></div>',
 			esc_url( $url ),
-			$product->is_on_sale() ? '<span class="kn-mega__sale">Sale!</span>' : '',
+			$saving ? '<span class="kn-mega__sale">' . esc_html( sprintf( __( 'Save up to %d%%', 'kevala-niru-child' ), $saving ) ) . '</span>' : '',
 			$product->get_image( 'woocommerce_thumbnail' ),
 			esc_html( $product->get_name() ),
-			wp_kses_post( $product->get_price_html() ),
-			esc_html( $product->is_type( 'variable' ) ? __( 'Select options', 'woocommerce' ) : __( 'Add to cart', 'woocommerce' ) )
+			wp_kses_post( kn_price_html( $product ) ),
+			esc_html( $product->is_type( 'variable' ) ? __( 'Choose options', 'kevala-niru-child' ) : __( 'View product', 'kevala-niru-child' ) )
 		);
 	}
 	printf( '</div><a class="kn-mega__all" href="%s">View all products →</a></div>', esc_url( home_url( '/products/' ) ) );

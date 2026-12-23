@@ -12,9 +12,15 @@ get_template_part( 'parts/native-header' );
 
 $kn_is_checkout = is_checkout();
 $kn_received    = $kn_is_checkout && is_wc_endpoint_url( 'order-received' );
-$kn_title       = $kn_received ? __( 'Thank you for your order', 'kevala-niru-child' ) : get_the_title();
+$kn_pay         = $kn_is_checkout && is_wc_endpoint_url( 'order-pay' );
+$kn_title       = get_the_title();
+if ( $kn_received ) {
+	$kn_title = __( 'Thank you for your order', 'kevala-niru-child' );
+} elseif ( $kn_pay ) {
+	$kn_title = __( 'Complete your payment', 'kevala-niru-child' );
+}
 ?>
-<section class="kn-woo-page<?php echo $kn_is_checkout ? ' kn-woo-page--checkout' : ' kn-woo-page--account'; ?>">
+<section class="kn-woo-page<?php echo $kn_is_checkout ? ' kn-woo-page--checkout' : ' kn-woo-page--account'; ?><?php echo $kn_pay ? ' kn-woo-page--pay' : ''; ?>">
 	<div class="kn-wrap">
 		<header class="kn-woo-page__head">
 			<h1 class="kn-woo-page__title"><?php echo esc_html( $kn_title ); ?></h1>

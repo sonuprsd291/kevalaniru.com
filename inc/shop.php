@@ -151,6 +151,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	$dir = get_stylesheet_directory();
 	wp_enqueue_style( 'kn-shop', get_stylesheet_directory_uri() . '/assets/css/shop.css', array( 'kn-native' ), filemtime( $dir . '/assets/css/shop.css' ) );
+	if ( is_product() || is_cart() ) {
+		wp_enqueue_script( 'kn-qty', get_stylesheet_directory_uri() . '/assets/js/qty.js', array( 'jquery' ), filemtime( $dir . '/assets/js/qty.js' ), true );
+	}
 	if ( is_product() ) {
 		wp_enqueue_script( 'kn-shop', get_stylesheet_directory_uri() . '/assets/js/shop.js', array( 'jquery' ), filemtime( $dir . '/assets/js/shop.js' ), true );
 	}
@@ -191,6 +194,25 @@ function kn_attr_values( $product, $names ) {
 	return array();
 }
 
+/** Largest sale saving across a product's options, in percent (0 when none). */
+function kn_max_saving( $product ) {
+	if ( $product->is_type( 'variable' ) ) {
+		$prices  = $product->get_variation_prices();
+		$regular = $prices['regular_price'];
+		$current = $prices['price'];
+	} else {
+		$regular = array( $product->get_regular_price() );
+		$current = array( $product->get_price() );
+	}
+	$max = 0;
+	foreach ( $regular as $id => $r ) {
+		if ( (float) $r > 0 && isset( $current[ $id ] ) ) {
+			$max = max( $max, (int) round( ( (float) $r - (float) $current[ $id ] ) / (float) $r * 100 ) );
+		}
+	}
+	return $max;
+}
+
 /** Product card used on category pages and "More from our brands". */
 function kn_product_card( $product ) {
 	if ( ! $product ) {
@@ -200,14 +222,7 @@ function kn_product_card( $product ) {
 	$sizes  = kn_attr_values( $product, array( 'size', 'sizes' ) );
 	$badge  = '';
 	if ( $product->is_on_sale() ) {
-		$max = 0;
-		$ids = $product->is_type( 'variable' ) ? $product->get_visible_children() : array( $product->get_id() );
-		foreach ( $ids as $id ) {
-			$v = wc_get_product( $id );
-			if ( $v && (float) $v->get_regular_price() > 0 ) {
-				$max = max( $max, (int) round( ( $v->get_regular_price() - $v->get_price() ) / $v->get_regular_price() * 100 ) );
-			}
-		}
+		$max   = kn_max_saving( $product );
 		$badge = $max ? '<span class="kn-pcard__badge">' . esc_html( sprintf( __( 'Save up to %d%%', 'kevala-niru-child' ), $max ) ) . '</span>' : '';
 	}
 	$label = $product->is_type( 'variable' ) ? __( 'Choose options', 'kevala-niru-child' ) : $product->add_to_cart_text();

@@ -35,7 +35,7 @@
 .kn-menu > li { position: relative; }
 .kn-menu a { display: flex; align-items: center; gap: 4px; padding: 10px 10px; text-decoration: none; color: var(--kn-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .kn-menu > .menu-item-has-children > a::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); margin-left: 4px; }
-.kn-menu a:hover, .kn-menu a:focus-visible, .kn-menu .current-menu-item > a { color: #2563eb; }
+.kn-menu a:hover, .kn-menu a:focus-visible, .kn-menu .current-menu-item > a { color: #1c8c74; }
 .kn-menu .sub-menu { position: absolute; top: 100%; left: 0; min-width: 240px; background: #fff; border-radius: 14px; box-shadow: var(--kn-shadow); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
 .kn-menu li:hover > .sub-menu, .kn-menu li:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
 .kn-menu .sub-menu a { font-weight: 500; padding: 9px 12px; border-radius: 8px; white-space: normal; }
@@ -511,14 +511,18 @@
 .kn-mega__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .kn-mega__item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
 .kn-menu .kn-mega a { padding: 0; white-space: normal; justify-content: center; }
-.kn-menu .kn-mega a:hover { background: none; }
+.kn-menu .kn-mega a:not(.kn-mega__btn):hover { background: none; }
+.kn-menu .kn-mega a.kn-mega__img { padding-top: 24px; }
 .kn-mega__img img { width: 140px; height: 140px; object-fit: contain; display: block; }
-.kn-mega__sale { position: absolute; top: 8px; right: 8px; background: #a3a01a; color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
+.kn-mega__sale { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--kn-accent-dark, #1c8c74); color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
 .kn-menu .kn-mega__title { font-size: 13px; font-weight: 600; color: var(--kn-ink); }
 .kn-mega__price { font-size: 13px; color: var(--kn-navy); }
-.kn-mega__price del { opacity: .55; margin-right: 4px; }
-.kn-mega__price ins { text-decoration: none; font-weight: 700; }
-.kn-menu .kn-mega__btn { margin-top: 4px; padding: 6px 16px !important; border-radius: 30px; background: var(--kn-navy); color: #fff !important; font-size: 12px; font-weight: 600; }
+.kn-mega__price .price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 6px; }
+.kn-mega__price del { color: #9ca3af; }
+.kn-mega__price ins { text-decoration: none; font-weight: 700; font-size: 15px; }
+.kn-mega__price .kn-from { color: var(--kn-muted); }
+.kn-menu .kn-mega a.kn-mega__btn { width: 100%; min-height: 40px; margin-top: auto; padding: 0 16px; border-radius: 30px; background: var(--kn-navy); color: #fff; font-size: 13px; font-weight: 600; transition: opacity .2s; }
+.kn-menu .kn-mega a.kn-mega__btn:hover, .kn-menu .kn-mega a.kn-mega__btn:focus-visible { background: var(--kn-navy); color: #fff; opacity: .88; }
 .kn-menu .kn-mega__all { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--kn-accent-dark, #1c8c74) !important; }
 @media (max-width: 1100px) {
 	.kn-menu .kn-mega { min-width: 0; translate: none; padding: 8px 0 8px 12px; }
@@ -566,3 +570,9 @@
 .kn-ig__play { position: absolute; top: 10px; right: 10px; width: 0; height: 0; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
 .kn-ig__cta { margin: 24px 0 0; text-align: center; }
 @media (max-width: 900px) { .kn-ig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Currency switcher: brand colours instead of the plugin's blue and black. */
+.kn-native .woocs_auto_switcher li a { background: #fff; color: var(--kn-navy); }
+.kn-native .woocs_auto_switcher li a.woocs_curr_curr, .kn-native .woocs_auto_switcher li a:hover, .kn-native .woocs_auto_switcher li a span { background: var(--kn-navy); color: #fff; }
+.kn-native .woocs_auto_switcher.right li a span::after { border-left-color: var(--kn-navy); }
+.kn-native .woocs_auto_switcher.left li a span::after { border-right-color: var(--kn-navy); }
