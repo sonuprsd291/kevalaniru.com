@@ -179,3 +179,57 @@ add_action( 'wp_loaded', function () {
 	update_option( 'kn_service_pages_2026_12', $backup, false );
 	do_action( 'litespeed_purge_all' );
 } );
+
+/**
+ * One-time: remove the crossed-out prices. They were higher than MRP, so the
+ * "Save" badges were not real savings. Each option's current selling price
+ * becomes its regular price and the sale price is cleared: customers pay the
+ * same. The old values are kept in the option kn_crossed_prices_2026_12.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_crossed_prices_2026_12' ) || wp_doing_ajax() || ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+	$parents = array();
+	$backup  = array();
+	foreach ( array( 'boxed-aqua', 'kevala-niru-packaged-drinking-water', 'alkind-wtr', 'boxed-aqua-kids-natural-mountain-mineral-water' ) as $slug ) {
+		$post    = get_page_by_path( $slug, OBJECT, 'product' );
+		$product = $post ? wc_get_product( $post->ID ) : null;
+		if ( ! $product ) {
+			return;
+		}
+		$parents[] = $product->get_id();
+		foreach ( $product->get_children() as $id ) {
+			// "edit" reads the stored rupee values, not the currency switcher's.
+			$v = wc_get_product( $id );
+			if ( $v && '' !== $v->get_sale_price( 'edit' ) && (float) $v->get_price( 'edit' ) > 0 ) {
+				$from          = $v->get_date_on_sale_from( 'edit' );
+				$to            = $v->get_date_on_sale_to( 'edit' );
+				$backup[ $id ] = array(
+					'price'   => $v->get_price( 'edit' ),
+					'regular' => $v->get_regular_price( 'edit' ),
+					'sale'    => $v->get_sale_price( 'edit' ),
+					'from'    => $from ? $from->getTimestamp() : '',
+					'to'      => $to ? $to->getTimestamp() : '',
+				);
+			}
+		}
+	}
+	// add_option() fails if another request got here first.
+	if ( ! add_option( 'kn_crossed_prices_2026_12', array( 'time' => gmdate( 'c' ), 'variations' => $backup ), '', false ) ) {
+		return;
+	}
+	foreach ( $backup as $id => $old ) {
+		$v = wc_get_product( $id );
+		$v->set_regular_price( $old['price'] );
+		$v->set_sale_price( '' );
+		$v->set_date_on_sale_from( '' );
+		$v->set_date_on_sale_to( '' );
+		$v->save();
+	}
+	foreach ( $parents as $id ) {
+		WC_Product_Variable::sync( $id );
+		wc_delete_product_transients( $id );
+	}
+	do_action( 'litespeed_purge_all' );
+} );
