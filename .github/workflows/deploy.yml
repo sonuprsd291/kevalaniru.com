@@ -48,4 +48,5 @@ jobs:
             .github/**
             **/node_modules/**
             README.md
+            SECURITY.md
             plugins/**
