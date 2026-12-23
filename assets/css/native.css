@@ -99,7 +99,13 @@
 .kn-footer__pak { font-size: 15px; font-weight: 700; }
 
 /* Responsive */
-@media (max-width: 1100px) {
+@media (min-width: 1241px) and (max-width: 1440px) {
+	.kn-brands { gap: 16px; }
+	.kn-brands__logo, .kn-brands__logo--3 { max-height: 32px; }
+	.kn-menu { gap: 4px; }
+	.kn-menu > li > a { padding-inline: 8px; }
+}
+@media (max-width: 1240px) {
 	.kn-brands { gap: 16px; }
 	.kn-brands__logo { max-height: 32px; }
 	.kn-burger { display: inline-flex; }
@@ -110,6 +116,8 @@
 	.kn-menu .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; padding: 0 0 0 12px; display: none; }
 	.kn-menu li.is-open > .sub-menu { display: block; }
 	.kn-menu > .menu-item-has-children > a { justify-content: space-between; }
+}
+@media (max-width: 1100px) {
 	.kn-footer__grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
@@ -524,7 +532,7 @@
 .kn-menu .kn-mega a.kn-mega__btn { width: 100%; min-height: 40px; margin-top: auto; padding: 0 16px; border-radius: 30px; background: var(--kn-navy); color: #fff; font-size: 13px; font-weight: 600; transition: opacity .2s; }
 .kn-menu .kn-mega a.kn-mega__btn:hover, .kn-menu .kn-mega a.kn-mega__btn:focus-visible { background: var(--kn-navy); color: #fff; opacity: .88; }
 .kn-menu .kn-mega__all { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--kn-accent-dark, #1c8c74) !important; }
-@media (max-width: 1100px) {
+@media (max-width: 1240px) {
 	.kn-menu .kn-mega { min-width: 0; translate: none; padding: 8px 0 8px 12px; }
 	.kn-mega__grid { gap: 8px; }
 	.kn-mega__img img { width: 90px; height: 90px; }

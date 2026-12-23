@@ -180,7 +180,7 @@ ob_start();
 			<h2 class="kn-title">Stock Our Sustainable Brand in your market.</h2>
 			<div class="kn-prose"><p>Competitive dealer margins, marketing support, and a product story that sells itself on the shelf.</p></div>
 		</div>
-		<div class="kn-cta__side"><div class="kn-actions"><a class="kn-btn kn-btn--primary" href="<?php echo $u( '/contact-us/' ); ?>">Apply For Dealership</a></div></div>
+		<div class="kn-cta__side"><div class="kn-actions"><a class="kn-btn kn-btn--primary" href="<?php echo $u( '/water-distributorship/' ); ?>">Apply For Dealership</a></div></div>
 	</div>
 </section>
 <?php

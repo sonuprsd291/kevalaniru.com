@@ -32,6 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<?php
 			kn_footer_links( 'kn-footer-support', array(
 				array( 'My account', '/my-account/' ),
+				array( 'Become a distributor', '/water-distributorship/' ),
 				array( 'Contact Us', '/contact-us/' ),
 				array( 'Refund and Return Policy', '/refund-and-return-policy/' ),
 				array( 'Terms and Condition', '/terms-and-condition/' ),

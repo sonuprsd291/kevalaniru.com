@@ -132,6 +132,7 @@ function kn_fallback_primary_menu() {
 			array( 'Sustainability', '/sustainability/' ),
 			array( 'Impact', '/impact/' ),
 		) ),
+		array( 'Become a distributor', '/water-distributorship/', array() ),
 		array( 'My account', '/my-account/', array() ),
 	);
 	echo '<ul class="kn-menu">';

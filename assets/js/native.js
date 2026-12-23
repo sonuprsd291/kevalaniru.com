@@ -9,7 +9,7 @@
 		// On small screens, the first tap on a parent item opens its submenu.
 		nav.querySelectorAll( '.menu-item-has-children > a' ).forEach( function ( link ) {
 			link.addEventListener( 'click', function ( e ) {
-				if ( window.matchMedia( '(max-width: 1100px)' ).matches ) {
+				if ( window.matchMedia( '(max-width: 1240px)' ).matches ) {
 					var li = link.parentElement;
 					if ( ! li.classList.contains( 'is-open' ) || link.getAttribute( 'href' ) === '#' ) {
 						e.preventDefault();
