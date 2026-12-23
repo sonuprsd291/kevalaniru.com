@@ -42,7 +42,8 @@
 			return;
 		}
 		var each = v.display_price / packs;
-		unit.textContent = '₹' + ( Math.round( each * 100 ) / 100 ).toLocaleString( 'en-IN' ) + ' per pack · ' + packs + ' packs in the box';
+		var decimals = each % 1 ? 2 : 0; // ₹49, but £0.41 and £0.50.
+		unit.textContent = ( unit.getAttribute( 'data-symbol' ) || '₹' ) + each.toLocaleString( 'en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: 2 } ) + ' per pack · ' + packs + ' packs in the box';
 		unit.hidden = false;
 	}
 
