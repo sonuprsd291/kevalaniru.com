@@ -11,7 +11,7 @@ return kn_distributor_area( array(
 		'title' => 'Four cities, four ways to sell',
 		'text'  => 'Noida is an office market, with monthly orders and facilities managers. Agra is a hotel market that follows the tour groups. Lucknow buys for weddings, hospitals and government guests. Varanasi and Ayodhya have added hotels as pilgrim numbers have grown.
 
-Your first ten buyers should come from one of these, not all of them. Kanpur has <a href="/water-distributorship-kanpur/">its own distributor page</a>.',
+Your first ten buyers should come from one of these, not all of them. Kanpur has <a href="/alkaline-water-distributor-kanpur/">its own distributor page</a>.',
 	),
 	'buyers'          => array(
 		'title' => 'Who you can supply in Uttar Pradesh',

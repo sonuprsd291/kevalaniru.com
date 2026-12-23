@@ -41,7 +41,7 @@ Begin with the customers who care how things look: a hotel that has just renovat
 	'delivery'        => 'Your own delivery across the city',
 	'faqs'            => array(
 		array( 'Can I be a mineral water distributor in Kanpur too?', 'Yes. A natural mineral water distributorship in Kanpur is open for Boxed Aqua, so you can offer both waters from one store.' ),
-		array( 'Does the area include Unnao or Lucknow?', 'Tell us how far you deliver now. Lucknow is handled under our <a href="/water-distributorship-uttar-pradesh/">Uttar Pradesh page</a>.' ),
+		array( 'Does the area include Unnao or Lucknow?', 'Tell us how far you deliver now. Lucknow is handled under our <a href="/mineral-water-distributor-uttar-pradesh/">Uttar Pradesh page</a>.' ),
 		array( 'I sell 20-litre jars. Can I apply?', 'Yes. Selling jars counts as experience, and your office customers are a good first list for cartons.' ),
 		array( 'What does the alkaline distributorship cost?', 'The minimum investment is ₹5–7 lakh and the first order is 9 tonnes. We share prices after your enquiry.' ),
 		array( 'What is the difference between alkaline water and the mineral water I sell now?', 'Alkaline water has a higher alkalinity, and people who want it ask for it by name. Natural mineral water is valued for the minerals it has at source. Many “mineral water” bottles in the market are in fact packaged drinking water, so check the label of what you sell today.' ),
