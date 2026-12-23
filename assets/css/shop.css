@@ -209,7 +209,7 @@ body.kn-native .kn-pdp .single_add_to_cart_button { flex: 1 1 200px; min-height:
 .kn-cart-sec td.actions .coupon label { display: none; }
 .kn-cart-sec .woocommerce table.cart td.actions .coupon input.input-text { flex: 1 1 0; width: auto; min-width: 0; float: none; min-height: 48px; padding: 7px 18px; border: 1.5px solid #cfd8e6; border-radius: 30px; font: 14px var(--kn-font); margin: 0; }
 .kn-cart-sec td.actions .coupon .button { flex: none; }
-.kn-cart-sec td.actions .coupon::before, .kn-cart-sec td.actions .coupon::after { display: none; }
+.kn-cart-sec .woocommerce table.cart td.actions .coupon::before, .kn-cart-sec .woocommerce table.cart td.actions .coupon::after { display: none; }
 .kn-cart-sec td.actions > button[name="update_cart"] { float: right; }
 .kn-cart-sec .cart_totals h2 { font: 600 19px var(--kn-font); color: var(--kn-navy); margin: 0 0 16px; }
 .kn-cart-sec .cart_totals table.shop_table th, .kn-cart-sec .cart_totals table.shop_table td { padding: 14px 0; border-top: 1px solid #e5e7eb; }
@@ -422,6 +422,7 @@ body.kn-native .kn-woo-page .woocommerce-button, body.kn-native .kn-woo-page but
 	.kn-cart-sec table.shop_table_responsive tr td.actions::before { display: none; }
 	.kn-cart-sec td.actions .coupon { float: none; width: auto; margin-bottom: 12px; padding: 0; }
 	.kn-cart-sec td.actions .coupon .button { flex: 0 0 auto; width: auto !important; padding: 10px 18px; }
+	.kn-cart-sec .woocommerce table.cart td.actions .coupon input.input-text { padding: 7px 14px; }
 }
 
 /* Checkout on phones: padded summary toggle, plain summary inside the form, full-width Place order. */
@@ -432,6 +433,8 @@ body.kn-native .kn-woo-page .woocommerce-button, body.kn-native .kn-woo-page but
 .kn-woo-page .wc-block-checkout__main .checkout-order-summary-block-fill { border-radius: 14px; }
 @media (max-width: 768px) {
 	.kn-woo-page .wc-block-checkout__main { overflow: hidden; }
+	.kn-woo-page .wc-block-components-order-summary .wc-block-components-order-summary-item__description { min-width: 0; flex: 1 1 0; padding: 0 8px 12px 16px; }
+	.kn-woo-page .wc-block-components-order-summary .wc-block-components-order-summary-item__individual-prices { font-size: 12px; white-space: normal; }
 	.kn-woo-page .wc-block-checkout__actions_row { flex-direction: column-reverse; align-items: stretch; gap: 14px; }
 	.kn-woo-page .wc-block-checkout__actions_row .wc-block-components-checkout-place-order-button { width: 100% !important; }
 }
