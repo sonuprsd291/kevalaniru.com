@@ -1,4 +1,4 @@
-// Native product page: price and "Save %" follow the chosen variation; +/- quantity buttons.
+// Native product page: price and "Save %" follow the chosen variation.
 ( function ( $ ) {
 	if ( ! $ ) {
 		return;
@@ -123,28 +123,4 @@
 			syncSticky();
 		} );
 
-	document.querySelectorAll( '.kn-pdp .quantity' ).forEach( function ( q ) {
-		var input = q.querySelector( 'input.qty' );
-		if ( ! input || input.type === 'hidden' || q.querySelector( '.kn-qty-btn' ) ) {
-			return;
-		}
-		function btn( label, delta ) {
-			var b = document.createElement( 'button' );
-			b.type = 'button';
-			b.className = 'kn-qty-btn';
-			b.textContent = label;
-			b.setAttribute( 'aria-label', delta > 0 ? 'Increase quantity' : 'Decrease quantity' );
-			b.addEventListener( 'click', function () {
-				var step = parseFloat( input.step ) || 1;
-				var min = input.min !== '' ? parseFloat( input.min ) : 1;
-				var max = input.max !== '' ? parseFloat( input.max ) : Infinity;
-				var v = ( parseFloat( input.value ) || min ) + delta * step;
-				input.value = Math.min( max, Math.max( min, v ) );
-				$( input ).trigger( 'change' );
-			} );
-			return b;
-		}
-		q.insertBefore( btn( '−', -1 ), input );
-		q.appendChild( btn( '+', 1 ) );
-	} );
 } )( window.jQuery );
