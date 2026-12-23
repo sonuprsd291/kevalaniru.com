@@ -512,6 +512,7 @@
 .kn-mega__item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
 .kn-menu .kn-mega a { padding: 0; white-space: normal; justify-content: center; }
 .kn-menu .kn-mega a:not(.kn-mega__btn):hover { background: none; }
+.kn-menu .kn-mega a.kn-mega__img { padding-top: 24px; }
 .kn-mega__img img { width: 140px; height: 140px; object-fit: contain; display: block; }
 .kn-mega__sale { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--kn-accent-dark, #1c8c74); color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
 .kn-menu .kn-mega__title { font-size: 13px; font-weight: 600; color: var(--kn-ink); }
