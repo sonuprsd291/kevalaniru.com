@@ -566,11 +566,6 @@
 	.kn-native .kn-page--boxed-aqua-kids .kn-display, .kn-native .kn-page--boxed-aqua-kids h1 { font-size: 26px; }
 }
 
-/* Phones: move the FOX currency tabs from beside the page title down to the lower right, smaller. */
-@media (max-width: 768px) {
-	.woocs_auto_switcher.right { top: auto !important; bottom: 20px !important; transform: scale(.8); transform-origin: right bottom; }
-}
-
 /* Instagram grid (replaces Smash Balloon) */
 .kn-ig__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .kn-ig__item a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: #eef3f9; }
@@ -580,11 +575,19 @@
 .kn-ig__cta { margin: 24px 0 0; text-align: center; }
 @media (max-width: 900px) { .kn-ig__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Currency switcher: brand colours instead of the plugin's blue and black. */
-.kn-native .woocs_auto_switcher li a { background: #fff; color: var(--kn-navy); }
-.kn-native .woocs_auto_switcher li a.woocs_curr_curr, .kn-native .woocs_auto_switcher li a:hover, .kn-native .woocs_auto_switcher li a span { background: var(--kn-navy); color: #fff; }
-.kn-native .woocs_auto_switcher.right li a span::after { border-left-color: var(--kn-navy); }
-.kn-native .woocs_auto_switcher.left li a span::after { border-right-color: var(--kn-navy); }
+/* Currency switch: in the header bar, or in the menu on phones. The plugin's own floating tabs are hidden. */
+.kn-header ~ .woocs_auto_switcher { display: none !important; }
+.kn-currency { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 30px; background: #eef2f7; }
+.kn-header .kn-currency__btn { margin: 0; padding: 6px 10px; border: 0; border-radius: 30px; background: none; color: var(--kn-ink); font: 600 12px/1.4 var(--kn-font); white-space: nowrap; cursor: pointer; }
+.kn-header .kn-currency__btn:hover { background: #fff; color: var(--kn-navy); }
+.kn-header .kn-currency__btn[aria-pressed="true"] { background: var(--kn-navy); color: #fff; }
+.kn-header .kn-currency__btn:focus-visible { outline: 2px solid var(--kn-navy); outline-offset: 1px; }
+.kn-currency--menu { display: none; }
+@media (max-width: 760px) {
+	.kn-currency--bar { display: none; }
+	.kn-currency--menu { display: flex; margin: 10px; }
+	.kn-header .kn-currency--menu .kn-currency__btn { flex: 1; min-height: 44px; font-size: 14px; }
+}
 
 /* Distributor pages */
 .kd-cards .kn-card, .kd-waters .kn-card { padding: 0; }
