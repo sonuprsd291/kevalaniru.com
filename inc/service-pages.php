@@ -129,6 +129,7 @@ function kn_service_pages() {
 		'alkind-wtr'      => array( 'AlKind Wtr: Natural Alkaline Water in Cartons, India', 'AlKind Wtr is naturally alkaline water from the Himalayan foothills, packed in a paper carton. See the sizes, the carton and where to buy it in India.' ),
 		'boxed-aqua-kids' => array( 'Boxed Aqua Kids: Mineral Water in Cartons for Children', 'Boxed Aqua Kids is natural mineral water in cartons with animal designs for children. See the sizes, the BPA-free pack and craft ideas for empty cartons.' ),
 		'sustainability'  => array( 'Sustainable Bottled Water in Cartons | Kevala Niru', 'How Kevala Niru approaches sustainable bottled water: cartons made mainly from FSC-certified paperboard, what else is in them, and 10 trees per 1,000 packs sold.' ),
+		'not-a-pet-bottle' => array( 'PLA Water Bottles, Filled and Sealed | Not a PET Bottle', 'Not a PET Bottle is drinking water in plant-based PLA bottles with 0% PET. See what PLA is, the two waters, the 1 litre pack and how to order in India.' ),
 	);
 }
 
@@ -233,5 +234,31 @@ add_action( 'wp_loaded', function () {
 		WC_Product_Variable::sync( $id );
 		wc_delete_product_transients( $id );
 	}
+	do_action( 'litespeed_purge_all' );
+} );
+
+/**
+ * One-time: the Not a PET Bottle page's approved Google title and description.
+ * The old ones are kept in the option kn_npb_seo_2026_12.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_npb_seo_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) || ! function_exists( 'kn_seo_set' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'not-a-pet-bottle' );
+	if ( ! $page ) {
+		return;
+	}
+	$old = array(
+		'title'       => get_post_meta( $page->ID, 'rank_math_title', true ),
+		'description' => get_post_meta( $page->ID, 'rank_math_description', true ),
+	);
+	// add_option() fails if another request got here first.
+	if ( ! add_option( 'kn_npb_seo_2026_12', array( 'time' => gmdate( 'c' ), $page->ID => $old ), '', false ) ) {
+		return;
+	}
+	$seo = kn_service_pages()['not-a-pet-bottle'];
+	kn_seo_set( $page->ID, 'title', $seo[0] );
+	kn_seo_set( $page->ID, 'description', $seo[1] );
 	do_action( 'litespeed_purge_all' );
 } );
