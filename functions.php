@@ -44,3 +44,6 @@ if ( is_readable( __DIR__ . '/inc/service-pages.php' ) ) {
 if ( is_readable( __DIR__ . '/inc/articles.php' ) ) {
 	require_once __DIR__ . '/inc/articles.php';
 }
+if ( is_readable( __DIR__ . '/inc/article-moves.php' ) ) {
+	require_once __DIR__ . '/inc/article-moves.php';
+}
