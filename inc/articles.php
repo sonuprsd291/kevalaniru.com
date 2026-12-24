@@ -79,27 +79,47 @@ function kn_articles_purge() {
 add_action( 'woocommerce_update_product', 'kn_articles_purge' );
 add_action( 'woocommerce_update_product_variation', 'kn_articles_purge' );
 
-/** Rewritten articles. */
-function kn_article_slugs() {
+/** Rewritten articles, grouped by the option that keeps their old text. */
+function kn_article_batches() {
 	return array(
-		'paper-water-bottle-manufacturer-in-delhi-with-fast-delivery',
-		'the-rise-of-paper-bottle-manufacturers-in-india-in-sustainable-packaging',
-		'best-paper-water-bottle-manufacturer-in-kerala-for-eco-friendly-packaging',
-		'the-best-alternative-to-plastic-water-bottles-is-now-in-india',
+		'kn_articles_2026_12'   => array(
+			'paper-water-bottle-manufacturer-in-delhi-with-fast-delivery',
+			'the-rise-of-paper-bottle-manufacturers-in-india-in-sustainable-packaging',
+			'best-paper-water-bottle-manufacturer-in-kerala-for-eco-friendly-packaging',
+			'the-best-alternative-to-plastic-water-bottles-is-now-in-india',
+		),
+		'kn_articles_2026_12_b' => array(
+			'how-long-does-boxed-water-last',
+			'is-water-in-paper-carton-safe-to-drink-for-daily-use',
+			'the-rise-of-water-box-solutions-in-modern-indian-lifestyles',
+		),
 	);
 }
 
+function kn_article_slugs() {
+	return array_merge( ...array_values( kn_article_batches() ) );
+}
+
 /**
- * One-time: put the approved articles into WordPress, where they stay editable.
- * The old titles, texts and Google fields are kept in the option
- * kn_articles_2026_12, written before anything is changed.
+ * One-time per batch: put the approved articles into WordPress, where they stay
+ * editable. The old titles, texts and Google fields are kept in the batch's
+ * option, written before anything is changed. To publish more articles, add a
+ * new batch; one that has run never runs again.
  */
 add_action( 'wp_loaded', function () {
-	if ( get_option( 'kn_articles_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) || ! function_exists( 'kn_seo_set' ) ) {
+	if ( wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) || ! function_exists( 'kn_seo_set' ) ) {
 		return;
 	}
+	foreach ( kn_article_batches() as $option => $slugs ) {
+		if ( ! get_option( $option ) ) {
+			kn_articles_publish( $option, $slugs );
+		}
+	}
+} );
+
+function kn_articles_publish( $option, $slugs ) {
 	$jobs = array();
-	foreach ( kn_article_slugs() as $slug ) {
+	foreach ( $slugs as $slug ) {
 		$file = get_stylesheet_directory() . '/content/posts/' . $slug . '.php';
 		$post = get_page_by_path( $slug, OBJECT, 'post' );
 		if ( ! $post || ! is_readable( $file ) ) {
@@ -119,7 +139,7 @@ add_action( 'wp_loaded', function () {
 		);
 	}
 	// add_option() fails if another request got here first.
-	if ( ! add_option( 'kn_articles_2026_12', $backup, '', false ) ) {
+	if ( ! add_option( $option, $backup, '', false ) ) {
 		return;
 	}
 	kses_remove_filters(); // The visitor who triggers this must not have page text filtered.
@@ -133,6 +153,6 @@ add_action( 'wp_loaded', function () {
 		$backup[ $id ]['social'] = array_merge( kn_seo_set( $id, 'title', $job['seo_title'] ), kn_seo_set( $id, 'description', $job['seo_description'] ) );
 	}
 	kses_init();
-	update_option( 'kn_articles_2026_12', $backup, false );
+	update_option( $option, $backup, false );
 	do_action( 'litespeed_purge_all' );
-} );
+}
