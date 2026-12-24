@@ -1,0 +1,138 @@
+<?php
+/**
+ * Articles: approved rewrites from content/posts/{slug}.php are copied into
+ * WordPress once, and [kn_price] keeps the prices inside them up to date.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/** Shop product behind each water name used in [kn_price]. */
+function kn_article_waters() {
+	return array(
+		'kevala-niru' => 'kevala-niru-packaged-drinking-water',
+		'boxed-aqua'  => 'boxed-aqua',
+		'alkind-wtr'  => 'alkind-wtr',
+	);
+}
+
+/**
+ * Today's shop price in rupees for one size:
+ *   [kn_price water="kevala-niru" ml="330"]₹35[/kn_price]
+ * per="carton" (default), "case" or "litre". The text between the tags shows
+ * if the size can't be found. Always rupees, because these pages are cached and
+ * the currency switcher would otherwise leave one visitor's pounds for everyone.
+ */
+add_shortcode( 'kn_price', function ( $atts, $fallback = '' ) {
+	$atts     = shortcode_atts( array( 'water' => '', 'ml' => '', 'per' => 'carton' ), $atts, 'kn_price' );
+	$fallback = esc_html( (string) $fallback );
+	$slug     = kn_article_waters()[ $atts['water'] ] ?? '';
+	if ( ! $slug || ! function_exists( 'wc_get_product' ) ) {
+		return $fallback;
+	}
+	static $sizes = array();
+	if ( ! isset( $sizes[ $slug ] ) ) {
+		$sizes[ $slug ] = array();
+		$post           = get_page_by_path( $slug, OBJECT, 'product' );
+		$product        = $post ? wc_get_product( $post->ID ) : null;
+		foreach ( $product ? $product->get_children() : array() as $id ) {
+			$v     = wc_get_product( $id );
+			$ml    = 0;
+			$packs = 0;
+			foreach ( $v ? $v->get_attributes() : array() as $name => $value ) {
+				if ( false !== stripos( $name, 'size' ) && preg_match( '/(\d+)\s*-?ml/i', $value, $m ) ) {
+					$ml = (int) $m[1];
+				} elseif ( false !== stripos( $name, 'pack' ) && preg_match( '/\d+/', $value, $m ) ) {
+					$packs = (int) $m[0];
+				}
+			}
+			// "edit" reads the stored rupee price, not the currency switcher's.
+			$price = $v ? (float) $v->get_price( 'edit' ) : 0;
+			if ( $ml && $packs && $price > 0 ) {
+				$sizes[ $slug ][ $ml ] = array( $price, $packs );
+			}
+		}
+	}
+	$ml = (int) $atts['ml'];
+	if ( ! isset( $sizes[ $slug ][ $ml ] ) ) {
+		return $fallback;
+	}
+	list( $price, $packs ) = $sizes[ $slug ][ $ml ];
+	if ( 'litre' === $atts['per'] ) {
+		$price /= $ml * $packs / 1000;
+	} elseif ( 'case' !== $atts['per'] ) {
+		$price /= $packs;
+	}
+	return '₹' . number_format( $price );
+} );
+
+/** A price change in the shop must reach the cached articles too. */
+function kn_articles_purge() {
+	foreach ( kn_article_slugs() as $slug ) {
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( $post ) {
+			do_action( 'litespeed_purge_post', $post->ID );
+		}
+	}
+}
+add_action( 'woocommerce_update_product', 'kn_articles_purge' );
+add_action( 'woocommerce_update_product_variation', 'kn_articles_purge' );
+
+/** Rewritten articles. */
+function kn_article_slugs() {
+	return array(
+		'paper-water-bottle-manufacturer-in-delhi-with-fast-delivery',
+		'the-rise-of-paper-bottle-manufacturers-in-india-in-sustainable-packaging',
+		'best-paper-water-bottle-manufacturer-in-kerala-for-eco-friendly-packaging',
+		'the-best-alternative-to-plastic-water-bottles-is-now-in-india',
+	);
+}
+
+/**
+ * One-time: put the approved articles into WordPress, where they stay editable.
+ * The old titles, texts and Google fields are kept in the option
+ * kn_articles_2026_12, written before anything is changed.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_articles_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) || ! function_exists( 'kn_seo_set' ) ) {
+		return;
+	}
+	$jobs = array();
+	foreach ( kn_article_slugs() as $slug ) {
+		$file = get_stylesheet_directory() . '/content/posts/' . $slug . '.php';
+		$post = get_page_by_path( $slug, OBJECT, 'post' );
+		if ( ! $post || ! is_readable( $file ) ) {
+			return; // Upload still running.
+		}
+		$jobs[ $post->ID ] = include $file;
+	}
+
+	$backup = array( 'time' => gmdate( 'c' ) );
+	foreach ( array_keys( $jobs ) as $id ) {
+		$backup[ $id ] = array(
+			'post_title'            => get_post_field( 'post_title', $id, 'raw' ),
+			'post_excerpt'          => get_post_field( 'post_excerpt', $id, 'raw' ),
+			'post_content'          => get_post_field( 'post_content', $id, 'raw' ),
+			'rank_math_title'       => get_post_meta( $id, 'rank_math_title', true ),
+			'rank_math_description' => get_post_meta( $id, 'rank_math_description', true ),
+		);
+	}
+	// add_option() fails if another request got here first.
+	if ( ! add_option( 'kn_articles_2026_12', $backup, '', false ) ) {
+		return;
+	}
+	kses_remove_filters(); // The visitor who triggers this must not have page text filtered.
+	foreach ( $jobs as $id => $job ) {
+		wp_update_post( wp_slash( array(
+			'ID'           => $id,
+			'post_title'   => $job['title'],
+			'post_excerpt' => $job['seo_description'],
+			'post_content' => $job['content'],
+		) ) );
+		$backup[ $id ]['social'] = array_merge( kn_seo_set( $id, 'title', $job['seo_title'] ), kn_seo_set( $id, 'description', $job['seo_description'] ) );
+	}
+	kses_init();
+	update_option( 'kn_articles_2026_12', $backup, false );
+	do_action( 'litespeed_purge_all' );
+} );

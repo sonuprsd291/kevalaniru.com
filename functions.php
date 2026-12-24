@@ -41,3 +41,6 @@ if ( is_readable( __DIR__ . '/inc/distributors.php' ) ) {
 if ( is_readable( __DIR__ . '/inc/service-pages.php' ) ) {
 	require_once __DIR__ . '/inc/service-pages.php';
 }
+if ( is_readable( __DIR__ . '/inc/articles.php' ) ) {
+	require_once __DIR__ . '/inc/articles.php';
+}

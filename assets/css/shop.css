@@ -520,3 +520,10 @@ body.kn-native .kn-cart-sec td.actions button.button { min-height: 48px; padding
 	.kn-prices thead th { font-size: 12px; }
 	.kn-prices th, .kn-prices td { padding-right: 8px; }
 }
+
+/* Articles: wide tables scroll inside their own box on phones. */
+.kn-table { overflow-x: auto; }
+.kn-table table { margin: 0; }
+.kn-table th { color: var(--kn-navy); }
+.kn-table thead th { background: #f3f6fa; }
+.kn-table td, .kn-table th { min-width: 110px; vertical-align: top; }

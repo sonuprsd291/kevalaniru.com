@@ -48,10 +48,12 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
+// Custom labels are not offered, so that article is not promoted here.
+$kn_skip = get_page_by_path( 'corporate-hydration-changer-gabletop-cartons-with-customized-labels', OBJECT, 'post' );
 $kn_more = new WP_Query( array(
 	'post_type'           => 'post',
 	'posts_per_page'      => 3,
-	'post__not_in'        => array( get_queried_object_id() ),
+	'post__not_in'        => array_filter( array( get_queried_object_id(), $kn_skip ? $kn_skip->ID : 0 ) ),
 	'ignore_sticky_posts' => true,
 	'no_found_rows'       => true,
 ) );
