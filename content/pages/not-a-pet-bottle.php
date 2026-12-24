@@ -50,7 +50,7 @@ ob_start();
 			<p>PLA is short for polylactic acid. It is made from the sugars in plants such as corn and sugarcane. PET, the material of most water bottles, is usually made from petroleum.</p>
 			<p>PLA looks clear, like PET, and the bottle is used in the same way. PLA is still a plastic. It starts from a plant, and that is the difference.</p>
 		</div>
-		<img src="<?php echo $u( '/wp-content/uploads/2026/07/e59d8a9eedc816f3506b3d62293942d8.jpg' ); ?>" alt="" width="1080" height="1350" loading="lazy">
+		<img src="<?php echo $u( '/wp-content/uploads/2026/07/e59d8a9eedc816f3506b3d62293942d8.jpg' ); ?>" alt="A person on top of a large heap of waste, under the words: It’s just one plastic bottle" width="1080" height="1350" loading="lazy">
 	</section>
 
 	<?php echo $head( '002', 'Range', 'Two waters, one kind of bottle' ); ?>
