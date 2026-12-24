@@ -74,4 +74,6 @@ return array(
 	'kevala-niru-volcanic-water-the-pure-choice-for-everyday-hydration' => '/kevala-niru/',
 	'not-a-pet-bottle-pure-water-in-packaging-that-returns-to-the-earth' => '/not-a-pet-bottle/',
 	'where-can-i-buy-water-in-paper-carton-in-india' => '/products/',
+	'water-in-gabletop-cartons-versus-water-in-pet-bottles-in-a-life-cycle-assessment-face-off' => '/boxed-aqua-natural-mineral-water-in-gabletop-cartons-vs-plastic-glass-and-aluminium-reducing-your-carbon-footprint/',
+	'sustainable-water-packaging-the-benefits-of-water-cartons-paper-bottles-and-gabletop-cartons' => '/boxed-aqua-natural-mineral-water-in-gabletop-cartons-vs-plastic-glass-and-aluminium-reducing-your-carbon-footprint/',
 );
