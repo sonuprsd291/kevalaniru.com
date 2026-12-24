@@ -102,4 +102,12 @@ return array(
 	'which-is-the-best-natural-mineral-water-brand-in-india-today' => '/best-natural-mountain-mineral-water-brands-in-india/',
 	'the-rise-of-premium-aqua-mineral-water-in-modern-lifestyles' => '/best-natural-mountain-mineral-water-brands-in-india/',
 	'why-gabletop-cartons-are-the-future-of-water-packaging' => '/beyond-biodegradable-why-gable-top-cartons-are-the-smart-choice-for-water-packaging/',
+	'sustainable-water-solutions-alternatives-to-plastic-bottles-in-kerala' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'how-eco-friendly-water-packaging-helps-reduce-plastic-waste-in-kerala' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'the-rise-of-gable-top-water-cartons-in-keralas-beverage-industry' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'sustainable-paper-water-bottle-packaging-for-keralas-future' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'how-sustainable-water-bottles-help-reduce-plastic-waste-in-kerala' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'keralas-ban-on-single-use-plastic-bottles-a-step-toward-a-greener-future' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'kerala-get-ready-to-say-no-to-plastic-from-october-2' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
+	'kerala-high-court-says-not-to-use-plastic-bottles-at-weddings-in-state' => '/why-paper-water-bottles-are-better-for-keralas-environment/',
 );
