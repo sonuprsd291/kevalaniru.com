@@ -97,4 +97,9 @@ return array(
 	'boxed-aqua-kids-indias-first-natural-mineral-water-designed-for-childrens-hydration' => '/best-mineral-water-for-kids-why-it-matters-more-than-you-think/',
 	'why-eco-friendly-water-is-the-best-choice-for-my-little-ones' => '/best-mineral-water-for-kids-why-it-matters-more-than-you-think/',
 	'why-boxed-water-for-kids-is-the-healthiest-choice-for-family' => '/best-mineral-water-for-kids-why-it-matters-more-than-you-think/',
+	'7-incredible-health-benefits-of-drinking-natural-mineral-water-daily-featuring-boxed-aqua' => '/best-natural-mountain-mineral-water-brands-in-india/',
+	'natural-mineral-water-the-ultimate-guide-to-its-health-benefits-and-uses' => '/best-natural-mountain-mineral-water-brands-in-india/',
+	'which-is-the-best-natural-mineral-water-brand-in-india-today' => '/best-natural-mountain-mineral-water-brands-in-india/',
+	'the-rise-of-premium-aqua-mineral-water-in-modern-lifestyles' => '/best-natural-mountain-mineral-water-brands-in-india/',
+	'why-gabletop-cartons-are-the-future-of-water-packaging' => '/beyond-biodegradable-why-gable-top-cartons-are-the-smart-choice-for-water-packaging/',
 );
