@@ -530,6 +530,6 @@ body.kn-native .kn-cart-sec td.actions button.button { min-height: 48px; padding
 .kn-price { white-space: nowrap; }
 @media (max-width: 600px) {
 	.kn-table table { font-size: 14px; line-height: 1.5; }
-	/* Price table: all four columns fit, so the price per carton is in view. */
-	.kn-table:has(td:nth-child(3) > .kn-price) th, .kn-table:has(td:nth-child(3) > .kn-price) td { min-width: 0; padding: 10px 7px; }
+	/* Price tables: all columns fit, so the price per carton is in view. */
+	.kn-table:has(.kn-price) th, .kn-table:has(.kn-price) td { min-width: 0; padding: 10px 7px; }
 }
