@@ -105,3 +105,28 @@ add_action( 'wp_loaded', function () {
 	}
 	update_option( 'kn_seo_audit_2026_12', $log, false );
 } );
+
+/**
+ * Runs once: the shop page's approved Google title and description. The old
+ * ones are kept in the option kn_products_seo_2026_12.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_products_seo_2026_12' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'products' );
+	if ( ! $page ) {
+		return;
+	}
+	// add_option() fails if another request got here first.
+	$old = array(
+		'title'       => get_post_meta( $page->ID, 'rank_math_title', true ),
+		'description' => get_post_meta( $page->ID, 'rank_math_description', true ),
+	);
+	if ( ! add_option( 'kn_products_seo_2026_12', array( 'time' => gmdate( 'c' ), $page->ID => $old ), '', false ) ) {
+		return;
+	}
+	kn_seo_set( $page->ID, 'title', 'Shop Kevala Niru, Boxed Aqua and AlKind Wtr Cartons' );
+	kn_seo_set( $page->ID, 'description', 'Kevala Niru water prices: packaged drinking water, Boxed Aqua natural mineral water and AlKind Wtr alkaline water in cartons. Cases of 24, across India.' );
+	do_action( 'litespeed_purge_all' );
+} );

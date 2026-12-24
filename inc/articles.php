@@ -111,6 +111,10 @@ function kn_article_batches() {
 			'paper-water-bottle-a-sustainable-choice-for-clean-drinking',
 			'beyond-biodegradable-why-gable-top-cartons-are-the-smart-choice-for-water-packaging',
 		),
+		'kn_articles_2026_12_f' => array(
+			'why-paper-water-bottles-are-better-for-keralas-environment',
+			'rising-demand-for-paper-water-bottle-manufacturers-in-sikkim',
+		),
 	);
 }
 
