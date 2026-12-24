@@ -105,6 +105,12 @@ function kn_article_batches() {
 			'best-mineral-water-for-kids-why-it-matters-more-than-you-think',
 			'is-premium-alkaline-water-really-better-for-your-health',
 		),
+		'kn_articles_2026_12_e' => array(
+			'best-natural-mountain-mineral-water-brands-in-india',
+			'the-rise-of-packaged-drinking-water-trends-benefits-and-consumer-insights',
+			'paper-water-bottle-a-sustainable-choice-for-clean-drinking',
+			'beyond-biodegradable-why-gable-top-cartons-are-the-smart-choice-for-water-packaging',
+		),
 	);
 }
 
