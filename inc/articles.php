@@ -64,7 +64,7 @@ add_shortcode( 'kn_price', function ( $atts, $fallback = '' ) {
 	} elseif ( 'case' !== $atts['per'] ) {
 		$price /= $packs;
 	}
-	return '₹' . number_format( $price );
+	return '<span class="kn-price">₹' . number_format( $price ) . '</span>';
 } );
 
 /** A price change in the shop must reach the cached articles too. */
