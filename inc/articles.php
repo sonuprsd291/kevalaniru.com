@@ -11,9 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /** Shop product behind each water name used in [kn_price]. */
 function kn_article_waters() {
 	return array(
-		'kevala-niru' => 'kevala-niru-packaged-drinking-water',
-		'boxed-aqua'  => 'boxed-aqua',
-		'alkind-wtr'  => 'alkind-wtr',
+		'kevala-niru'     => 'kevala-niru-packaged-drinking-water',
+		'boxed-aqua'      => 'boxed-aqua',
+		'boxed-aqua-kids' => 'boxed-aqua-kids-natural-mountain-mineral-water',
+		'alkind-wtr'      => 'alkind-wtr',
 	);
 }
 
@@ -97,6 +98,12 @@ function kn_article_batches() {
 			'best-paper-water-bottle-manufacturers-pune',
 			'here-are-10-reasons-why-cartons-tetra-pak-and-gable-top-pak-are-better-than-pet-plastic',
 			'boxed-aqua-natural-mineral-water-in-gabletop-cartons-vs-plastic-glass-and-aluminium-reducing-your-carbon-footprint',
+		),
+		'kn_articles_2026_12_d' => array(
+			'top-sustainable-water-packaging-alternatives-to-plastic-bottles-in-india',
+			'carton-water-for-events-and-hotels-sustainable-hydration-solution',
+			'best-mineral-water-for-kids-why-it-matters-more-than-you-think',
+			'is-premium-alkaline-water-really-better-for-your-health',
 		),
 	);
 }
