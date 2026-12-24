@@ -93,6 +93,11 @@ function kn_article_batches() {
 			'is-water-in-paper-carton-safe-to-drink-for-daily-use',
 			'the-rise-of-water-box-solutions-in-modern-indian-lifestyles',
 		),
+		'kn_articles_2026_12_c' => array(
+			'best-paper-water-bottle-manufacturers-pune',
+			'here-are-10-reasons-why-cartons-tetra-pak-and-gable-top-pak-are-better-than-pet-plastic',
+			'boxed-aqua-natural-mineral-water-in-gabletop-cartons-vs-plastic-glass-and-aluminium-reducing-your-carbon-footprint',
+		),
 	);
 }
 
