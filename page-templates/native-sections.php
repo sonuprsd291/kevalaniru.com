@@ -20,9 +20,11 @@ get_template_part( 'parts/native-header' );
 if ( $kn_page ) {
 	$style = empty( $kn_page['accent'] ) ? '' : ' style="--kn-accent:' . esc_attr( $kn_page['accent'] ) . ';' . ( empty( $kn_page['accent_ink'] ) ? '' : '--kn-accent-ink:' . esc_attr( $kn_page['accent_ink'] ) . ';' ) . '"';
 	printf( '<div class="kn-page kn-page--%s"%s>', esc_attr( get_post_field( 'post_name', get_queried_object_id() ) ), $style ); // phpcs:ignore
+	ob_start();
 	foreach ( $kn_page['sections'] as $i => $section ) {
 		kn_render_section( $section, $i );
 	}
+	echo kn_responsive_images( ob_get_clean() ); // phpcs:ignore WordPress.Security.EscapeOutput -- built by kn_render_section().
 	echo '</div>';
 } else {
 	while ( have_posts() ) :

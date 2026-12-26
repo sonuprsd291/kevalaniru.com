@@ -8,13 +8,14 @@ $check = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><pa
 $npb = 'https://www.notapetbottle.com/our-products/';
 ob_start();
 ?>
-<section class="kn-sec kh-hero" style="--kn-bg-img:url(<?php echo $u( $up . 'Banner-Design-2026.webp' ); ?>)">
+<section class="kn-sec kh-hero">
+	<img class="kh-hero__img" src="<?php echo $u( $up . 'Banner-Design-2026.webp' ); ?>" alt="" loading="eager" fetchpriority="high">
 	<div class="kn-wrap">
 		<div class="kh-hero__body">
 			<p class="kn-eyebrow">- Think outside the bottle</p>
 			<h1 class="kh-hero__title">Kevala Niru: drinking water in cartons, not plastic bottles</h1>
 			<p class="kh-hero__text">Choose packaged drinking water, natural mineral water or alkaline water, each in a gable-top carton made mainly from paperboard. Order online across India, or stock it in your hotel, café, office or shop.</p>
-			<div class="kn-actions"><a class="kn-btn kh-btn--pale" href="<?php echo $u( '/products/' ); ?>">Shop the Collection</a></div>
+			<div class="kn-actions"><a class="kn-btn kn-btn--dark" href="<?php echo $u( '/products/' ); ?>">Shop the Collection</a></div>
 			<ul class="kn-checks kh-hero__checks">
 				<li><svg viewBox="0 0 384 512" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M172.3 501.7C27 291 0 269.4 0 192 0 86 86 0 192 0s192 86 192 192c0 77.4-27 99-172.3 309.7a24 24 0 0 1-39.4 0zM192 272a80 80 0 1 0 0-160 80 80 0 0 0 0 160z"/></svg><span>GeoTagged &amp; satellite-verified</span></li>
 				<li><svg viewBox="0 0 448 512" width="14" height="16" aria-hidden="true"><path fill="currentColor" d="M0 224h192V32H0v192zM64 96h64v64H64V96zm192-64v192h192V32H256zm128 128h-64V96h64v64zM0 480h192V288H0v192zm64-128h64v64H64v-64zm352-64h32v128h-96v-32h-32v96h-64V288h96v32h64v-32zm0 160h32v32h-32v-32zm-64 0h32v32h-32v-32z"/></svg><span>QR certificate on every pack</span></li>
@@ -46,7 +47,7 @@ ob_start();
 			<div class="kn-actions"><a class="kn-btn kn-btn--ghost kh-btn--outline" href="<?php echo $u( '/sustainability/' ); ?>">How verification works</a></div>
 		</div>
 		<div class="kh-diff__media">
-			<img class="kh-diff__img" src="<?php echo $u( '/wp-content/uploads/elementor/thumbs/01.1-rq8yh2atxonliwwc3xlvzhb1jbnern7ftmiid3sduw.webp' ); ?>" alt="Tree planted with a GeoTag" loading="lazy">
+			<img class="kh-diff__img" src="<?php echo $u( '/wp-content/uploads/2026/07/01.1.webp' ); ?>" alt="Tree planted with a GeoTag" loading="lazy">
 			<ul class="kh-steps">
 				<li><span class="kh-steps__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><strong>GeoTag captured at planting</strong>28.6139° N, 77.0439° E</span></li>
 				<li><span class="kh-steps__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10l6-6 4 4-6 6z"/><path d="M10 14l4 4 6-6-4-4"/><path d="M3 21l4-4"/></svg></span><span><strong>Satellite pass confirms growth</strong>Updated quarterly</span></li>
@@ -107,7 +108,8 @@ ob_start();
 			);
 			foreach ( $cartons as $c ) :
 				?>
-				<article class="kh-carton" style="--kn-bg-img:url(<?php echo $u( $up . $c[0] ); ?>)">
+				<article class="kh-carton">
+					<img class="kn-cover kh-carton__img" src="<?php echo $u( $up . $c[0] ); ?>" alt="" loading="lazy">
 					<div class="kh-carton__body">
 						<img class="kh-carton__logo" src="<?php echo $u( $up . $c[1] ); ?>" alt="<?php echo esc_attr( $c[2] ); ?>" loading="lazy">
 						<p><?php echo esc_html( $c[3] ); ?></p>
@@ -132,7 +134,7 @@ ob_start();
 				<?php
 				foreach ( array( 'On Ice' => 'magnific_replace-all-the-green-can_3GOvpuZREY.webp', 'At Coast' => 'magnific_ultrarealistic-commercial_jSHYVOiLD0.webp', 'Passed Along' => 'magnific_ultrarealistic-commercial_mCpwmikhJQ.webp' ) as $label => $img ) :
 					?>
-					<div class="kh-mini" style="--kn-bg-img:url(<?php echo $u( $up . $img ); ?>)"><span><?php echo esc_html( $label ); ?></span></div>
+					<div class="kh-mini"><img class="kn-cover kh-mini__img" src="<?php echo $u( $up . $img ); ?>" alt="" loading="lazy"><span><?php echo esc_html( $label ); ?></span></div>
 				<?php endforeach; ?>
 			</div>
 		</div>

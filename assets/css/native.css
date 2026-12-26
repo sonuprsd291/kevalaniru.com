@@ -1,4 +1,7 @@
 /* Kevala Niru native layout (no Elementor). */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/montserrat-latin.woff2) format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+/* The rupee sign and accented letters outside the basic set. */
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url(../fonts/montserrat-ext.woff2) format("woff2"); unicode-range: U+100-130, U+132-151, U+154-17F, U+20B9, U+2113; }
 :root {
 	--kn-navy: #0a1b3a;
 	--kn-ink: #080f20;
@@ -35,7 +38,7 @@
 .kn-menu > li { position: relative; }
 .kn-menu a { display: flex; align-items: center; gap: 4px; padding: 10px 10px; text-decoration: none; color: var(--kn-ink); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .kn-menu > .menu-item-has-children > a::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); margin-left: 4px; }
-.kn-menu a:hover, .kn-menu a:focus-visible, .kn-menu .current-menu-item > a { color: #1c8c74; }
+.kn-menu a:hover, .kn-menu a:focus-visible, .kn-menu .current-menu-item > a { color: #14735f; }
 .kn-menu .sub-menu { position: absolute; top: 100%; left: 0; min-width: 240px; background: #fff; border-radius: 14px; box-shadow: var(--kn-shadow); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .18s, transform .18s, visibility .18s; }
 .kn-menu li:hover > .sub-menu, .kn-menu li:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
 .kn-menu .sub-menu a { font-weight: 500; padding: 9px 12px; border-radius: 8px; white-space: normal; }
@@ -135,7 +138,7 @@
 }
 
 /* ===== Sections ===== */
-.kn-native { --kn-accent: #3bc2a0; --kn-accent-ink: var(--kn-navy); --kn-accent-dark: #1c8c74; --kn-cream: #f5f4ef; --kn-pale: #e2ebf5; }
+.kn-native { --kn-accent: #3bc2a0; --kn-accent-ink: var(--kn-navy); --kn-accent-dark: #14735f; --kn-cream: #f5f4ef; --kn-pale: #e2ebf5; }
 .kn-sec { position: relative; padding-block: 96px; background-color: #fff; }
 .kn-tone-dark { background-color: var(--kn-navy); color: #d3d3d3; }
 .kn-tone-cream { background-color: var(--kn-cream); }
@@ -194,9 +197,14 @@
 
 /* Image cards */
 .kn-card-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.kn-card-img { position: relative; display: flex; align-items: flex-end; min-height: 424px; border-radius: 20px; overflow: hidden; background: var(--kn-bg-img) center / cover no-repeat, #1f2b45; text-decoration: none; transition: transform .3s; }
+.kn-card-img { position: relative; display: flex; align-items: flex-end; min-height: 424px; border-radius: 20px; overflow: hidden; background: #1f2b45; text-decoration: none; transition: transform .3s; }
 .kn-card-img:hover { transform: translateY(-4px); }
 .kn-card-img__label { margin: 18px; padding: 8px 16px; border-radius: 30px; background: rgba(0, 0, 0, .74); color: #fff; font-size: 13px; font-weight: 600; }
+
+/* A picture that fills its card, under the card's text */
+.kn-native .kn-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kn-card-img__label { position: relative; z-index: 1; }
+.kh-carton::before, .kh-mini::before, .kh-carton__body, .kh-mini span { z-index: 1; }
 
 /* CTA */
 .kn-cta-sec { padding-block: 64px; }
@@ -256,7 +264,7 @@
 .kn-page .kn-cards-whole .kn-card__img { aspect-ratio: 1; }
 
 /* First picture card closer in, so the text on the ice box is out of view */
-.kn-page .kn-zoom-first .kn-card-img:first-child { background-size: auto 160%; background-position: 32% 12%; }
+.kn-page .kn-zoom-first .kn-card-img:first-child .kn-card-img__bg { inset: 12% auto auto 32%; width: auto; height: 160%; max-width: none; transform: translate(-32%, -12%); }
 
 /* Comparison table */
 .kn-compare { overflow-x: auto; }
@@ -280,8 +288,10 @@
 .kn-page--boxed-aqua-kids .kn-video-sec { margin-top: 0; }
 
 /* Home page */
-.kh-hero { min-height: 760px; display: flex; align-items: center; padding-top: 170px; background: var(--kn-pale) var(--kn-bg-img) center / cover no-repeat; }
+.kh-hero { min-height: 760px; display: flex; align-items: center; padding-top: 170px; background: var(--kn-pale); }
+.kn-native .kh-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .kh-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(245deg, transparent 0%, var(--kn-pale) 100%); opacity: .72; }
+.kh-hero::before, .kh-hero .kn-wrap { z-index: 1; }
 .kh-hero .kn-wrap { position: relative; }
 .kh-hero__body { max-width: 560px; }
 .kh-hero .kn-eyebrow { color: var(--kn-accent-dark); }
@@ -313,7 +323,7 @@
 .kh-pills a:hover { background: var(--kn-navy); color: #fff; }
 .kh-more { margin-top: auto; font-weight: 600; color: var(--kn-accent-dark) !important; text-decoration: none; }
 .kh-cartons__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.kh-carton { position: relative; min-height: 560px; border-radius: var(--kn-radius); overflow: hidden; display: flex; align-items: flex-end; background: var(--kn-navy) var(--kn-bg-img) center / cover no-repeat; }
+.kh-carton { position: relative; min-height: 560px; border-radius: var(--kn-radius); overflow: hidden; display: flex; align-items: flex-end; background: var(--kn-navy); }
 .kh-carton::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, .85) 100%); }
 .kh-carton__body { position: relative; padding: 28px; color: #fff; }
 .kh-carton__logo { width: 156px; display: block; margin-bottom: 14px; }
@@ -323,7 +333,7 @@
 .kn-native .kh-npb__quote { font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--kn-accent); margin-bottom: 14px; }
 .kh-npb__img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; }
 .kh-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
-.kh-mini { position: relative; height: 186px; border-radius: 16px; overflow: hidden; display: flex; align-items: flex-end; background: var(--kn-bg-img) center / cover no-repeat; }
+.kh-mini { position: relative; height: 186px; border-radius: 16px; overflow: hidden; display: flex; align-items: flex-end; background: #1f2b45; }
 .kh-mini::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, .7)); }
 .kh-mini span { position: relative; padding: 12px 14px; color: #fff; font-size: 13px; font-weight: 600; }
 .kh-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
@@ -456,7 +466,7 @@
 @media (max-width: 900px) { .ka-grid { grid-template-columns: 1fr; } .ka-media { position: static; } }
 
 /* Native header/footer on pages that are not rebuilt (shop, cart, blog...) */
-.kn-chrome { --kn-accent: #3bc2a0; --kn-accent-dark: #1c8c74; --kn-pale: #e2ebf5; }
+.kn-chrome { --kn-accent: #3bc2a0; --kn-accent-dark: #14735f; --kn-pale: #e2ebf5; }
 .kn-chrome .kn-header, .kn-chrome .kn-footer { font-family: var(--kn-font); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 .kn-chrome .kn-header *, .kn-chrome .kn-footer * { box-sizing: border-box; }
 .kn-chrome .kn-header img, .kn-chrome .kn-footer img { max-width: 100%; height: auto; }
@@ -505,7 +515,7 @@
 .kn-menu .kn-mega a:not(.kn-mega__btn):hover { background: none; }
 .kn-menu .kn-mega a.kn-mega__img { padding-top: 24px; }
 .kn-mega__img img { width: 140px; height: 140px; object-fit: contain; display: block; }
-.kn-mega__sale { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--kn-accent-dark, #1c8c74); color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
+.kn-mega__sale { position: absolute; top: 8px; right: 8px; z-index: 1; background: var(--kn-accent-dark, #14735f); color: #fff; font-size: 11px; font-weight: 700; border-radius: 30px; padding: 4px 8px; }
 .kn-menu .kn-mega__title { font-size: 13px; font-weight: 600; color: var(--kn-ink); }
 .kn-mega__price { font-size: 13px; color: var(--kn-navy); }
 .kn-mega__price .price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 6px; }
@@ -514,11 +524,12 @@
 .kn-mega__price .kn-from { color: var(--kn-muted); }
 .kn-menu .kn-mega a.kn-mega__btn { width: 100%; min-height: 40px; margin-top: auto; padding: 0 16px; border-radius: 30px; background: var(--kn-navy); color: #fff; font-size: 13px; font-weight: 600; transition: opacity .2s; }
 .kn-menu .kn-mega a.kn-mega__btn:hover, .kn-menu .kn-mega a.kn-mega__btn:focus-visible { background: var(--kn-navy); color: #fff; opacity: .88; }
-.kn-menu .kn-mega__all { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--kn-accent-dark, #1c8c74) !important; }
+.kn-menu .kn-mega__all { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--kn-accent-dark, #14735f) !important; }
 @media (max-width: 1240px) {
 	.kn-menu .kn-mega { min-width: 0; translate: none; padding: 8px 0 8px 12px; }
 	.kn-mega__grid { gap: 8px; }
 	.kn-mega__img img { width: 90px; height: 90px; }
+	.kn-menu .kn-mega a.kn-mega__btn { padding: 0 6px; font-size: 12px; white-space: nowrap; }
 }
 
 /* Mobile: the old site's compact header (three logos) and phone hero */
@@ -529,7 +540,6 @@
 	.kn-header .kn-brands__mobile { display: block; height: 26px; width: auto; max-width: 72px; object-fit: contain; }
 	.kn-header { margin-bottom: -90px; }
 	.kn-header__bar { min-height: 78px; }
-	.kn-sec.kh-hero { min-height: 100svh; align-items: flex-end; padding: 120px 0 64px; background-image: url(/wp-content/uploads/2026/07/magnific_replace-the-sunscreen-tub_xgFrxSTjfW.webp); background-position: -25px -347px; background-size: cover; }
 	.kn-native .kh-hero__title { font-size: 26px; }
 	.kh-hero__checks { border-top: 1px solid #333; margin-top: 28px; padding-top: 18px; }
 	.kh-hero__checks li { padding: 2px 0; font-weight: 500; color: #000; }
@@ -598,4 +608,41 @@
 @media (max-width: 900px) {
 	.kd-enquiry { grid-template-columns: minmax(0, 1fr); gap: 36px; }
 	.kd-facts th { width: 42%; }
+}
+
+/* Home banner. Phones and tablets: the cartons on top, the words underneath. */
+@media (max-width: 1240px) { .kh-hero__body { max-width: min(560px, 43vw); } }
+@media (max-width: 1024px) {
+	.kn-sec.kh-hero { display: block; min-height: 0; padding: 0 0 48px; }
+	.kn-native .kh-hero__img { position: static; display: block; height: auto; aspect-ratio: 3 / 2; object-position: 100% 50%; }
+	.kh-hero::before { inset: 0 0 auto; aspect-ratio: 3 / 2; background: linear-gradient(180deg, transparent 72%, var(--kn-pale) 100%); opacity: 1; }
+	.kh-hero__body { max-width: 640px; padding-top: 20px; }
+}
+@media (max-width: 760px) {
+	.kn-native .kh-hero__img, .kh-hero::before { aspect-ratio: 100 / 104; }
+	.kn-native .kh-hero__img { object-position: 95% 50%; }
+	.kh-hero__body { padding-top: 8px; }
+	.kh-hero .kn-actions { margin-top: 20px; }
+	.kh-hero .kn-btn { width: 100%; min-height: 50px; }
+	.kh-hero__checks { margin-top: 24px; }
+}
+
+/* Phones: easier to tap, less empty space above page titles */
+@media (max-width: 760px) {
+	.kn-hero { padding: 150px 0 56px; }
+	.kn-burger { width: 44px; height: 44px; align-items: center; justify-content: center; }
+	.kn-cart { padding: 11px; }
+	.kn-cart-count { top: 3px; right: 1px; }
+	.kn-footer-links { gap: 0; }
+	.kn-footer-links a { display: inline-block; padding: 10px 0; }
+	.kn-footer-contact li:last-child { padding: 10px 0; }
+	.kh-more { padding: 9px 0; }
+	/* Room for the WhatsApp button under the last line */
+	.kn-footer__bottom { padding-bottom: 84px; }
+	.kn-native .kn-wa, .kn-chrome .kn-wa { right: 16px; bottom: 16px; width: 50px; height: 50px; }
+}
+.kn-native .kn-wa, .kn-chrome .kn-wa { color: #fff; }
+.kn-native .ki-meta, .kn-native .ki-label { font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+	.kn-native *, .kn-native *::before, .kn-native *::after { transition: none !important; }
 }
