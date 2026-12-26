@@ -150,39 +150,38 @@ foreach ( array( 'add_attachment', 'delete_attachment', 'wp_update_attachment_me
 unset( $kn_hook );
 
 /**
- * A smaller copy of a picture, 300 px wide unless told otherwise. The header
- * logos are up to 2,200 px wide and are not in the Media Library, so WordPress
- * has no small versions of them. The copy is made once in the background
- * (uploads/kn-small); until it exists the original is used.
+ * The 300 px version of a logo. The header logos are up to 2,200 px wide and
+ * are not in the Media Library, so WordPress has no small versions of them.
+ * The copy is made once in the background (uploads/kn-small); until it exists
+ * the original is used.
  */
-function kn_small_image( $path, $width = 300, $quality = 90 ) {
-	$size = 300 === $width ? '' : '-' . $width . '-' . $quality;
-	$file = '/kn-small/' . md5( $path ) . '-' . sanitize_title( pathinfo( $path, PATHINFO_FILENAME ) ) . $size . '.webp';
+function kn_small_image( $path ) {
+	$file = '/kn-small/' . md5( $path ) . '-' . sanitize_title( pathinfo( $path, PATHINFO_FILENAME ) ) . '.webp';
 	$dir  = wp_get_upload_dir();
 	if ( file_exists( $dir['basedir'] . $file ) ) {
 		return $dir['baseurl'] . $file;
 	}
-	if ( ! get_transient( 'kn_small_' . md5( $path . $size ) ) ) {
-		set_transient( 'kn_small_' . md5( $path . $size ), 1, DAY_IN_SECONDS );
-		wp_schedule_single_event( time(), 'kn_make_small_image', array( $path, $file, $width, $quality ) );
+	if ( ! get_transient( 'kn_small_' . md5( $path ) ) ) {
+		set_transient( 'kn_small_' . md5( $path ), 1, DAY_IN_SECONDS );
+		wp_schedule_single_event( time(), 'kn_make_small_image', array( $path, $file ) );
 	}
 	return home_url( $path );
 }
 
-add_action( 'kn_make_small_image', function ( $path, $file, $width = 300, $quality = 90 ) {
+add_action( 'kn_make_small_image', function ( $path, $file ) {
 	$dir    = wp_get_upload_dir();
 	$source = $dir['basedir'] . str_replace( '/wp-content/uploads', '', $path );
 	if ( ! is_readable( $source ) || ! wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ) {
 		return;
 	}
 	$editor = wp_get_image_editor( $source );
-	if ( is_wp_error( $editor ) || is_wp_error( $editor->resize( $width, null ) ) ) {
+	if ( is_wp_error( $editor ) || is_wp_error( $editor->resize( 300, null ) ) ) {
 		return;
 	}
 	wp_mkdir_p( $dir['basedir'] . '/kn-small' );
-	$editor->set_quality( $quality );
+	$editor->set_quality( 90 );
 	$editor->save( $dir['basedir'] . $file, 'image/webp' );
-}, 10, 4 );
+}, 10, 2 );
 
 /** How wide a picture is drawn, by its class. */
 function kn_image_sizes( $class ) {

@@ -26,25 +26,37 @@ function kn_other_currency() {
 	return (string) $WOOCS->current_currency;
 }
 
-/** Whether this response is the same for every new visitor. */
-function kn_is_cacheable() {
+/** Why this response may not be stored, or '' when it is the same for every new visitor. */
+function kn_cache_skip_reason() {
 	$slugs = kn_cdn_cache_slugs();
-	if ( ! $slugs || ! kn_is_plain_page() ) {
-		return false;
+	if ( ! $slugs ) {
+		return 'off';
 	}
-	if ( true !== $slugs && ! in_array( get_post_field( 'post_name', get_queried_object_id() ), (array) $slugs, true ) ) {
-		return false;
+	if ( ! kn_is_plain_page() || ( true !== $slugs && ! in_array( get_post_field( 'post_name', get_queried_object_id() ), (array) $slugs, true ) ) ) {
+		return 'page';
 	}
-	if ( 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || ! empty( $_GET ) || is_user_logged_in() || post_password_required() ) { // phpcs:ignore WordPress.Security.NonceVerification
-		return false;
+	if ( 'GET' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) || post_password_required() ) {
+		return 'request';
+	}
+	if ( ! empty( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return 'query';
+	}
+	if ( is_user_logged_in() ) {
+		return 'login';
 	}
 	foreach ( array_keys( $_COOKIE ) as $name ) {
 		if ( preg_match( '/^(wp_woocommerce_session_|woocommerce_|wordpress_|wp-postpass_|comment_author_|kn_)/', (string) $name ) ) {
-			return false;
+			return 'cookie';
 		}
 	}
+	if ( kn_other_currency() ) {
+		return 'currency';
+	}
 	// A saved copy shows one currency, so not while prices depend on the visitor's country.
-	return ! kn_other_currency() && ! array_filter( (array) get_option( 'woocs_geo_rules', array() ) );
+	if ( array_filter( (array) get_option( 'woocs_geo_rules', array() ) ) ) {
+		return 'country-currency';
+	}
+	return '';
 }
 
 /**
@@ -61,7 +73,12 @@ add_action( 'wp', function () {
 } );
 
 add_action( 'template_redirect', function () {
-	if ( headers_sent() || ! kn_is_cacheable() ) {
+	if ( headers_sent() ) {
+		return;
+	}
+	$skip = kn_cache_skip_reason();
+	header( 'X-KN-Cache: ' . ( $skip ? 'skip ' . $skip : 'store' ) );
+	if ( $skip ) {
 		return;
 	}
 	// Browsers check back every time; only the CDN keeps the page, for an hour.
