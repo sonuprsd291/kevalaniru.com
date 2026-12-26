@@ -58,7 +58,7 @@ ob_start();
 			<p>For every <strong>1,000 cartons and bottles sold</strong>, we fund the plantation of <strong>10 trees</strong> through verified reforestation initiatives.</p>
 			<p>Every project is geo-tagged and independently verified, helping restore forests, improve biodiversity, and create measurable environmental impact.</p>
 		</div>
-		<img class="ks-tree__img" src="<?php echo $u( $up . '01.1.webp' ); ?>" alt="Tree planted through Grow Billion Trees" loading="lazy">
+		<img class="ks-tree__img" src="<?php echo esc_url( kn_small_image( '/wp-content/uploads/2026/07/01.1.webp', 1000, 75 ) ); ?>" width="1113" height="768" alt="Tree planted through Grow Billion Trees" loading="lazy">
 	</div>
 </section>
 
