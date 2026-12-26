@@ -256,6 +256,32 @@ function kn_gtm_item( $product, $qty = 1, $price = null ) {
 	return $item;
 }
 
+/** The Kevala Niru property's GA4 measurement ID. */
+if ( ! defined( 'KN_GA4_ID' ) ) {
+	define( 'KN_GA4_ID', 'G-62VP3V4DL4' );
+}
+
+/**
+ * Without a Tag Manager container nothing reads the dataLayer events above, so
+ * send them straight to GA4. Runs after the GA4 tag (wp_head, 20).
+ */
+add_action( 'wp_head', function () {
+	if ( is_admin() || kn_gtm_id() || ! kn_module_on( 'snippets' ) ) {
+		return;
+	}
+	$js = '';
+	foreach ( kn_module_on( 'gtm' ) ? kn_gtm_events() : array() as $e ) {
+		$js .= 'gtag("event",' . wp_json_encode( $e['event'] ) . ',' . wp_json_encode( $e['ecommerce'], JSON_HEX_TAG ) . ');';
+		if ( 'add_to_cart' === $e['event'] ) {
+			// One visitor's cart must not end up in the page cache.
+			do_action( 'litespeed_control_set_nocache', 'GA4 add_to_cart event' );
+		}
+	}
+	// DBS Easy Forms fires this only after the server has accepted the enquiry.
+	$js .= 'document.addEventListener("dbsef:submitted",function(e){gtag("event","generate_lead",{form_id:String((e.detail||{}).formId||"")});});';
+	echo '<script>if(typeof gtag==="function"){' . $js . "}</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- JSON-encoded above.
+}, 21 );
+
 /** GA4 ecommerce events for this page. */
 function kn_gtm_events() {
 	if ( ! function_exists( 'WC' ) ) {
@@ -292,7 +318,7 @@ function kn_gtm_events() {
 		$order_id = absint( get_query_var( 'order-received' ) );
 		$order    = $order_id ? wc_get_order( $order_id ) : false;
 		$key      = isset( $_GET['key'] ) ? wc_clean( wp_unslash( $_GET['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( $order && hash_equals( $order->get_order_key(), $key ) && ! $order->get_meta( '_kn_gtm_tracked' ) && ! $order->has_status( 'failed' ) ) {
+		if ( $order && hash_equals( $order->get_order_key(), $key ) && ! $order->get_meta( '_kn_gtm_tracked' ) && ! $order->has_status( array( 'failed', 'pending', 'cancelled' ) ) ) {
 			$items = array();
 			foreach ( $order->get_items() as $oi ) {
 				$prod = $oi->get_product();
@@ -342,6 +368,8 @@ function kn_snippet_code( $snip ) {
 	if ( 0 === strpos( (string) $snip['id'], 'ihaf_' ) ) {
 		$code = wp_unslash( $code );
 	}
+	// The copied box holds a measurement ID that is not the Kevala Niru property's.
+	$code = str_replace( 'G-K7WK0M2NB2', KN_GA4_ID, $code );
 	// The header box also claims a 4.9 rating from 9,074 reviews on every page.
 	// No reviews on the site back it, so it is dropped, not repaired.
 	return preg_replace_callback( '#<script[^>]*application/ld\+json[^>]*>.*?</script>\s*#is', function ( $m ) {
