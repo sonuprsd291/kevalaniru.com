@@ -81,15 +81,20 @@ add_action( 'template_redirect', function () {
 	header( 'Cache-Control: public, max-age=0, s-maxage=3600' );
 	// Last look before anything is sent: never store an error or someone's cookie.
 	header_register_callback( function () {
-		$cookie = array_filter( headers_list(), function ( $h ) {
-			return 0 === stripos( $h, 'Set-Cookie:' );
-		} );
-		if ( $cookie || 200 !== http_response_code() ) {
+		$names = array();
+		foreach ( headers_list() as $h ) {
+			if ( preg_match( '/^set-cookie:\s*([^=;]+)/i', $h, $m ) ) {
+				$names[ trim( $m[1] ) ] = true; // The name only, never the value.
+			}
+		}
+		// Facebook's visitor ID: its script in the browser sets the same cookie.
+		if ( array( '_fbp' ) === array_keys( $names ) ) {
+			header_remove( 'Set-Cookie' );
+			$names = array();
+		}
+		if ( $names || 200 !== http_response_code() ) {
 			header( 'Cache-Control: private, no-store' );
-			$names = array_map( function ( $h ) {
-				return preg_replace( '/^set-cookie:\s*([^=;]+).*$/is', '$1', $h ); // The name only, never the value.
-			}, $cookie );
-			header( 'X-KN-Cache: skip sets ' . ( $names ? implode( ' ', array_unique( $names ) ) : http_response_code() ) );
+			header( 'X-KN-Cache: skip sets ' . ( $names ? implode( ' ', array_keys( $names ) ) : http_response_code() ) );
 		}
 	} );
 }, 99 );
@@ -122,3 +127,14 @@ fetch("/?kn_currency=1",{credentials:"same-origin",cache:"no-store"}).then(funct
 }catch(e){}})();</script>
 	<?php
 }, 99 );
+
+/**
+ * Facebook for WooCommerce prints one event ID into the page and drops it on
+ * copies older than 30 minutes. Everyone who gets the same saved copy would
+ * share that ID and be counted once, so mark a saved page as old from the start.
+ */
+add_action( 'wp_footer', function () {
+	if ( ! kn_cache_skip_reason() ) {
+		echo "<script>if(window.__wc_fb_page_generated){window.__wc_fb_page_generated=1;}</script>\n";
+	}
+}, 0 );
