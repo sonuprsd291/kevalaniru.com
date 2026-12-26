@@ -4,8 +4,8 @@
  *
  * The CDN stores a page only when the page says "Cache-Control: public", and it
  * always skips visitors who are logged in or have a WooCommerce session. To
- * turn caching off, return false from the kn_cdn_cache_slugs filter (or empty
- * the list below) and flush the CDN in Hostinger > Performance > CDN.
+ * turn caching off, return false from the kn_cdn_cache_slugs filter (or change
+ * true to false below) and flush the CDN in Hostinger > Performance > CDN.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Page slugs the CDN may keep, or true for every plain content page. */
 function kn_cdn_cache_slugs() {
-	return apply_filters( 'kn_cdn_cache_slugs', array( 'gallery' ) );
+	return apply_filters( 'kn_cdn_cache_slugs', true );
 }
 
 /** The currency this visitor sees, when it is not the shop's own. */
