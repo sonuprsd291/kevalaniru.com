@@ -26,9 +26,24 @@
 			c.toggleAttribute( 'data-zero', c.textContent.trim() === '0' );
 		}
 	}
+	// The cart page redraws itself without a reload, so ask the shop for the new number.
+	function refreshCount() {
+		fetch( '/?wc-ajax=get_refreshed_fragments', { method: 'POST', credentials: 'same-origin' } )
+			.then( function ( r ) { return r.json(); } )
+			.then( function ( data ) {
+				var html = data && data.fragments && data.fragments['span.kn-cart-count'];
+				var c = document.querySelector( '.kn-cart-count' );
+				if ( html && c ) {
+					c.textContent = html.replace( /<[^>]*>/g, '' ).trim();
+					syncCount();
+				}
+			} )
+			.catch( function () {} );
+	}
 	if ( count ) {
 		syncCount();
 		if ( window.jQuery ) {
+			window.jQuery( document.body ).on( 'updated_wc_div wc_cart_emptied', refreshCount );
 			window.jQuery( document.body ).on( 'wc_fragments_refreshed wc_fragments_loaded added_to_cart removed_from_cart', syncCount );
 		}
 	}
