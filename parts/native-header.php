@@ -18,11 +18,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <header class="kn-header">
 	<div class="kn-header__bar">
 		<a class="kn-brands" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> home">
+			<?php // Lazy, so the logo set that this screen hides is not downloaded. ?>
 			<?php foreach ( kn_site( 'brand_logos' ) as $i => $logo ) : ?>
-				<img class="kn-brands__logo kn-brands__logo--<?php echo (int) $i; ?>" src="<?php echo esc_url( home_url( $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="40" loading="eager">
+				<img class="kn-brands__logo kn-brands__logo--<?php echo (int) $i; ?>" src="<?php echo esc_url( kn_small_image( $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="40" loading="lazy">
 			<?php endforeach; ?>
 			<?php foreach ( array( array( 'Kevala-niru-02-e1733213766626.png', 'Kevala Niru' ), array( 'Alkind-Logo-02-e1733213839252.png', 'AlKind WTR' ), array( 'BOXED-AQUA-Logo-02-e1733213784802.png', 'Boxed Aqua' ) ) as $logo ) : ?>
-				<img class="kn-brands__mobile" src="<?php echo esc_url( home_url( '/wp-content/uploads/2024/11/' . $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="26" loading="eager">
+				<img class="kn-brands__mobile" src="<?php echo esc_url( kn_small_image( '/wp-content/uploads/2024/11/' . $logo[0] ) ); ?>" alt="<?php echo esc_attr( $logo[1] ); ?>" height="26" loading="lazy">
 			<?php endforeach; ?>
 		</a>
 

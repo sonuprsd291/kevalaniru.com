@@ -30,6 +30,10 @@ add_action( 'wp_enqueue_scripts', function () {
 require_once __DIR__ . '/inc/sections.php';
 require_once __DIR__ . '/inc/native.php';
 require_once __DIR__ . '/inc/shop.php';
+// The theme is uploaded file by file, so these may arrive after functions.php.
+if ( is_readable( __DIR__ . '/inc/performance.php' ) ) {
+	require_once __DIR__ . '/inc/performance.php';
+}
 require_once __DIR__ . '/inc/replacements.php';
 require_once __DIR__ . '/inc/retire.php';
 require_once __DIR__ . '/inc/instagram.php';

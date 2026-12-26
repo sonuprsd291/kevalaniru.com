@@ -63,8 +63,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	$dir = get_stylesheet_directory();
 	$uri = get_stylesheet_directory_uri();
-	wp_enqueue_style( 'kn-fonts', 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap', array(), null );
-	wp_enqueue_style( 'kn-native', $uri . '/assets/css/native.css', array( 'kn-fonts' ), filemtime( $dir . '/assets/css/native.css' ) );
+	wp_enqueue_style( 'kn-native', $uri . '/assets/css/native.css', array(), filemtime( $dir . '/assets/css/native.css' ) );
 	wp_enqueue_script( 'kn-native', $uri . '/assets/js/native.js', array(), filemtime( $dir . '/assets/js/native.js' ), true );
 }, 30 );
 

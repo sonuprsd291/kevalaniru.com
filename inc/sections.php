@@ -71,7 +71,7 @@ function kn_img( $src, $alt = '', $class = '', $eager = false ) {
 	if ( ! $src ) {
 		return '';
 	}
-	return sprintf( '<img class="%s" src="%s" alt="%s" loading="%s" decoding="async">', esc_attr( $class ), esc_url( kn_url( $src ) ), esc_attr( $alt ), $eager ? 'eager' : 'lazy' );
+	return sprintf( '<img class="%s" src="%s" alt="%s" loading="%s"%s decoding="async">', esc_attr( $class ), esc_url( kn_url( $src ) ), esc_attr( $alt ), $eager ? 'eager' : 'lazy', $eager ? ' fetchpriority="high"' : '' );
 }
 
 function kn_heading( $s, $tag = 'h2', $class = 'kn-title' ) {
@@ -144,10 +144,10 @@ function kn_render_section( $s, $index ) {
 		case 'image_cards':
 			$cards = '';
 			foreach ( $s['cards'] as $c ) {
-				$inner = sprintf( '<span class="kn-card-img__label">%s</span>', esc_html( $c['label'] ) );
+				$inner = kn_img( $c['image'], '', 'kn-cover kn-card-img__bg' ) . sprintf( '<span class="kn-card-img__label">%s</span>', esc_html( $c['label'] ) );
 				$cards .= empty( $c['url'] )
-					? sprintf( '<div class="kn-card-img" style="--kn-bg-img:url(%s)">%s</div>', esc_url( kn_url( $c['image'] ) ), $inner )
-					: sprintf( '<a class="kn-card-img" href="%s" style="--kn-bg-img:url(%s)">%s</a>', esc_url( kn_url( $c['url'] ) ), esc_url( kn_url( $c['image'] ) ), $inner );
+					? sprintf( '<div class="kn-card-img">%s</div>', $inner )
+					: sprintf( '<a class="kn-card-img" href="%s">%s</a>', esc_url( kn_url( $c['url'] ) ), $inner );
 			}
 			printf( '<section %s><div class="kn-wrap"><div class="kn-sec__head">%s%s</div><div class="kn-card-imgs">%s</div></div></section>', kn_section_attrs( $s, 'kn-image-cards' ), kn_eyebrow( $s ), kn_heading( $s ), $cards ); // phpcs:ignore
 			break;
@@ -225,7 +225,7 @@ function kn_render_section( $s, $index ) {
 			$items = '';
 			foreach ( $s['images'] as $img ) {
 				$src    = is_array( $img ) ? $img[0] : $img;
-				$items .= sprintf( '<a class="kn-gallery__item" href="%s" target="_blank" rel="noopener">%s</a>', esc_url( kn_url( $src ) ), kn_img( $src, is_array( $img ) && isset( $img[1] ) ? $img[1] : '' ) );
+				$items .= sprintf( '<a class="kn-gallery__item" href="%s" target="_blank" rel="noopener">%s</a>', esc_url( kn_url( $src ) ), kn_img( $src, is_array( $img ) && isset( $img[1] ) ? $img[1] : '', 'kn-gallery__img' ) );
 			}
 			printf( '<section %s><div class="kn-wrap">%s%s<div class="kn-gallery">%s</div></div></section>', kn_section_attrs( $s, 'kn-gallery-sec' ), kn_eyebrow( $s ), kn_heading( $s ), $items ); // phpcs:ignore
 			break;

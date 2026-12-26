@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <footer class="kn-footer">
 	<div class="kn-wrap kn-footer__grid">
 		<div class="kn-footer__about">
-			<img src="<?php echo esc_url( home_url( kn_site( 'logo_white' ) ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="220" loading="lazy">
+			<img src="<?php echo esc_url( kn_small_image( kn_site( 'logo_white' ) ) ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" width="220" loading="lazy">
 			<p><?php echo esc_html( kn_site( 'about' ) ); ?></p>
 		</div>
 		<div>
