@@ -52,10 +52,6 @@ function kn_cache_skip_reason() {
 	if ( kn_other_currency() ) {
 		return 'currency';
 	}
-	// A saved copy shows one currency, so not while prices depend on the visitor's country.
-	if ( array_filter( (array) get_option( 'woocs_geo_rules', array() ) ) ) {
-		return 'country-currency';
-	}
 	return '';
 }
 
@@ -92,4 +88,33 @@ add_action( 'template_redirect', function () {
 			header( 'Cache-Control: private, no-store' );
 		}
 	} );
+}, 99 );
+
+/**
+ * The currency plugin picks a currency by country on the first visit, but a
+ * saved copy always shows the shop's own. So on a saved page, a browser whose
+ * clock is not on Indian time asks once per visit which currency applies, and
+ * loads the page again if it is another one. The answer also starts the
+ * session above, so from then on the CDN skips this visitor.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! isset( $_GET['kn_currency'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	nocache_headers();
+	wp_send_json( array( 'other' => '' !== kn_other_currency() ) );
+}, 1 );
+
+add_action( 'wp_footer', function () {
+	if ( kn_cache_skip_reason() ) {
+		return;
+	}
+	?>
+<script>(function(){try{
+var z=Intl.DateTimeFormat().resolvedOptions().timeZone;
+if(z==="Asia/Kolkata"||z==="Asia/Calcutta"||sessionStorage.getItem("knCurrency")){return;}
+sessionStorage.setItem("knCurrency","1");
+fetch("/?kn_currency=1",{credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json();}).then(function(d){if(d.other){location.reload();}}).catch(function(){});
+}catch(e){}})();</script>
+	<?php
 }, 99 );
