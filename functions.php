@@ -34,6 +34,9 @@ require_once __DIR__ . '/inc/shop.php';
 if ( is_readable( __DIR__ . '/inc/performance.php' ) ) {
 	require_once __DIR__ . '/inc/performance.php';
 }
+if ( is_readable( __DIR__ . '/inc/page-cache.php' ) ) {
+	require_once __DIR__ . '/inc/page-cache.php';
+}
 require_once __DIR__ . '/inc/replacements.php';
 require_once __DIR__ . '/inc/retire.php';
 require_once __DIR__ . '/inc/instagram.php';
