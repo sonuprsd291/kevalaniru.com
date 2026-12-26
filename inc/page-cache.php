@@ -86,6 +86,10 @@ add_action( 'template_redirect', function () {
 		} );
 		if ( $cookie || 200 !== http_response_code() ) {
 			header( 'Cache-Control: private, no-store' );
+			$names = array_map( function ( $h ) {
+				return preg_replace( '/^set-cookie:\s*([^=;]+).*$/is', '$1', $h ); // The name only, never the value.
+			}, $cookie );
+			header( 'X-KN-Cache: skip sets ' . ( $names ? implode( ' ', array_unique( $names ) ) : http_response_code() ) );
 		}
 	} );
 }, 99 );
