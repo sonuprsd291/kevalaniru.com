@@ -115,6 +115,9 @@ function kn_article_batches() {
 			'why-paper-water-bottles-are-better-for-keralas-environment',
 			'rising-demand-for-paper-water-bottle-manufacturers-in-sikkim',
 		),
+		'kn_articles_2026_12_g' => array(
+			'microplastics-in-water-bottles-warning-label',
+		),
 	);
 }
 
@@ -127,6 +130,9 @@ function kn_article_slugs() {
  * editable. The old titles, texts and Google fields are kept in the batch's
  * option, written before anything is changed. To publish more articles, add a
  * new batch; one that has run never runs again.
+ *
+ * A slug with no post yet is created if its file names a 'like' post, whose
+ * author and categories it takes.
  */
 add_action( 'wp_loaded', function () {
 	if ( wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) || ! function_exists( 'kn_seo_set' ) ) {
@@ -141,13 +147,23 @@ add_action( 'wp_loaded', function () {
 
 function kn_articles_publish( $option, $slugs ) {
 	$jobs = array();
+	$new  = array();
 	foreach ( $slugs as $slug ) {
 		$file = get_stylesheet_directory() . '/content/posts/' . $slug . '.php';
 		$post = get_page_by_path( $slug, OBJECT, 'post' );
-		if ( ! $post || ! is_readable( $file ) ) {
+		if ( ! is_readable( $file ) ) {
 			return; // Upload still running.
 		}
-		$jobs[ $post->ID ] = include $file;
+		$job = include $file;
+		if ( $post ) {
+			$jobs[ $post->ID ] = $job;
+			continue;
+		}
+		$like = empty( $job['like'] ) ? null : get_page_by_path( $job['like'], OBJECT, 'post' );
+		if ( ! $like ) {
+			return;
+		}
+		$new[ $slug ] = array( $job, $like );
 	}
 
 	$backup = array( 'time' => gmdate( 'c' ) );
@@ -173,6 +189,23 @@ function kn_articles_publish( $option, $slugs ) {
 			'post_content' => $job['content'],
 		) ) );
 		$backup[ $id ]['social'] = array_merge( kn_seo_set( $id, 'title', $job['seo_title'] ), kn_seo_set( $id, 'description', $job['seo_description'] ) );
+	}
+	foreach ( $new as $slug => list( $job, $like ) ) {
+		$id = wp_insert_post( wp_slash( array(
+			'post_type'     => 'post',
+			'post_status'   => 'publish',
+			'post_name'     => $slug,
+			'post_author'   => $like->post_author,
+			'post_category' => wp_get_post_categories( $like->ID ),
+			'post_title'    => $job['title'],
+			'post_excerpt'  => $job['seo_description'],
+			'post_content'  => $job['content'],
+		) ) );
+		if ( $id ) {
+			$backup['created'][ $slug ] = $id;
+			kn_seo_set( $id, 'title', $job['seo_title'] );
+			kn_seo_set( $id, 'description', $job['seo_description'] );
+		}
 	}
 	kses_init();
 	update_option( $option, $backup, false );
