@@ -26,3 +26,14 @@ jobs:
           port: 21
           local-dir: ./plugins/dbs-easy-forms/
           server-dir: ${{ vars.FTP_PLUGINS_DIR || './wp-content/plugins/' }}dbs-easy-forms/
+
+      - name: Upload DBS Site Shield via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./plugins/dbs-site-shield/
+          server-dir: ${{ vars.FTP_PLUGINS_DIR || './wp-content/plugins/' }}dbs-site-shield/

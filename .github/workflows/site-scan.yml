@@ -1,0 +1,83 @@
+name: Site malware scan (read-only)
+
+# Downloads a copy of public_html over FTP and checks it for malware.
+# Read-only: it never uploads, changes or deletes anything on the server.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['.github/scan-request']
+
+concurrency:
+  group: site-scan
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.SITE_FTP_USERNAME || secrets.FTP_USERNAME }}
+        run: |
+          if [ -z "$FTP_SERVER" ] || [ -z "$FTP_USERNAME" ]; then
+            echo "::error::FTP secrets are missing."
+            exit 1
+          fi
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Download site copy (read-only)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          # Prefer a dedicated public_html account; fall back to the deploy account.
+          SITE_FTP_USERNAME: ${{ secrets.SITE_FTP_USERNAME || secrets.FTP_USERNAME }}
+          SITE_FTP_PASSWORD: ${{ secrets.SITE_FTP_USERNAME && secrets.SITE_FTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          ROOT=/
+          if lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" -e "set ftp:ssl-allow no; set net:max-retries 3; cls -1 /public_html >/dev/null; bye" "$FTP_SERVER" 2>/dev/null; then
+            ROOT=/public_html
+          fi
+          echo "Mirroring $ROOT"
+          # Only code files are downloaded (media, CSS, fonts, translations skipped) to keep FTP fast.
+          INCLUDES=""
+          for x in '*.php' '*.phtml' '*.php5' '*.php7' '*.phar' '*.pht' '*.inc' '*.js' '*.ico' '*.htaccess' '.htaccess' \
+                   '*.html' '*.htm' '*.suspected' '*.txt' 'style.css'; do
+            INCLUDES="$INCLUDES -I '$x'"
+          done
+          EXCLUDES=""
+          for x in 'wp-content/cache/' 'wp-content/litespeed/' 'wp-content/ai1wm-backups/' 'wp-content/updraft/' \
+                   'wp-content/upgrade/' '.git/' 'node_modules/'; do
+            EXCLUDES="$EXCLUDES -X '$x'"
+          done
+          # Stop downloading after 100 minutes and scan whatever arrived.
+          timeout 100m lftp -u "$SITE_FTP_USERNAME,$SITE_FTP_PASSWORD" "$FTP_SERVER" -e "set ftp:ssl-allow no; set net:max-retries 3; set net:timeout 30; set ftp:use-mlsd yes; mirror --parallel=10 --no-perms --no-empty-dirs $INCLUDES $EXCLUDES '$ROOT' '$RUNNER_TEMP/site'; bye" \
+            || echo "::warning::Download stopped early (timeout or error); scanning what was downloaded."
+          echo "Files downloaded: $(find "$RUNNER_TEMP/site" -type f | wc -l)"
+
+      - name: Scan
+        run: |
+          python3 -I .github/scripts/site_scan.py "$RUNNER_TEMP/site" > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          echo "===== REPORT START ====="
+          cat "$RUNNER_TEMP/report.md"
+          echo "===== REPORT END ====="
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-scan-report
+          path: ${{ runner.temp }}/report.md
+          retention-days: 14
+
+      - name: Remove site copy
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/site"
