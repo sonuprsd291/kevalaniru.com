@@ -156,7 +156,7 @@ function kn_fallback_primary_menu() {
  * Shop dropdown: product cards, like the old mega menu.
  */
 function kn_shop_mega() {
-	$ids = apply_filters( 'kn_shop_mega_products', array( 12, 22 ) );
+	$ids = apply_filters( 'kn_shop_mega_products', kn_water_ids() );
 	echo '<div class="sub-menu kn-mega"><div class="kn-mega__grid">';
 	foreach ( $ids as $id ) {
 		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
@@ -305,7 +305,7 @@ add_action( 'init', function () {
 				'type'    => 'select',
 				'label'   => 'Type of enquiry',
 				'crm'     => '',
-				'options' => array( 'Order / product', 'Bulk or corporate supply', 'Distributorship', 'Custom branded water', 'Other' ),
+				'options' => array( 'Order / product', 'Bulk or corporate supply', 'Distributorship', 'Other' ),
 			),
 			array( 'id' => 'message', 'type' => 'textarea', 'label' => 'Message', 'required' => true, 'crm' => 'message' ),
 		),
@@ -322,6 +322,44 @@ add_action( 'init', function () {
 	);
 	DBSEF_Forms::save( 0, 'Contact', $design );
 }, 20 );
+
+/**
+ * Runs once: take "Custom branded water", which is not offered, off the saved
+ * contact form. The old design is kept in the option kn_contact_enquiry_2027_01.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_contact_enquiry_2027_01' ) || wp_doing_ajax() || ! class_exists( 'DBSEF_Forms' ) ) {
+		return;
+	}
+	// add_option() fails if another request got here first.
+	if ( ! add_option( 'kn_contact_enquiry_2027_01', array( 'time' => gmdate( 'c' ) ), '', false ) ) {
+		return;
+	}
+	$log = array( 'time' => gmdate( 'c' ) );
+	foreach ( DBSEF_Forms::all() as $form ) {
+		$design  = $form['design'];
+		$changed = false;
+		foreach ( $design['fields'] as $i => $field ) {
+			if ( empty( $field['options'] ) || ! is_array( $field['options'] ) ) {
+				continue;
+			}
+			$keep = array_values( array_filter( $field['options'], function ( $option ) {
+				$label = is_array( $option ) ? ( $option['label'] ?? '' ) : $option;
+				return 0 !== strcasecmp( trim( (string) $label ), 'Custom branded water' );
+			} ) );
+			if ( count( $keep ) < count( $field['options'] ) ) {
+				$design['fields'][ $i ]['options'] = $keep;
+				$changed                           = true;
+			}
+		}
+		if ( $changed ) {
+			$log[ $form['id'] ] = $form['design'];
+			DBSEF_Forms::save( $form['id'], $form['title'], $design );
+		}
+	}
+	update_option( 'kn_contact_enquiry_2027_01', $log, false );
+	do_action( 'litespeed_purge_all' );
+}, 30 );
 
 /**
  * Site-wide native header and footer ("chrome").
