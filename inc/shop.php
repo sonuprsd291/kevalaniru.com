@@ -43,6 +43,42 @@ function kn_shop_native() {
 	return function_exists( 'WC' ) && ( kn_shop_live() || kn_shop_preview() );
 }
 
+/** The four waters, in the order the shop page and the Shop menu show them. */
+function kn_water_ids() {
+	static $ids = null;
+	if ( null === $ids ) {
+		$ids = array();
+		foreach ( array( 'kevala-niru-packaged-drinking-water', 'boxed-aqua', 'alkind-wtr', 'boxed-aqua-kids-natural-mountain-mineral-water' ) as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'product' );
+			if ( $post && 'publish' === $post->post_status ) {
+				$ids[] = (int) $post->ID;
+			}
+		}
+	}
+	return $ids;
+}
+
+/**
+ * /products/ is the shop page. WooCommerce's own /shop/ shows the same waters
+ * under the Google title "Page Not Found", so it forwards there.
+ */
+add_action( 'template_redirect', function () {
+	if ( ! function_exists( 'is_shop' ) || ! is_shop() || is_search() || is_feed() || is_preview() ) {
+		return;
+	}
+	$page = get_page_by_path( 'products' );
+	if ( ! $page || 'publish' !== $page->post_status || (int) wc_get_page_id( 'shop' ) === (int) $page->ID ) {
+		return;
+	}
+	wp_safe_redirect( get_permalink( $page ), 301, 'Kevala Niru' );
+	exit;
+}, 5 );
+
+/** "Return to shop" and similar links go straight to the shop page. */
+add_filter( 'woocommerce_return_to_shop_redirect', function () {
+	return home_url( '/products/' );
+} );
+
 /** The native template for this request, or ''. */
 function kn_shop_template() {
 	if ( ! kn_shop_native() ) {
