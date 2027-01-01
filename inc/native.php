@@ -156,7 +156,7 @@ function kn_fallback_primary_menu() {
  * Shop dropdown: product cards, like the old mega menu.
  */
 function kn_shop_mega() {
-	$ids = apply_filters( 'kn_shop_mega_products', kn_water_ids() );
+	$ids = apply_filters( 'kn_shop_mega_products', function_exists( 'kn_water_ids' ) ? kn_water_ids() : array( 12, 22 ) );
 	echo '<div class="sub-menu kn-mega"><div class="kn-mega__grid">';
 	foreach ( $ids as $id ) {
 		$product = function_exists( 'wc_get_product' ) ? wc_get_product( $id ) : null;
