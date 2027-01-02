@@ -130,3 +130,28 @@ add_action( 'wp_loaded', function () {
 	kn_seo_set( $page->ID, 'description', 'Kevala Niru water prices: packaged drinking water, Boxed Aqua natural mineral water and AlKind Wtr alkaline water in cartons. Cases of 24, across India.' );
 	do_action( 'litespeed_purge_all' );
 } );
+
+/**
+ * Runs once: the Impact page's Google title and description. The old ones are
+ * kept in the option kn_impact_seo_2027_01.
+ */
+add_action( 'wp_loaded', function () {
+	if ( get_option( 'kn_impact_seo_2027_01' ) || wp_doing_ajax() || ! defined( 'RANK_MATH_VERSION' ) ) {
+		return;
+	}
+	$page = get_page_by_path( 'impact' );
+	if ( ! $page ) {
+		return;
+	}
+	$old = array(
+		'title'       => get_post_meta( $page->ID, 'rank_math_title', true ),
+		'description' => get_post_meta( $page->ID, 'rank_math_description', true ),
+	);
+	// add_option() fails if another request got here first.
+	if ( ! add_option( 'kn_impact_seo_2027_01', array( 'time' => gmdate( 'c' ), $page->ID => $old ), '', false ) ) {
+		return;
+	}
+	kn_seo_set( $page->ID, 'title', 'Scan a Carton, Get a Tree Certificate | Kevala Niru' );
+	kn_seo_set( $page->ID, 'description', 'Every Kevala Niru carton has a QR code. Scan it for a tree certificate in your name, and see where Grow Billion Trees plants the trees we help fund.' );
+	do_action( 'litespeed_purge_all' );
+} );
