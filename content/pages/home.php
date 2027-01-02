@@ -43,7 +43,7 @@ ob_start();
 			<p class="kh-kicker">Because the earth matters more</p>
 			<p class="kn-eyebrow">- The differentiator</p>
 			<h2 class="kn-title">If we can't show you the tree, we haven't planted one.</h2>
-			<div class="kn-prose"><p>Most water brands ask you to trust a sustainability claim printed on a label. We built a system so you don’t have to. Through our partnership with Grow Billion Trees, every purchase funds a real tree at a real, GPS-tagged location — tracked over time by satellite. Scan the code on your pack for the certificate, the coordinates, and the growth record.</p></div>
+			<div class="kn-prose"><p>Most water brands ask you to trust a sustainability claim printed on a label. We built a system so you don’t have to. Through our partnership with Grow Billion Trees, we fund 10 trees for every 1,000 cartons and bottles sold across our brands, at real, GPS-tagged locations tracked over time by satellite. Scan the code on your pack for the certificate, the coordinates, and the growth record.</p></div>
 			<div class="kn-actions"><a class="kn-btn kn-btn--ghost kh-btn--outline" href="<?php echo $u( '/sustainability/' ); ?>">How verification works</a></div>
 		</div>
 		<div class="kh-diff__media">
